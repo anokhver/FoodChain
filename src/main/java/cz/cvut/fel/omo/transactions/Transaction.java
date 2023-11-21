@@ -1,5 +1,57 @@
 package cz.cvut.fel.omo.transactions;
 
-public class Transaction
+import cz.cvut.fel.omo.MessageType;
+import cz.cvut.fel.omo.Observable;
+import cz.cvut.fel.omo.Observer;
+import cz.cvut.fel.omo.SimpleObservable;
+
+public final class Transaction implements Observable, Observer
 {
+    private Transaction previousTransaction;
+    private final TransactionInvolvedParties involvedParties;
+    private final TransactionData data;
+    private boolean isWaiting = true;
+
+    private final Observable observable = new SimpleObservable();
+    Transaction(TransactionInvolvedParties involvedParties, TransactionData data)
+    {
+        this.involvedParties=involvedParties;
+        this.data=data;
+    }
+
+    void setPreviousTransaction(Transaction transaction)
+    {
+        previousTransaction = transaction;
+    }
+
+    private void executeTransaction()
+    {
+        isWaiting = false;
+        //TODO executionLogic
+        notify(this, MessageType.TransactionEnded, null);
+    }
+
+    @Override
+    public void addObserver(Observer observer)
+    {
+        observable.addObserver(observer);
+    }
+
+    @Override
+    public void removeObserver(Observer observer)
+    {
+        observable.removeObserver(observer);
+    }
+
+    @Override
+    public void notify(Object sender, MessageType type, Object data)
+    {
+        observable.notify(sender,type,data);
+    }
+
+    @Override
+    public void OnNotified(Object sender, MessageType type, Object data)
+    {
+        executeTransaction();
+    }
 }

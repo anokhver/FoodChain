@@ -1,13 +1,17 @@
 package cz.cvut.fel.omo.food;
 
+import cz.cvut.fel.omo.Product;
+import cz.cvut.fel.omo.transactions.ChannelManager;
+import cz.cvut.fel.omo.transactions.ChannelType;
+
 import java.util.List;
 
-public abstract class FoodProduct
+public abstract class FoodProduct extends Product
 {
-    private ProductType type;
+    private ChannelType type;
     private State currentState;
     private List<Certificate> certificates;
-    private String name;
-    public String getName() { return name; }
+
+    public ChannelType getChannelType() { return type; }
 
 }
