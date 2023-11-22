@@ -14,4 +14,5 @@ public abstract class FoodProduct extends Product
 
     public ChannelType getChannelType() { return type; }
 
+    //TODO: represent different product maybe not like classes but some enums or something
 }

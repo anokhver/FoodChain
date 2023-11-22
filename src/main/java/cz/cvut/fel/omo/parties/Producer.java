@@ -1,6 +1,8 @@
 package cz.cvut.fel.omo.parties;
 
 import cz.cvut.fel.omo.food.FoodProduct;
+import cz.cvut.fel.omo.parties.interfaces.Party;
+import cz.cvut.fel.omo.parties.interfaces.RequestReceiver;
 import cz.cvut.fel.omo.transactions.*;
 
 public class Producer extends Party implements RequestReceiver
@@ -10,7 +12,7 @@ public class Producer extends Party implements RequestReceiver
     {
     }
     @Override
-    public Transaction receiveRequest(Request request)
+    public Transaction manageRequest(Request request)
     {
         if (!decisionStrategy.decide(request, storage))
         {

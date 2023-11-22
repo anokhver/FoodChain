@@ -2,7 +2,7 @@ package cz.cvut.fel.omo.transactions;
 
 import cz.cvut.fel.omo.MessageType;
 import cz.cvut.fel.omo.Observer;
-import cz.cvut.fel.omo.parties.RequestReceiver;
+import cz.cvut.fel.omo.parties.interfaces.RequestReceiver;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -31,7 +31,7 @@ public class Channel implements Observer
     {
         for (RequestReceiver listener : listeners)
         {
-            Transaction response = listener.receiveRequest(request);
+            Transaction response = listener.manageRequest(request);
             if (response!=null)
             {
                 return response;

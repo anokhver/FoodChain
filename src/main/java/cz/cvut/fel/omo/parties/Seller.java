@@ -1,6 +1,9 @@
 package cz.cvut.fel.omo.parties;
 
 import cz.cvut.fel.omo.food.FoodProduct;
+import cz.cvut.fel.omo.parties.interfaces.Party;
+import cz.cvut.fel.omo.parties.interfaces.RequestReceiver;
+import cz.cvut.fel.omo.parties.interfaces.RequestSender;
 import cz.cvut.fel.omo.transactions.*;
 
 public class Seller extends Party implements RequestReceiver, RequestSender
@@ -11,7 +14,7 @@ public class Seller extends Party implements RequestReceiver, RequestSender
         this.decisionStrategy = decisionStrategy;
     }
     @Override
-    public Transaction receiveRequest(Request request)
+    public Transaction manageRequest(Request request)
     {
         if (!decisionStrategy.decide(request, storage))
         {
