@@ -19,7 +19,7 @@ public class SimpleObservable implements Observable
     }
 
     @Override
-    public void notify(Object sender, MessageType type, Object data)
+    public void notifyObservers(Object sender, MessageType type, Object data)
     {
         for (var observer : observers)
         {

@@ -1,6 +1,7 @@
 package cz.cvut.fel.omo.parties;
 
 import cz.cvut.fel.omo.food.FoodProduct;
+import cz.cvut.fel.omo.parties.interfaces.Party;
 import cz.cvut.fel.omo.parties.interfaces.RequestReceiver;
 import cz.cvut.fel.omo.storage.Storage;
 import cz.cvut.fel.omo.storage.StorageStrategy;
@@ -12,28 +13,31 @@ public class BasicReceiver implements RequestReceiver {
     protected final Storage storage;
     private final DecisionStrategy decisionStrategy;
 
-    public BasicReceiver(DecisionStrategy decisionStrategy, StorageStrategy storageStrategy)
+    private final Party owner;
+
+    public BasicReceiver(Party owner, DecisionStrategy decisionStrategy, StorageStrategy storageStrategy)
     {
         storage = new Storage(storageStrategy);
         this.decisionStrategy = decisionStrategy;
+        this.owner = owner;
     }
 
     @Override
-    public Transaction recieveRequest(Request request)
+    public TransactionReceiveResult recieveRequest(Request request)
     {
         if (!decisionStrategy.decide(request, storage))
         {
-            return null;
+            return TransactionReceiveResult.createDeclinedTransaction();
         }
-        Transaction transaction = null;
         if (storage.getProductQuantity((FoodProduct)request.product())>=request.quantity())
         {
             ChannelType type = ((FoodProduct) request.product()).getChannelType();
             Channel channel = ChannelManager.getInstance().getChannelOfType(type);
-            TransactionInvolvedParties parties = new TransactionInvolvedParties(this,request.sender());
+            TransactionInvolvedParties parties = new TransactionInvolvedParties(owner,request.sender());
             TransactionData data = new TransactionData(type, request.quantity(), request.currentDuration(), request.price());
-            transaction = channel.createTransaction(parties, data);
+            Transaction transaction = channel.createTransaction(parties, data);
+            return TransactionReceiveResult.createAcceptedTransactionResult(transaction);
         }
-        return transaction;
+        return TransactionReceiveResult.createImpossibleTransactionResult();
     }
 }

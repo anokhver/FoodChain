@@ -18,7 +18,6 @@ public final class Transaction implements Observable, Observer
         this.involvedParties=involvedParties;
         this.data=data;
     }
-
     void setPreviousTransaction(Transaction transaction)
     {
         previousTransaction = transaction;
@@ -28,7 +27,7 @@ public final class Transaction implements Observable, Observer
     {
         isWaiting = false;
         //TODO executionLogic
-        notify(this, MessageType.TransactionEnded, null);
+        notifyObservers(this, MessageType.TransactionEnded, null);
     }
 
     @Override
@@ -44,9 +43,9 @@ public final class Transaction implements Observable, Observer
     }
 
     @Override
-    public void notify(Object sender, MessageType type, Object data)
+    public void notifyObservers(Object sender, MessageType type, Object data)
     {
-        observable.notify(sender,type,data);
+        observable.notifyObservers(sender,type,data);
     }
 
     @Override

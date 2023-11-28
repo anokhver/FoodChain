@@ -8,7 +8,7 @@ import java.util.List;
 
 public abstract class FoodProduct extends Product
 {
-    private ChannelType type;
+    protected ChannelType type;
     private State currentState;
     private List<Certificate> certificates;
 

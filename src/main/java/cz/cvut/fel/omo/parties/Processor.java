@@ -8,7 +8,7 @@ import cz.cvut.fel.omo.parties.interfaces.RequestSender;
 import cz.cvut.fel.omo.storage.StorageStrategy;
 import cz.cvut.fel.omo.transactions.*;
 
-public class Processor extends Party implements RequestManager
+public class Processor extends Party implements RequestManager, RequestSender
 {
     private final RequestReceiver receiver;
     private final RequestSender sender;
@@ -16,40 +16,30 @@ public class Processor extends Party implements RequestManager
     public Processor(DecisionStrategy decisionStrategy, StorageStrategy storageStrategy)
     {
         this.sender = new BasicSender();
-        receiver=new BasicReceiver(decisionStrategy, storageStrategy);
+        receiver=new BasicReceiver(this, decisionStrategy, storageStrategy);
     }
     @Override
     public Transaction manageRequest(Request request)
     {
-//        if (!decisionStrategy.decide(request, storage))
-//        {
-//            return null;
-//        }
-//        Transaction transaction;
-//        if (storage.getProductQuantity((FoodProduct)request.product())>=request.quantity())
-//        {
-//            ChannelType type = ((FoodProduct) request.product()).getChannelType();
-//            Channel channel = ChannelManager.getInstance().getChannelOfType(type);
-//            TransactionInvolvedParties parties = new TransactionInvolvedParties(this,request.sender());
-//            TransactionData data = new TransactionData(type, request.quantity(), request.currentDuration(), request.price());
-//            transaction = channel.createTransaction(parties, data);
-//        }
-//        else
-//        {
-//            Request newRequest = new Request(this, request.product(), request.quantity(),
-//                                            request.maxDuration(), request.currentDuration()+1,
-//                                            request.price());
-//            transaction = sendRequest(newRequest);
-//        }
-//        return transaction;
+        TransactionReceiveResult result =  receiver.recieveRequest(request);
+        if (result.isAccepted())
+        {
+            return result.getTransaction();
+        }
+        if (result.isDeclined())
+        {
+            return null;
+        }
 
+        Request newRequest = new Request(this, request.product(), request.quantity(),
+                                            request.maxDuration(), request.currentDuration()+1,
+                                            request.price());
+        return sendRequest(newRequest);
     }
 
     @Override
     public Transaction sendRequest(Request request)
     {
-        ChannelType type = ((FoodProduct) request.product()).getChannelType();
-        Channel channel = ChannelManager.getInstance().getChannelOfType(type);
-        return channel.receiveRequest(request);
+        return sender.sendRequest(request);
     }
 }

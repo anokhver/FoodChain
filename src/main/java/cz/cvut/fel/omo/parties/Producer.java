@@ -2,32 +2,28 @@ package cz.cvut.fel.omo.parties;
 
 import cz.cvut.fel.omo.food.FoodProduct;
 import cz.cvut.fel.omo.parties.interfaces.Party;
+import cz.cvut.fel.omo.parties.interfaces.RequestManager;
 import cz.cvut.fel.omo.parties.interfaces.RequestReceiver;
+import cz.cvut.fel.omo.parties.interfaces.RequestSender;
+import cz.cvut.fel.omo.storage.StorageStrategy;
 import cz.cvut.fel.omo.transactions.*;
 
-public class Producer extends Party implements RequestReceiver
+public class Producer extends Party implements RequestManager
 {
-    private DecisionStrategy decisionStrategy;
-    public Producer(DecisionStrategy decisionStrategy)
+    private final RequestReceiver receiver;
+
+    public Producer(DecisionStrategy decisionStrategy, StorageStrategy storageStrategy)
     {
+        receiver=new BasicReceiver(this, decisionStrategy, storageStrategy);
     }
     @Override
     public Transaction manageRequest(Request request)
     {
-        if (!decisionStrategy.decide(request, storage))
+        TransactionReceiveResult result =  receiver.recieveRequest(request);
+        if (result.isAccepted())
         {
-            return null;
+            return result.getTransaction();
         }
-        Transaction transaction = null;
-        if (storage.getProductQuantity((FoodProduct)request.product())>=request.quantity())
-        {
-            ChannelType type = ((FoodProduct) request.product()).getChannelType();
-            Channel channel = ChannelManager.getInstance().getChannelOfType(type);
-            TransactionInvolvedParties parties = new TransactionInvolvedParties(this,request.sender());
-            TransactionData data = new TransactionData(type, request.quantity(), request.currentDuration(), request.price());
-            transaction = channel.createTransaction(parties, data);
-        }
-        return transaction;
-
+        return null;
     }
 }

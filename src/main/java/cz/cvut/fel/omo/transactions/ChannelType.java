@@ -5,5 +5,6 @@ public enum ChannelType
     Vegetables,
     Meat,
     Dairy,
+    Grain,
     Money
 }
