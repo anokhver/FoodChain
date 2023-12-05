@@ -1,6 +1,5 @@
 package cz.cvut.fel.omo.parties;
 
-import cz.cvut.fel.omo.food.FoodProduct;
 import cz.cvut.fel.omo.parties.interfaces.Party;
 import cz.cvut.fel.omo.parties.interfaces.RequestManager;
 import cz.cvut.fel.omo.parties.interfaces.RequestReceiver;
@@ -21,7 +20,7 @@ public class Seller extends Party implements RequestManager, RequestSender
     @Override
     public Transaction manageRequest(Request request)
     {
-        TransactionReceiveResult result =  receiver.recieveRequest(request);
+        TransactionReceiveResult result =  receiver.receiveRequest(request);
         if (result.isAccepted())
         {
             return result.getTransaction();

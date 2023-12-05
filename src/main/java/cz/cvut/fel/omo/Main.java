@@ -1,10 +1,10 @@
 package cz.cvut.fel.omo;
 
+import cz.cvut.fel.omo.time.TimeManager;
 import cz.cvut.fel.omo.parties.AcceptIfPossibleStrategy;
 import cz.cvut.fel.omo.parties.Consumer;
 import cz.cvut.fel.omo.parties.Producer;
 import cz.cvut.fel.omo.storage.LongTermStorageStrategy;
-import cz.cvut.fel.omo.transactions.Channel;
 import cz.cvut.fel.omo.transactions.ChannelManager;
 import cz.cvut.fel.omo.transactions.ChannelType;
 

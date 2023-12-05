@@ -23,7 +23,7 @@ public class BasicReceiver implements RequestReceiver {
     }
 
     @Override
-    public TransactionReceiveResult recieveRequest(Request request)
+    public TransactionReceiveResult receiveRequest(Request request)
     {
         if (!decisionStrategy.decide(request, storage))
         {

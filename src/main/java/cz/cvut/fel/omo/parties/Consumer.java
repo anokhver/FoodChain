@@ -1,7 +1,7 @@
 package cz.cvut.fel.omo.parties;
 
-import cz.cvut.fel.omo.MessageType;
-import cz.cvut.fel.omo.Observer;
+import cz.cvut.fel.omo.time.MessageType;
+import cz.cvut.fel.omo.comunication.Observer;
 import cz.cvut.fel.omo.Product;
 import cz.cvut.fel.omo.food.Wheat;
 import cz.cvut.fel.omo.parties.interfaces.Party;
@@ -43,5 +43,7 @@ public class Consumer extends Party implements RequestSender, Observer
     /*  TODO list of requests every tick will geenrate new request
     *   if reuests returns unwanted and undone resent it after some time
     */
+
+    // TODO generate request from console
 
 }

@@ -1,4 +1,6 @@
-package cz.cvut.fel.omo;
+package cz.cvut.fel.omo.comunication;
+
+import cz.cvut.fel.omo.time.MessageType;
 
 import java.util.ArrayList;
 import java.util.List;

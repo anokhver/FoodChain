@@ -1,10 +1,8 @@
 package cz.cvut.fel.omo.parties;
 
-import cz.cvut.fel.omo.food.FoodProduct;
 import cz.cvut.fel.omo.parties.interfaces.Party;
 import cz.cvut.fel.omo.parties.interfaces.RequestManager;
 import cz.cvut.fel.omo.parties.interfaces.RequestReceiver;
-import cz.cvut.fel.omo.parties.interfaces.RequestSender;
 import cz.cvut.fel.omo.storage.StorageStrategy;
 import cz.cvut.fel.omo.transactions.*;
 
@@ -19,7 +17,7 @@ public class Producer extends Party implements RequestManager
     @Override
     public Transaction manageRequest(Request request)
     {
-        TransactionReceiveResult result =  receiver.recieveRequest(request);
+        TransactionReceiveResult result =  receiver.receiveRequest(request);
         if (result.isAccepted())
         {
             return result.getTransaction();

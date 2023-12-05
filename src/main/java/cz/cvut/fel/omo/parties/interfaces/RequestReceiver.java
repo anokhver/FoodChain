@@ -5,5 +5,5 @@ import cz.cvut.fel.omo.transactions.TransactionReceiveResult;
 
 public interface RequestReceiver
 {
-    TransactionReceiveResult recieveRequest(Request request);
+    public TransactionReceiveResult receiveRequest(Request request);
 }
