@@ -1,5 +1,6 @@
 package cz.cvut.fel.omo.time;
 
+import cz.cvut.fel.omo.comunication.MessageType;
 import cz.cvut.fel.omo.comunication.Observable;
 import cz.cvut.fel.omo.comunication.Observer;
 import cz.cvut.fel.omo.comunication.SimpleObservable;

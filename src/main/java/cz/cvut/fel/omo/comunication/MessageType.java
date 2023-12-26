@@ -1,4 +1,4 @@
-package cz.cvut.fel.omo.time;
+package cz.cvut.fel.omo.comunication;
 
 public enum MessageType
 {

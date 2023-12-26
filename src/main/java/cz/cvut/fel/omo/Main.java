@@ -1,7 +1,8 @@
 package cz.cvut.fel.omo;
 
-import cz.cvut.fel.omo.time.TimeManager;
 import cz.cvut.fel.omo.parties.AcceptIfPossibleStrategy;
+import cz.cvut.fel.omo.time.TimeManager;
+
 import cz.cvut.fel.omo.parties.Consumer;
 import cz.cvut.fel.omo.parties.Producer;
 import cz.cvut.fel.omo.parties.WheatProductionStrategy;

@@ -6,7 +6,7 @@ import cz.cvut.fel.omo.transactions.TransactionReceiveResult;
 
 public interface RequestReceiver
 {
-    TransactionReceiveResult recieveRequest(Request request);
+    TransactionReceiveResult receiveRequest(Request request);
 
     Storage getStorage();
 }

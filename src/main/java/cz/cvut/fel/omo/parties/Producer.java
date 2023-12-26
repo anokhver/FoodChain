@@ -1,7 +1,7 @@
 package cz.cvut.fel.omo.parties;
 
-import cz.cvut.fel.omo.MessageType;
-import cz.cvut.fel.omo.Observer;
+import cz.cvut.fel.omo.comunication.MessageType;
+import cz.cvut.fel.omo.comunication.Observer;
 import cz.cvut.fel.omo.parties.interfaces.Party;
 import cz.cvut.fel.omo.parties.interfaces.RequestManager;
 import cz.cvut.fel.omo.parties.interfaces.RequestReceiver;
@@ -22,7 +22,7 @@ public class Producer extends Party implements RequestManager, Observer
     @Override
     public Transaction manageRequest(Request request)
     {
-        TransactionReceiveResult result =  receiver.recieveRequest(request);
+        TransactionReceiveResult result =  receiver.receiveRequest(request);
         if (result.isAccepted())
         {
             return result.getTransaction();

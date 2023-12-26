@@ -1,7 +1,7 @@
 package cz.cvut.fel.omo.parties;
 
-import cz.cvut.fel.omo.MessageType;
-import cz.cvut.fel.omo.Observer;
+import cz.cvut.fel.omo.comunication.MessageType;
+import cz.cvut.fel.omo.comunication.Observer;
 import cz.cvut.fel.omo.food.ProductType;
 import cz.cvut.fel.omo.parties.interfaces.Party;
 import cz.cvut.fel.omo.parties.interfaces.RequestSender;
