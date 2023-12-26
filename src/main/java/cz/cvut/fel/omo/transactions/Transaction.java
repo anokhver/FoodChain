@@ -1,9 +1,9 @@
 package cz.cvut.fel.omo.transactions;
 
-import cz.cvut.fel.omo.MessageType;
-import cz.cvut.fel.omo.Observable;
-import cz.cvut.fel.omo.Observer;
-import cz.cvut.fel.omo.SimpleObservable;
+import cz.cvut.fel.omo.time.MessageType;
+import cz.cvut.fel.omo.comunication.Observable;
+import cz.cvut.fel.omo.comunication.Observer;
+import cz.cvut.fel.omo.comunication.SimpleObservable;
 
 public final class Transaction implements Observable, Observer
 {
@@ -11,7 +11,6 @@ public final class Transaction implements Observable, Observer
     private final TransactionInvolvedParties involvedParties;
     private final TransactionData data;
     private boolean isWaiting = true;
-
     private final Observable observable = new SimpleObservable();
     Transaction(TransactionInvolvedParties involvedParties, TransactionData data)
     {

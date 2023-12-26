@@ -5,5 +5,5 @@ import cz.cvut.fel.omo.transactions.Transaction;
 
 public interface RequestSender
 {
-    Transaction sendRequest(Request request);
+    public Transaction sendRequest(Request request);
 }
