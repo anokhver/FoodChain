@@ -1,6 +1,5 @@
 package cz.cvut.fel.omo.parties;
 
-import cz.cvut.fel.omo.food.FoodProduct;
 import cz.cvut.fel.omo.parties.interfaces.Party;
 import cz.cvut.fel.omo.parties.interfaces.RequestReceiver;
 import cz.cvut.fel.omo.storage.Storage;
@@ -29,15 +28,21 @@ public class BasicReceiver implements RequestReceiver {
         {
             return TransactionReceiveResult.createDeclinedTransaction();
         }
-        if (storage.getProductQuantity((FoodProduct)request.product())>=request.quantity())
+        if (storage.hasEnoughProduct(request.productType(),request.quantity()))
         {
-            ChannelType type = ((FoodProduct) request.product()).getChannelType();
+            ChannelType type = request.productType().getChannelType();
             Channel channel = ChannelManager.getInstance().getChannelOfType(type);
-            TransactionInvolvedParties parties = new TransactionInvolvedParties(owner,request.sender());
+            TransactionInvolvedParties parties = new TransactionInvolvedParties(request.sender(),owner);
             TransactionData data = new TransactionData(type, request.quantity(), request.currentDuration(), request.price());
             Transaction transaction = channel.createTransaction(parties, data);
             return TransactionReceiveResult.createAcceptedTransactionResult(transaction);
         }
         return TransactionReceiveResult.createImpossibleTransactionResult();
+    }
+
+    @Override
+    public Storage getStorage()
+    {
+        return storage;
     }
 }

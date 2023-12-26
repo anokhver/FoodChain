@@ -1,6 +1,5 @@
 package cz.cvut.fel.omo.parties;
 
-import cz.cvut.fel.omo.food.FoodProduct;
 import cz.cvut.fel.omo.parties.interfaces.Party;
 import cz.cvut.fel.omo.parties.interfaces.RequestManager;
 import cz.cvut.fel.omo.parties.interfaces.RequestReceiver;
@@ -31,7 +30,7 @@ public class Processor extends Party implements RequestManager, RequestSender
             return null;
         }
 
-        Request newRequest = new Request(this, request.product(), request.quantity(),
+        Request newRequest = new Request(this, request.productType(), request.quantity(),
                                             request.maxDuration(), request.currentDuration()+1,
                                             request.price());
         return sendRequest(newRequest);

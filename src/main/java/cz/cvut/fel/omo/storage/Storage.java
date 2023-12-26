@@ -1,19 +1,32 @@
 package cz.cvut.fel.omo.storage;
 
-import cz.cvut.fel.omo.food.FoodProduct;
+import cz.cvut.fel.omo.food.Consignment;
+import cz.cvut.fel.omo.food.ProductType;
 
-import java.util.HashMap;
-import java.util.Map;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Storage
 {
     private StorageStrategy storageStrategy;
-    private Map<FoodProduct, Integer> productsQuantities = new HashMap<>();
-    public int getProductQuantity(FoodProduct product)
+    private List<Consignment> consignments = new ArrayList<>();
+
+
+    public void addConsignment(Consignment consignment)
     {
-        if (!productsQuantities.containsKey(product))
-            return 0;
-        return productsQuantities.get(product);
+        consignments.add(consignment);
+    }
+
+    public boolean hasEnoughProduct(ProductType productType, int quantity)
+    {
+        for (Consignment cons : consignments)
+        {
+            if (cons.getFoodType().equals(productType) && cons.getQuantity() >= quantity)
+            {
+                return true;
+            }
+        }
+        return false;
     }
     public Storage(StorageStrategy storageStrategy)
     {
