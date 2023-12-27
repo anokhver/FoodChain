@@ -10,14 +10,21 @@ import cz.cvut.fel.omo.storage.LongTermStorageStrategy;
 import cz.cvut.fel.omo.transactions.ChannelManager;
 import cz.cvut.fel.omo.transactions.ChannelType;
 
+import java.util.logging.Level;
+
+
 public class Main
 {
-    //TODO: something just for it to start
-    //maybe some basic execution of one long request
     public static void main(String[] args)
     {
+
+        SingletonLogger.getInstance().log(Level.INFO, "Consumer was created in main");
         Consumer consumer = new Consumer();
+        SingletonLogger.getInstance().log(Level.INFO, "Producer was created in main");
         Producer farmer = new Producer(new AcceptIfPossibleStrategy(), new LongTermStorageStrategy(), new WheatProductionStrategy());
+
+        SingletonLogger.getInstance().log(Level.INFO, "Adding parties to the observation system");
+
         ChannelManager.getInstance().getChannelOfType(ChannelType.Grain).addListener(farmer);
         TimeManager manager = new TimeManager(2000,2000);
         manager.addObserver(consumer);

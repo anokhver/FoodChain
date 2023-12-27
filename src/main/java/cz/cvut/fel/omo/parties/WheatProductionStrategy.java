@@ -1,8 +1,11 @@
 package cz.cvut.fel.omo.parties;
 
+import cz.cvut.fel.omo.SingletonLogger;
 import cz.cvut.fel.omo.food.Consignment;
 import cz.cvut.fel.omo.food.ProductType;
 import cz.cvut.fel.omo.storage.Storage;
+
+import java.util.logging.Level;
 
 public class WheatProductionStrategy implements ProductionStrategy
 {
@@ -18,7 +21,7 @@ public class WheatProductionStrategy implements ProductionStrategy
         {
             Consignment consignment = new Consignment(productType, outputQuantity);
             storage.addConsignment(consignment);
-            System.out.println("Produced wheat");
+            SingletonLogger.getInstance().log(Level.INFO, "I produced some wheat");
         }
     }
 }

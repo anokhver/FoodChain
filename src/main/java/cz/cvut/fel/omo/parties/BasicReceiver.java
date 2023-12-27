@@ -1,10 +1,13 @@
 package cz.cvut.fel.omo.parties;
 
+import cz.cvut.fel.omo.SingletonLogger;
 import cz.cvut.fel.omo.parties.interfaces.Party;
 import cz.cvut.fel.omo.parties.interfaces.RequestReceiver;
 import cz.cvut.fel.omo.storage.Storage;
 import cz.cvut.fel.omo.storage.StorageStrategy;
 import cz.cvut.fel.omo.transactions.*;
+
+import java.util.logging.Level;
 
 public class BasicReceiver implements RequestReceiver {
 
@@ -24,6 +27,7 @@ public class BasicReceiver implements RequestReceiver {
     @Override
     public TransactionReceiveResult receiveRequest(Request request)
     {
+
         if (!decisionStrategy.decide(request, storage))
         {
             return TransactionReceiveResult.createDeclinedTransaction();

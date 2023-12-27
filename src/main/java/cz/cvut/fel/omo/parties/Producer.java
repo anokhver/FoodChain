@@ -1,5 +1,6 @@
 package cz.cvut.fel.omo.parties;
 
+import cz.cvut.fel.omo.SingletonLogger;
 import cz.cvut.fel.omo.comunication.MessageType;
 import cz.cvut.fel.omo.comunication.Observer;
 import cz.cvut.fel.omo.parties.interfaces.Party;
@@ -8,6 +9,8 @@ import cz.cvut.fel.omo.parties.interfaces.RequestReceiver;
 import cz.cvut.fel.omo.storage.Storage;
 import cz.cvut.fel.omo.storage.StorageStrategy;
 import cz.cvut.fel.omo.transactions.*;
+
+import java.util.logging.Level;
 
 public class Producer extends Party implements RequestManager, Observer
 {
@@ -19,12 +22,14 @@ public class Producer extends Party implements RequestManager, Observer
         this.productionStrategy = productionStrategy;
         receiver=new BasicReceiver(this, decisionStrategy, storageStrategy);
     }
+
     @Override
     public Transaction manageRequest(Request request)
     {
-        TransactionReceiveResult result =  receiver.receiveRequest(request);
+        TransactionReceiveResult result = receiver.receiveRequest(request);
         if (result.isAccepted())
         {
+            SingletonLogger.getInstance().log(Level.INFO, "Accepted request on " + request.productType().toString() + " " + request.quantity());
             return result.getTransaction();
         }
         return null;

@@ -5,59 +5,18 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="d0f8a12a-8403-4fa8-bf33-59daae0cd114" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/target/classes/cz/cvut/fel/omo/comunication/MessageType.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/cz/cvut/fel/omo/comunication/Observable.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/cz/cvut/fel/omo/comunication/Observer.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/cz/cvut/fel/omo/comunication/SimpleObservable.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/cz/cvut/fel/omo/food/Certificate.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/cz/cvut/fel/omo/parties/AcceptIfPossibleStrategy.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/cz/cvut/fel/omo/parties/DecisionStrategy.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/cz/cvut/fel/omo/parties/interfaces/Party.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/cz/cvut/fel/omo/parties/interfaces/RequestManager.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/cz/cvut/fel/omo/parties/interfaces/RequestSender.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/cz/cvut/fel/omo/reports/FoodChainReport.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/cz/cvut/fel/omo/reports/PartiesReport.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/cz/cvut/fel/omo/reports/Report.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/cz/cvut/fel/omo/reports/SecurityReport.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/cz/cvut/fel/omo/reports/TransactionReport.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/cz/cvut/fel/omo/storage/LongTermStorageStrategy.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/cz/cvut/fel/omo/storage/ShortTermStorageStrategy.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/cz/cvut/fel/omo/storage/StorageStrategy.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/cz/cvut/fel/omo/time/TimeManager$1.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/cz/cvut/fel/omo/time/TimeManager.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/cz/cvut/fel/omo/transactions/Channel.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/cz/cvut/fel/omo/transactions/ChannelManager.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/cz/cvut/fel/omo/transactions/ChannelType.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/cz/cvut/fel/omo/transactions/Transaction.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/cz/cvut/fel/omo/transactions/TransactionData.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/cz/cvut/fel/omo/transactions/TransactionInvolvedParties.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/FileManager.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/SingletonLogger.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/.Product.java.swp" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/.Product_BASE_1554.java.swp" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/.Product_LOCAL_1554.java.swp" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/.Product_REMOTE_1554.java.swp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/Main.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/Product_BACKUP_1554.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/Product_BASE_1554.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/Product_LOCAL_1554.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/Product_REMOTE_1554.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/comunication/Observable.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/comunication/Observable.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/comunication/Observer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/comunication/Observer.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/comunication/SimpleObservable.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/comunication/SimpleObservable.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/parties/BasicReceiver.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/parties/BasicReceiver.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/parties/BasicSender.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/parties/BasicSender.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/parties/Consumer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/parties/Consumer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/parties/Processor.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/parties/Processor.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/parties/Producer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/parties/Producer.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/parties/interfaces/RequestReceiver.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/parties/interfaces/RequestReceiver.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/time/MessageType.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/comunication/MessageType.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/time/TimeManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/time/TimeManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/transactions/Channel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/transactions/Channel.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/transactions/Transaction.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/transactions/Transaction.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/cz/cvut/fel/omo/Main.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/cz/cvut/fel/omo/Main.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/cz/cvut/fel/omo/parties/BasicReceiver.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/cz/cvut/fel/omo/parties/BasicReceiver.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/cz/cvut/fel/omo/parties/Consumer.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/cz/cvut/fel/omo/parties/Consumer.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/cz/cvut/fel/omo/parties/Processor.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/cz/cvut/fel/omo/parties/Processor.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/cz/cvut/fel/omo/parties/Producer.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/cz/cvut/fel/omo/parties/Producer.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/cz/cvut/fel/omo/parties/Seller.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/cz/cvut/fel/omo/parties/Seller.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/cz/cvut/fel/omo/parties/interfaces/RequestReceiver.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/cz/cvut/fel/omo/parties/interfaces/RequestReceiver.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/parties/WheatProductionStrategy.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/parties/WheatProductionStrategy.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/parties/interfaces/RequestManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/parties/interfaces/RequestManager.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -80,13 +39,6 @@
   <component name="MarkdownSettingsMigration">
     <option name="stateVersion" value="1" />
   </component>
-  <component name="MavenImportPreferences">
-    <option name="importingSettings">
-      <MavenImportingSettings>
-        <option name="workspaceImportEnabled" value="true" />
-      </MavenImportingSettings>
-    </option>
-  </component>
   <component name="ProjectId" id="2Y1w1tHoOzMIn4BEgyhwB9vPFFb" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
@@ -98,14 +50,38 @@
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
     &quot;WebServerToolWindowFactoryState&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;development&quot;,
     &quot;last_opened_file_path&quot;: &quot;C:/Users/arsen/IdeaProjects/FoodChain/FoodChain&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
     &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
     &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
 }</component>
+  <component name="RunManager">
+    <configuration name="Main" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="cz.cvut.fel.omo.Main" />
+      <module name="FoodChain" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="cz.cvut.fel.omo.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Application.Main" />
+      </list>
+    </recent_temporary>
+  </component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
@@ -124,6 +100,7 @@
       <workItem from="1702396132710" duration="59000" />
       <workItem from="1702988573932" duration="5867000" />
       <workItem from="1703600181617" duration="5897000" />
+      <workItem from="1703688536952" duration="1008000" />
     </task>
     <servers />
   </component>
@@ -146,10 +123,20 @@
       <breakpoints>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/parties/WheatProductionStrategy.java</url>
-          <line>18</line>
+          <line>21</line>
           <option name="timeStamp" value="2" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/transactions/ChannelManager.java</url>
+          <line>28</line>
+          <option name="timeStamp" value="3" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
+  </component>
+  <component name="com.intellij.coverage.CoverageDataManagerImpl">
+    <SUITE FILE_PATH="coverage/omo_foodchain$Main.ic" NAME="Main Coverage Results" MODIFIED="1703688464537" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false">
+      <FILTER>cz.cvut.fel.omo.*</FILTER>
+    </SUITE>
   </component>
 </project>
