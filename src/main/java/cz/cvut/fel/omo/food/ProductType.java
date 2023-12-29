@@ -6,6 +6,7 @@ public enum ProductType
 {
     Wheat(ChannelType.Grain),
     Pork(ChannelType.Meat),
+    Flour(ChannelType.Grain),
     Money(ChannelType.Money);
 
     private ChannelType channelType;

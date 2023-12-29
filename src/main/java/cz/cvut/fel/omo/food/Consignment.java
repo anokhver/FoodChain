@@ -7,10 +7,16 @@ import java.util.List;
 
 public class Consignment extends Product
 {
-    public Consignment(ProductType type, int quantity)
+    public Consignment(ProductType productType, int quantity)
     {
-        this.productType = type;
+        this.productType = productType;
         this.quantity = quantity;
+    }
+    public void transform(ProductType productType, int quantity)
+    {
+        this.productType = productType;
+        this.quantity = quantity;
+
     }
     protected ProductType productType;
     private List<Certificate> certificates;

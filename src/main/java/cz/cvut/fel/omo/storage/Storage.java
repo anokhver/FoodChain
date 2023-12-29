@@ -28,6 +28,16 @@ public class Storage
         }
         return false;
     }
+
+    public boolean removeConsignment(Consignment consignment)
+    {
+        return consignments.remove(consignment);
+    }
+
+    public List<Consignment> getAllConsignments()
+    {
+        return consignments;
+    }
     public Storage(StorageStrategy storageStrategy)
     {
         this.storageStrategy = storageStrategy;
