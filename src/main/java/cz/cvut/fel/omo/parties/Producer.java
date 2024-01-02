@@ -3,9 +3,12 @@ package cz.cvut.fel.omo.parties;
 import cz.cvut.fel.omo.SingletonLogger;
 import cz.cvut.fel.omo.comunication.MessageType;
 import cz.cvut.fel.omo.comunication.Observer;
+import cz.cvut.fel.omo.parties.acceptRequestStrategies.DecisionStrategy;
 import cz.cvut.fel.omo.parties.interfaces.Party;
+import cz.cvut.fel.omo.parties.interfaces.PartyType;
 import cz.cvut.fel.omo.parties.interfaces.RequestManager;
 import cz.cvut.fel.omo.parties.interfaces.RequestReceiver;
+import cz.cvut.fel.omo.parties.productionStrategies.ProductionStrategy;
 import cz.cvut.fel.omo.storage.Storage;
 import cz.cvut.fel.omo.storage.StorageStrategy;
 import cz.cvut.fel.omo.transactions.*;
@@ -17,8 +20,10 @@ public class Producer extends Party implements RequestManager, Observer
     private final RequestReceiver receiver;
     private final ProductionStrategy productionStrategy;
 
+
     public Producer(DecisionStrategy decisionStrategy, StorageStrategy storageStrategy, ProductionStrategy productionStrategy)
     {
+        super(PartyType.enPRODUCER, "producerCon.json");
         this.productionStrategy = productionStrategy;
         receiver=new BasicReceiver(this, decisionStrategy, storageStrategy);
     }
@@ -26,6 +31,11 @@ public class Producer extends Party implements RequestManager, Observer
     @Override
     public Transaction manageRequest(Request request)
     {
+        if(!this.allowRequestAccept.contains(request.sender().getPartyType()))
+        {
+            System.out.println(request.sender().toString() + " IS FORBIDDEN TO LISTEN TO AHAHHAHAh");
+            return null;
+        }
         TransactionReceiveResult result = receiver.receiveRequest(request);
         if (result.isAccepted())
         {

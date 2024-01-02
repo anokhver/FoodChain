@@ -1,13 +1,11 @@
 package cz.cvut.fel.omo.parties;
 
-import cz.cvut.fel.omo.SingletonLogger;
+import cz.cvut.fel.omo.parties.acceptRequestStrategies.DecisionStrategy;
 import cz.cvut.fel.omo.parties.interfaces.Party;
 import cz.cvut.fel.omo.parties.interfaces.RequestReceiver;
 import cz.cvut.fel.omo.storage.Storage;
 import cz.cvut.fel.omo.storage.StorageStrategy;
 import cz.cvut.fel.omo.transactions.*;
-
-import java.util.logging.Level;
 
 public class BasicReceiver implements RequestReceiver {
 

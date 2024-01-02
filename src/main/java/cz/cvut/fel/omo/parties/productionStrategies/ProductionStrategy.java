@@ -1,4 +1,4 @@
-package cz.cvut.fel.omo.parties;
+package cz.cvut.fel.omo.parties.productionStrategies;
 
 import cz.cvut.fel.omo.storage.Storage;
 

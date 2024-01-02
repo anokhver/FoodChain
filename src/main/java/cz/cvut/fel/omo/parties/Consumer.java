@@ -1,19 +1,23 @@
 package cz.cvut.fel.omo.parties;
 
-import cz.cvut.fel.omo.SingletonLogger;
 import cz.cvut.fel.omo.comunication.MessageType;
 import cz.cvut.fel.omo.comunication.Observer;
 import cz.cvut.fel.omo.food.ProductType;
 import cz.cvut.fel.omo.parties.interfaces.Party;
+import cz.cvut.fel.omo.parties.interfaces.PartyType;
 import cz.cvut.fel.omo.parties.interfaces.RequestSender;
 import cz.cvut.fel.omo.transactions.Request;
 import cz.cvut.fel.omo.transactions.Transaction;
 
-import java.util.logging.Level;
-
 public class Consumer extends Party implements RequestSender, Observer
 {
-    private RequestSender sender = new BasicSender();
+    private final RequestSender sender = new BasicSender();
+
+    public Consumer()
+    {
+        super(PartyType.enCONSUMER, "consumerCon.json");
+    }
+
     @Override
     public Transaction sendRequest(Request request)
     {
@@ -38,7 +42,6 @@ public class Consumer extends Party implements RequestSender, Observer
         if (type==MessageType.Tick)
         {
             generateRequest();
-            SingletonLogger.getInstance().log(Level.INFO, "Consumer ticked");
         }
     }
 

@@ -1,9 +1,7 @@
 package cz.cvut.fel.omo.parties;
 
-import cz.cvut.fel.omo.parties.interfaces.Party;
-import cz.cvut.fel.omo.parties.interfaces.RequestManager;
-import cz.cvut.fel.omo.parties.interfaces.RequestReceiver;
-import cz.cvut.fel.omo.parties.interfaces.RequestSender;
+import cz.cvut.fel.omo.parties.acceptRequestStrategies.DecisionStrategy;
+import cz.cvut.fel.omo.parties.interfaces.*;
 import cz.cvut.fel.omo.storage.StorageStrategy;
 import cz.cvut.fel.omo.transactions.*;
 
@@ -14,6 +12,7 @@ public class Seller extends Party implements RequestManager, RequestSender
 
     public Seller(DecisionStrategy decisionStrategy, StorageStrategy storageStrategy)
     {
+        super(PartyType.enSELLER, "sellerCon.json");
         this.sender = new BasicSender();
         receiver=new BasicReceiver(this, decisionStrategy, storageStrategy);
     }

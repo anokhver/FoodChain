@@ -11,8 +11,6 @@ public class BasicSender implements RequestSender
     @Override
     public Transaction sendRequest(Request request)
     {
-        SingletonLogger.getInstance().log(Level.INFO, "Was send request on " + request.productType().toString());
-
         ChannelType type = request.productType().getChannelType();
         Channel channel = ChannelManager.getInstance().getChannelOfType(type);
         return channel.receiveRequest(request);
