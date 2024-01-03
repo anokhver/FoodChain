@@ -28,7 +28,7 @@ public class Main
         SingletonLogger.getInstance().log(Level.INFO, "Adding parties to the observation system");
 
         ChannelManager.getInstance().getChannelOfType(ChannelType.Grain).addListener(farmer);
-        //ChannelManager.getInstance().getChannelOfType(ChannelType.Grain).addListener(seller);
+        ChannelManager.getInstance().getChannelOfType(ChannelType.Grain).addListener(seller);
 
         TimeManager manager = new TimeManager(2000,2000);
         manager.addObserver(consumer);

@@ -26,10 +26,11 @@ public class BasicReceiver implements RequestReceiver {
     public TransactionReceiveResult receiveRequest(Request request)
     {
 
-        if (!decisionStrategy.decide(request, storage))
+        if (!owner.canAccept(request.sender().getPartyType()) || !decisionStrategy.decide(request, storage))
         {
             return TransactionReceiveResult.createDeclinedTransaction();
         }
+
         if (storage.hasEnoughProduct(request.productType(),request.quantity()))
         {
             ChannelType type = request.productType().getChannelType();

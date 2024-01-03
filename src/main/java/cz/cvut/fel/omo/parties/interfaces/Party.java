@@ -48,6 +48,10 @@ public abstract class Party
         }
     }
 
+    public Boolean canAccept(PartyType type)
+    {
+        return this.allowRequestAccept.contains(type);
+    }
     public PartyType getPartyType() {
         return partyType;
     }

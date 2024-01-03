@@ -31,15 +31,11 @@ public class Producer extends Party implements RequestManager, Observer
     @Override
     public Transaction manageRequest(Request request)
     {
-        if(!this.allowRequestAccept.contains(request.sender().getPartyType()))
-        {
-            System.out.println(request.sender().toString() + " IS FORBIDDEN TO LISTEN TO AHAHHAHAh");
-            return null;
-        }
+
         TransactionReceiveResult result = receiver.receiveRequest(request);
         if (result.isAccepted())
         {
-            SingletonLogger.getInstance().log(Level.INFO, "Accepted request on " + request.productType().toString() + " " + request.quantity());
+            SingletonLogger.getInstance().log(Level.INFO, "Accepted request on " + request.productType().toString() + " " + request.quantity() + " from" + request.sender().toString());
             return result.getTransaction();
         }
         return null;

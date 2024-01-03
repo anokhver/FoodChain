@@ -21,7 +21,6 @@ public class Processor extends Party implements RequestManager, RequestSender
     @Override
     public Transaction manageRequest(Request request)
     {
-
         TransactionReceiveResult result =  receiver.receiveRequest(request);
 
         if (result.isAccepted())
