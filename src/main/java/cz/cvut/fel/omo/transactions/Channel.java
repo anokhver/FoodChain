@@ -51,7 +51,7 @@ public class Channel implements Observer
     @Override
     public void OnNotified(Object sender, MessageType type, Object data)
     {
-        if (type == MessageType.TransactionConfirmed)
+        if (type == MessageType.TransactionStarted)
         {
             Transaction transaction = (Transaction)sender;
             transaction.setPreviousTransaction(lastTransaction);

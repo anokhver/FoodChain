@@ -4,14 +4,16 @@ import cz.cvut.fel.omo.comunication.MessageType;
 import cz.cvut.fel.omo.comunication.Observable;
 import cz.cvut.fel.omo.comunication.Observer;
 import cz.cvut.fel.omo.comunication.SimpleObservable;
+import cz.cvut.fel.omo.time.TimeManager;
 
 public final class Transaction implements Observable, Observer
 {
     private Transaction previousTransaction;
     private final TransactionInvolvedParties involvedParties;
     private final TransactionData data;
-    private boolean isWaiting = true;
+    private TransactionState state = TransactionState.Waiting;
     private final Observable observable = new SimpleObservable();
+    private int elapsedDuration = 0;
     Transaction(TransactionInvolvedParties involvedParties, TransactionData data)
     {
         this.involvedParties=involvedParties;
@@ -22,11 +24,32 @@ public final class Transaction implements Observable, Observer
         previousTransaction = transaction;
     }
 
-    private void executeTransaction()
+    private void startExecution()
     {
-        isWaiting = false;
-        //TODO executionLogic
-        notifyObservers(this, MessageType.TransactionEnded, null);
+        state=TransactionState.InProgress;
+        TimeManager.getInstance().addObserver(this);
+        notifyObservers(this, MessageType.TransactionStarted, null);
+    }
+
+    private void progressTransaction()
+    {
+        if (state!=TransactionState.InProgress)
+        {
+            return;
+        }
+        elapsedDuration++;
+        if (elapsedDuration>=data.duration())
+        {
+            endTransaction();
+        }
+    }
+
+    private void endTransaction()
+    {
+        state = TransactionState.Executed;
+        TimeManager.getInstance().removeObserver(this);
+
+        notifyObservers(this,MessageType.TransactionEnded, null);
     }
 
     @Override
@@ -50,6 +73,14 @@ public final class Transaction implements Observable, Observer
     @Override
     public void OnNotified(Object sender, MessageType type, Object data)
     {
-        executeTransaction();
+        if (type==MessageType.TransactionEnded) //Previous transaction in chain ended and notified next to start execution
+        {
+            startExecution();
+        }
+        if (type == MessageType.Tick)
+        {
+            progressTransaction();
+        }
+
     }
 }

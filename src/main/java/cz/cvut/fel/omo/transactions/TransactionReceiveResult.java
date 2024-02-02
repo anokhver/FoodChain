@@ -3,8 +3,8 @@ package cz.cvut.fel.omo.transactions;
 public class TransactionReceiveResult
 {
     private final Transaction transaction;
-    private final TransactionState state;
-    private TransactionReceiveResult(Transaction transaction, TransactionState state)
+    private final TransactionStatus state;
+    private TransactionReceiveResult(Transaction transaction, TransactionStatus state)
     {
         this.transaction = transaction;
         this.state = state;
@@ -12,17 +12,17 @@ public class TransactionReceiveResult
 
     public static TransactionReceiveResult createDeclinedTransaction()
     {
-        return new TransactionReceiveResult(null, TransactionState.Declined);
+        return new TransactionReceiveResult(null, TransactionStatus.Declined);
     }
 
     public static TransactionReceiveResult createImpossibleTransactionResult()
     {
-        return new TransactionReceiveResult(null, TransactionState.Impossible);
+        return new TransactionReceiveResult(null, TransactionStatus.Impossible);
     }
 
     public static TransactionReceiveResult createAcceptedTransactionResult(Transaction transaction)
     {
-        return new TransactionReceiveResult(transaction, TransactionState.Accepted);
+        return new TransactionReceiveResult(transaction, TransactionStatus.Accepted);
     }
 
     public Transaction getTransaction()
@@ -32,16 +32,16 @@ public class TransactionReceiveResult
 
     public Boolean isDeclined()
     {
-        return state.equals(TransactionState.Declined);
+        return state.equals(TransactionStatus.Declined);
     }
 
     public Boolean сanBeFulfilled()
     {
-        return state!=TransactionState.Impossible;
+        return state!= TransactionStatus.Impossible;
     }
 
     public Boolean isAccepted()
     {
-        return state==TransactionState.Accepted;
+        return state== TransactionStatus.Accepted;
     }
 }

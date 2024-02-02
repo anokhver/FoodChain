@@ -1,24 +1,25 @@
 package cz.cvut.fel.omo.time;
 
-import cz.cvut.fel.omo.comunication.MessageType;
-import cz.cvut.fel.omo.comunication.Observable;
-import cz.cvut.fel.omo.comunication.Observer;
-import cz.cvut.fel.omo.comunication.SimpleObservable;
+import cz.cvut.fel.omo.comunication.*;
 
 import java.util.Timer;
 import java.util.TimerTask;
 
 public class TimeManager implements Observable
 {
-    private SimpleObservable observable = new SimpleObservable();
+    private static final TimeManager instance = new TimeManager();
+    private Observable observable = new TimeManagerObservable();
     private Timer timer = new Timer();
-    private int delay;
-    private int period;
-    public TimeManager(int delay, int period)
+    private int delay = 1;  //
+    private int period = 1; //Get those values from config
+    private TimeManager()
     {
-        this.delay=delay;
-        this.period=period;
         tick();
+    }
+
+    public static TimeManager getInstance()
+    {
+        return instance;
     }
 
     private void tick()

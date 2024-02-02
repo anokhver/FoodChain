@@ -11,7 +11,7 @@ import java.util.logging.Level;
 public class WheatProductionStrategy implements ProductionStrategy
 {
     int timeCounter = 0;
-    final int growingTime = 5;
+    final int growingTime = 1;
     final ProductType productType = ProductType.Wheat;
     int outputQuantity = 10;
     @Override

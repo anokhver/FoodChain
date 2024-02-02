@@ -30,7 +30,7 @@ public class Main
         ChannelManager.getInstance().getChannelOfType(ChannelType.Grain).addListener(farmer);
         ChannelManager.getInstance().getChannelOfType(ChannelType.Grain).addListener(seller);
 
-        TimeManager manager = new TimeManager(2000,2000);
+        TimeManager manager = TimeManager.getInstance();
         manager.addObserver(consumer);
         manager.addObserver(farmer);
 

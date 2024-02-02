@@ -12,10 +12,7 @@ import cz.cvut.fel.omo.storage.Storage;
 import cz.cvut.fel.omo.storage.StorageStrategy;
 import cz.cvut.fel.omo.transactions.*;
 
-import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 
 public class Processor extends Party implements RequestManager, RequestSender
@@ -29,6 +26,7 @@ public class Processor extends Party implements RequestManager, RequestSender
     {
         super(PartyType.enPROCESSOR, "processorCon.json");
         this.sender = new BasicSender();
+        this.processingStrategy = processingStrategy;
         receiver=new BasicReceiver(this, decisionStrategy, storageStrategy);
     }
     @Override
@@ -70,9 +68,4 @@ public class Processor extends Party implements RequestManager, RequestSender
         return sender.sendRequest(request);
     }
 
-    @Override
-    public void OnTransactionEnded(Transaction transaction)
-    {
-
-    }
 }
