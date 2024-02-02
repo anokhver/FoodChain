@@ -1,0 +1,21 @@
+{
+  "storageStrategies": [
+    {
+      "strategyType": "ShortTermStorage",
+      "productTypes": ["Meat"],
+      "temperature": "-5",
+      "humidity": "80",
+      "ventilation": "10",
+      "daysToExpire": 5
+
+    },
+    {
+      "strategyType": "LongTermStorage",
+      "productTypes": ["Grain"],
+      "temperature": "5",
+      "humidity": "60",
+      "ventilation": "5",
+      "daysToExpire": 30
+    }
+  ]
+}
