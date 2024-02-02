@@ -1,3 +1,5 @@
 {
-  "allowedPartyTypes": ["enSELLER"]
+  "allowedPartyTypes": ["enSELLER"],
+  "wheatProducts": [],
+  "meatProducts": []
 }

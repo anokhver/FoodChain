@@ -11,7 +11,6 @@ public class Storage
     private StorageStrategy storageStrategy;
     private List<Consignment> consignments = new ArrayList<>();
 
-
     public void addConsignment(Consignment consignment)
     {
         consignments.add(consignment);
