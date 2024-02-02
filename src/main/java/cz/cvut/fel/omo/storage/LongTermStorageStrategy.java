@@ -11,11 +11,6 @@ public class LongTermStorageStrategy extends AbstractStorageStrategy
     }
 
     @Override
-    public void store(List<Consignment> consignments, Consignment consignment) {
-
-    }
-
-    @Override
     public void oneDayPass() {
 
     }

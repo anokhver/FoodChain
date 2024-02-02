@@ -5,11 +5,20 @@ import cz.cvut.fel.omo.food.ProductType;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 public class Storage
 {
+    private final String id;
+
     private StorageStrategy storageStrategy;
     private List<Consignment> consignments = new ArrayList<>();
+
+    public Storage(StorageStrategy storageStrategy)
+    {
+        id = UUID.randomUUID().toString();
+        this.storageStrategy = storageStrategy;
+    }
 
     public void addConsignment(Consignment consignment)
     {
@@ -27,8 +36,5 @@ public class Storage
         }
         return false;
     }
-    public Storage(StorageStrategy storageStrategy)
-    {
-        this.storageStrategy = storageStrategy;
-    }
+
 }

@@ -1,5 +1,6 @@
 package cz.cvut.fel.omo.parties.interfaces;
 
+import cz.cvut.fel.omo.food.Consignment;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
@@ -8,14 +9,17 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.EnumSet;
+import java.util.UUID;
 
 public abstract class Party
 {
     //TODO what should be protected and what should be private that is the question :(
+    private final String id;
     protected final PartyType partyType;
     protected final EnumSet<PartyType> allowRequestAccept;
     protected Party(PartyType newType, String configName)
     {
+        id = UUID.randomUUID().toString();
         JSONObject jsonConfig = loadJsonConfig(configName);
         this.allowRequestAccept = loadAllowedPartyTypes(jsonConfig);
         this.partyType = newType;
@@ -48,6 +52,14 @@ public abstract class Party
         }
     }
 
+
+    /***
+     * Create certificate for the product
+     */
+    private void createCertificate(Consignment consignment) {
+        //TODO
+    }
+
     public Boolean canAccept(PartyType type)
     {
         return this.allowRequestAccept.contains(type);
@@ -55,5 +67,6 @@ public abstract class Party
     public PartyType getPartyType() {
         return partyType;
     }
+
 
 }

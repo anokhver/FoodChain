@@ -1,4 +1,4 @@
-package cz.cvut.fel.omo.reports;
+package cz.cvut.fel.omo.proccesesData.reports;
 
 public class FoodChainReport extends Report
 {

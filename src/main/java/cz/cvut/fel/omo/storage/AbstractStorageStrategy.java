@@ -14,6 +14,7 @@ public abstract class AbstractStorageStrategy implements StorageStrategy {
     protected int daysToExpire;
     protected int ventilation;
 
+
     /***
      * Constructor for the storage strategy
      * @param storageType type of the storage strategy

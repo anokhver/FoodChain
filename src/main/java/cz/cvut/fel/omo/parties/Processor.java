@@ -1,5 +1,6 @@
 package cz.cvut.fel.omo.parties;
 
+import cz.cvut.fel.omo.food.Consignment;
 import cz.cvut.fel.omo.parties.acceptRequestStrategies.DecisionStrategy;
 import cz.cvut.fel.omo.parties.interfaces.*;
 import cz.cvut.fel.omo.storage.StorageStrategy;
@@ -42,5 +43,13 @@ public class Processor extends Party implements RequestManager, RequestSender
     public Transaction sendRequest(Request request)
     {
         return sender.sendRequest(request);
+    }
+
+
+    //TODO manage every tick action
+    //TODO make the processing
+    private void process()
+    {
+
     }
 }
