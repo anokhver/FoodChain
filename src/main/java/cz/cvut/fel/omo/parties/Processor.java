@@ -1,5 +1,7 @@
 package cz.cvut.fel.omo.parties;
 
+import cz.cvut.fel.omo.parties.acceptRequestStrategies.DecisionStrategy;
+import cz.cvut.fel.omo.parties.interfaces.*;
 import cz.cvut.fel.omo.food.Consignment;
 import cz.cvut.fel.omo.food.ProductType;
 import cz.cvut.fel.omo.parties.interfaces.Party;
@@ -15,6 +17,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+
 public class Processor extends Party implements RequestManager, RequestSender
 {
     private final RequestReceiver receiver;
@@ -24,9 +27,9 @@ public class Processor extends Party implements RequestManager, RequestSender
 
     public Processor(DecisionStrategy decisionStrategy, StorageStrategy storageStrategy, ProcessingStrategy processingStrategy)
     {
+        super(PartyType.enPROCESSOR, "processorCon.json");
         this.sender = new BasicSender();
         receiver=new BasicReceiver(this, decisionStrategy, storageStrategy);
-        this.processingStrategy = processingStrategy;
     }
     @Override
     public Transaction manageRequest(Request request)
@@ -70,6 +73,6 @@ public class Processor extends Party implements RequestManager, RequestSender
     @Override
     public void OnTransactionEnded(Transaction transaction)
     {
-        
+
     }
 }

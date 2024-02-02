@@ -1,5 +1,6 @@
 package cz.cvut.fel.omo.parties;
 
+import cz.cvut.fel.omo.parties.acceptRequestStrategies.DecisionStrategy;
 import cz.cvut.fel.omo.parties.interfaces.Party;
 import cz.cvut.fel.omo.parties.interfaces.RequestReceiver;
 import cz.cvut.fel.omo.storage.Storage;
@@ -24,10 +25,12 @@ public class BasicReceiver implements RequestReceiver {
     @Override
     public TransactionReceiveResult receiveRequest(Request request)
     {
-        if (!decisionStrategy.decide(request, storage))
+
+        if (!owner.canAccept(request.sender().getPartyType()) || !decisionStrategy.decide(request, storage))
         {
             return TransactionReceiveResult.createDeclinedTransaction();
         }
+
         if (storage.hasEnoughProduct(request.productType(),request.quantity()))
         {
             ChannelType type = request.productType().getChannelType();

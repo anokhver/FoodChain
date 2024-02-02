@@ -4,13 +4,20 @@ import cz.cvut.fel.omo.comunication.MessageType;
 import cz.cvut.fel.omo.comunication.Observer;
 import cz.cvut.fel.omo.food.ProductType;
 import cz.cvut.fel.omo.parties.interfaces.Party;
+import cz.cvut.fel.omo.parties.interfaces.PartyType;
 import cz.cvut.fel.omo.parties.interfaces.RequestSender;
 import cz.cvut.fel.omo.transactions.Request;
 import cz.cvut.fel.omo.transactions.Transaction;
 
 public class Consumer extends Party implements RequestSender, Observer
 {
-    private RequestSender sender = new BasicSender();
+    private final RequestSender sender = new BasicSender();
+
+    public Consumer()
+    {
+        super(PartyType.enCONSUMER, "consumerCon.json");
+    }
+
     @Override
     public Transaction sendRequest(Request request)
     {
@@ -28,13 +35,13 @@ public class Consumer extends Party implements RequestSender, Observer
         Request request = new Request(this, productType, quantity, maxDuration, 0, price);
         sendRequest(request);
     }
+
     @Override
     public void OnNotified(Object sender, MessageType type, Object data)
     {
         if (type==MessageType.Tick)
         {
             generateRequest();
-            System.out.println("Consumer ticked");
         }
     }
 
