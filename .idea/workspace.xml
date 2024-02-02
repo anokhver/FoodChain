@@ -4,13 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="d0f8a12a-8403-4fa8-bf33-59daae0cd114" name="Changes" comment="Implementing proper hierarchy of communication between parties">
+    <list default="true" id="d0f8a12a-8403-4fa8-bf33-59daae0cd114" name="Changes" comment="Changing default resiveRequest logic to take into consideration hierarchy">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/configs/procesorCon.json" beforeDir="false" afterPath="$PROJECT_DIR$/configs/procesorCon.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/Main.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/parties/BasicReceiver.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/parties/BasicReceiver.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/parties/Processor.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/parties/Processor.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/parties/Producer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/parties/Producer.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/parties/interfaces/Party.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/parties/interfaces/Party.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/SingletonLogger.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/SingletonLogger.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -105,7 +103,9 @@
       <workItem from="1703600181617" duration="5897000" />
       <workItem from="1703688536952" duration="4944000" />
       <workItem from="1704219364611" duration="6987000" />
-      <workItem from="1704278412256" duration="709000" />
+      <workItem from="1704278412256" duration="4870000" />
+      <workItem from="1704740137395" duration="829000" />
+      <workItem from="1706686292403" duration="6000" />
     </task>
     <task id="LOCAL-00001" summary="Adding basic logging">
       <option name="closed" value="true" />
@@ -123,7 +123,15 @@
       <option name="project" value="LOCAL" />
       <updated>1704227084129</updated>
     </task>
-    <option name="localTasksCounter" value="3" />
+    <task id="LOCAL-00003" summary="Changing default resiveRequest logic to take into consideration hierarchy">
+      <option name="closed" value="true" />
+      <created>1704279237310</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1704279237310</updated>
+    </task>
+    <option name="localTasksCounter" value="4" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -143,7 +151,8 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Adding basic logging" />
     <MESSAGE value="Implementing proper hierarchy of communication between parties" />
-    <option name="LAST_COMMIT_MESSAGE" value="Implementing proper hierarchy of communication between parties" />
+    <MESSAGE value="Changing default resiveRequest logic to take into consideration hierarchy" />
+    <option name="LAST_COMMIT_MESSAGE" value="Changing default resiveRequest logic to take into consideration hierarchy" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

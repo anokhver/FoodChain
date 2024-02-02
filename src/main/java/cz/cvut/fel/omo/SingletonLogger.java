@@ -10,7 +10,7 @@ public class SingletonLogger {
 
     private SingletonLogger() {
         try {
-            FileHandler fileHandler = new FileHandler("foodChain.log");
+            FileHandler fileHandler = new FileHandler("log/foodChain.log");
             INSTANCE.addHandler(fileHandler);
         } catch (IOException e) {
             e.printStackTrace(); // handle the exception according to your needs
