@@ -7,12 +7,7 @@ import java.util.List;
 public class LongTermStorageStrategy extends AbstractStorageStrategy
 {
     public LongTermStorageStrategy() {
-        super(StorageType.LongTermStorage, "StorageStrategy");
-    }
-
-    @Override
-    public void store(List<Consignment> consignments, Consignment consignment) {
-
+        super(StorageType.LongTermStorage, "StorageStrategyCon.json");
     }
 
     @Override

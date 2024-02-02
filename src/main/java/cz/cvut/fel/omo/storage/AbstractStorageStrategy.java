@@ -14,6 +14,7 @@ public abstract class AbstractStorageStrategy implements StorageStrategy {
     protected int daysToExpire;
     protected int ventilation;
 
+
     /***
      * Constructor for the storage strategy
      * @param storageType type of the storage strategy
@@ -42,7 +43,7 @@ public abstract class AbstractStorageStrategy implements StorageStrategy {
 
             for (int i = 0; i < storageStrategies.length(); i++) {
                 JSONObject strategy = storageStrategies.getJSONObject(i);
-                if (StorageType.valueOf(strategy.getString("strategyType").toUpperCase()) == storageType) {
+                if (StorageType.valueOf(strategy.getString("strategyType")) == storageType) {
                     return strategy;
                 }
             }

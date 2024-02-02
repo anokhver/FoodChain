@@ -41,9 +41,9 @@ public class Channel implements Observer
         return null;
     }
 
-    public Transaction createTransaction(TransactionInvolvedParties parties, TransactionData data)
+    public Transaction createTransaction(TransactionInvolvedParties parties, TransactionData data, boolean executeImmediately)
     {
-        Transaction transaction = new Transaction(parties, data);
+        Transaction transaction = new Transaction(parties, data, executeImmediately);
         transaction.addObserver(this);
         return transaction;
     }

@@ -1,23 +1,22 @@
 package cz.cvut.fel.omo.parties;
 
+import cz.cvut.fel.omo.food.Consignment;
 import cz.cvut.fel.omo.parties.acceptRequestStrategies.DecisionStrategy;
 import cz.cvut.fel.omo.parties.interfaces.Party;
 import cz.cvut.fel.omo.parties.interfaces.RequestReceiver;
 import cz.cvut.fel.omo.storage.Storage;
-import cz.cvut.fel.omo.storage.StorageStrategy;
 import cz.cvut.fel.omo.transactions.*;
 
 public class BasicReceiver implements RequestReceiver {
 
 
-    protected final Storage storage;
+
     private final DecisionStrategy decisionStrategy;
 
     private final Party owner;
 
-    public BasicReceiver(Party owner, DecisionStrategy decisionStrategy, StorageStrategy storageStrategy)
+    public BasicReceiver(Party owner, DecisionStrategy decisionStrategy)
     {
-        storage = new Storage(storageStrategy);
         this.decisionStrategy = decisionStrategy;
         this.owner = owner;
     }
@@ -26,27 +25,25 @@ public class BasicReceiver implements RequestReceiver {
     @Override
     public TransactionReceiveResult receiveRequest(Request request)
     {
+        Storage storage = owner.getStorage();
 
         if (!owner.canAccept(request.sender().getPartyType()) || !decisionStrategy.decide(request, storage))
         {
             return TransactionReceiveResult.createDeclinedTransaction();
         }
 
-        if (storage.hasEnoughProduct(request.productType(),request.quantity()))
+        Consignment consignment = storage.getSuitableConsignment(request.productType(),request.quantity());
+        if (consignment!=null)
         {
             ChannelType type = request.productType().getChannelType();
             Channel channel = ChannelManager.getInstance().getChannelOfType(type);
             TransactionInvolvedParties parties = new TransactionInvolvedParties(request.sender(),owner);
-            TransactionData data = new TransactionData(type, request.quantity(), request.currentDuration(), request.price());
-            Transaction transaction = channel.createTransaction(parties, data);
+            TransactionData data = new TransactionData(consignment, request.price());
+            Transaction transaction = channel.createTransaction(parties, data, true);
+
             return TransactionReceiveResult.createAcceptedTransactionResult(transaction);
         }
         return TransactionReceiveResult.createImpossibleTransactionResult();
     }
 
-    @Override
-    public Storage getStorage()
-    {
-        return storage;
-    }
 }

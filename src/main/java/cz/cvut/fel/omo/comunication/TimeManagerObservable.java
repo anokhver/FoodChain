@@ -8,6 +8,7 @@ public class TimeManagerObservable implements Observable
 {
     List<Observer> producers = new ArrayList<>();
     List<Observer> consumers = new ArrayList();
+    List<Observer> otherObservers = new ArrayList();
 
     @Override
     public void addObserver(Observer observer)
@@ -16,10 +17,16 @@ public class TimeManagerObservable implements Observable
         {
             producers.add(observer);
         }
-        if (observer instanceof Consumer)
+        else if (observer instanceof Consumer)
         {
             consumers.add(observer);
         }
+        else
+        {
+            otherObservers.add(observer);
+        }
+
+
     }
 
     @Override
@@ -29,9 +36,13 @@ public class TimeManagerObservable implements Observable
         {
             producers.remove(observer);
         }
-        if (observer instanceof Consumer)
+        else if (observer instanceof Consumer)
         {
             consumers.remove(observer);
+        }
+        else
+        {
+            otherObservers.remove(observer);
         }
     }
 
@@ -42,9 +53,15 @@ public class TimeManagerObservable implements Observable
         {
             observer.OnNotified(sender,type,data);
         }
+        List<Observer> otherObserversCopy = new ArrayList<>(otherObservers); // Other observers are mostly transactions and they might change the content
+        for (var observer : otherObserversCopy)                              // of the collection which is not allowed so we create a copy to iterate over it
+        {
+            observer.OnNotified(sender,type, data);
+        }
         for (var observer : consumers)
         {
             observer.OnNotified(sender,type, data);
         }
+
     }
 }

@@ -1,10 +1,13 @@
 package cz.cvut.fel.omo.transactions;
 
+import cz.cvut.fel.omo.SingletonLogger;
 import cz.cvut.fel.omo.comunication.MessageType;
 import cz.cvut.fel.omo.comunication.Observable;
 import cz.cvut.fel.omo.comunication.Observer;
 import cz.cvut.fel.omo.comunication.SimpleObservable;
 import cz.cvut.fel.omo.time.TimeManager;
+
+import java.util.logging.Level;
 
 public final class Transaction implements Observable, Observer
 {
@@ -14,10 +17,13 @@ public final class Transaction implements Observable, Observer
     private TransactionState state = TransactionState.Waiting;
     private final Observable observable = new SimpleObservable();
     private int elapsedDuration = 0;
-    Transaction(TransactionInvolvedParties involvedParties, TransactionData data)
+    private int duration = 2;
+    Transaction(TransactionInvolvedParties involvedParties, TransactionData data, boolean executeImmediately)
     {
         this.involvedParties=involvedParties;
         this.data=data;
+        if (executeImmediately)
+            startExecution();
     }
     void setPreviousTransaction(Transaction transaction)
     {
@@ -26,6 +32,7 @@ public final class Transaction implements Observable, Observer
 
     private void startExecution()
     {
+        SingletonLogger.getInstance().log(Level.INFO, "Transaction started");
         state=TransactionState.InProgress;
         TimeManager.getInstance().addObserver(this);
         notifyObservers(this, MessageType.TransactionStarted, null);
@@ -33,12 +40,13 @@ public final class Transaction implements Observable, Observer
 
     private void progressTransaction()
     {
+        SingletonLogger.getInstance().log(Level.INFO, "Transaction progressed");
         if (state!=TransactionState.InProgress)
         {
             return;
         }
         elapsedDuration++;
-        if (elapsedDuration>=data.duration())
+        if (elapsedDuration>=duration)
         {
             endTransaction();
         }
@@ -46,10 +54,13 @@ public final class Transaction implements Observable, Observer
 
     private void endTransaction()
     {
+        SingletonLogger.getInstance().log(Level.INFO, "Transaction ended");
         state = TransactionState.Executed;
         TimeManager.getInstance().removeObserver(this);
-
+        involvedParties.sender().receiveProduct(data.consignment());
+        involvedParties.receiver().giveProduct(data.consignment());
         notifyObservers(this,MessageType.TransactionEnded, null);
+
     }
 
     @Override
@@ -83,4 +94,6 @@ public final class Transaction implements Observable, Observer
         }
 
     }
+
+    public TransactionData getData() { return data; }
 }

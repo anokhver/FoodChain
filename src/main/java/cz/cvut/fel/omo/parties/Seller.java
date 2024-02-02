@@ -1,5 +1,6 @@
 package cz.cvut.fel.omo.parties;
 
+import cz.cvut.fel.omo.food.Consignment;
 import cz.cvut.fel.omo.parties.acceptRequestStrategies.DecisionStrategy;
 import cz.cvut.fel.omo.parties.interfaces.*;
 import cz.cvut.fel.omo.storage.StorageStrategy;
@@ -12,9 +13,9 @@ public class Seller extends Party implements RequestManager, RequestSender
 
     public Seller(DecisionStrategy decisionStrategy, StorageStrategy storageStrategy)
     {
-        super(PartyType.enSELLER, "sellerCon.json");
+        super(PartyType.enSELLER, "sellerCon.json",storageStrategy);
         this.sender = new BasicSender();
-        receiver=new BasicReceiver(this, decisionStrategy, storageStrategy);
+        receiver=new BasicReceiver(this, decisionStrategy);
     }
     @Override
     public Transaction manageRequest(Request request)
@@ -32,7 +33,15 @@ public class Seller extends Party implements RequestManager, RequestSender
         Request newRequest = new Request(this, request.productType(), request.quantity(),
                 request.maxDuration(), request.currentDuration()+1,
                 request.price());
-        return sendRequest(newRequest);
+        Transaction previousTransactionInChain = sendRequest(newRequest);
+
+        ChannelType type = request.productType().getChannelType();
+        Channel channel = ChannelManager.getInstance().getChannelOfType(type);
+        TransactionInvolvedParties parties = new TransactionInvolvedParties(request.sender(),this);
+        TransactionData data = new TransactionData(previousTransactionInChain.getData().consignment(), request.price());
+        Transaction transaction = channel.createTransaction(parties, data,false);
+        previousTransactionInChain.addObserver(transaction);
+        return transaction;
     }
 
     @Override

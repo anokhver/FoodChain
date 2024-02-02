@@ -15,7 +15,7 @@ public class FlourMakingStrategy implements ProcessingStrategy
         if (initial.getFoodType()!= initialProductType)
             return;
         int newQuantity = (int)(initial.getQuantity()/quantityRatio);
-        initial.transform(resultingProductType, newQuantity);
+        //initial.transform(resultingProductType, newQuantity);
     }
 
     @Override

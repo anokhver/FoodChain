@@ -24,10 +24,10 @@ public class Processor extends Party implements RequestManager, RequestSender
 
     public Processor(DecisionStrategy decisionStrategy, StorageStrategy storageStrategy, ProcessingStrategy processingStrategy)
     {
-        super(PartyType.enPROCESSOR, "processorCon.json");
+        super(PartyType.enPROCESSOR, "processorCon.json",storageStrategy);
         this.sender = new BasicSender();
         this.processingStrategy = processingStrategy;
-        receiver=new BasicReceiver(this, decisionStrategy, storageStrategy);
+        receiver=new BasicReceiver(this, decisionStrategy);
     }
     @Override
     public Transaction manageRequest(Request request)
@@ -50,7 +50,6 @@ public class Processor extends Party implements RequestManager, RequestSender
 
     private void process()
     {
-        Storage storage = receiver.getStorage();
         ProductType initial = processingStrategy.getInitialProductType();
         List<Consignment> consignments = storage.getAllConsignments();
         for (var cons : consignments)

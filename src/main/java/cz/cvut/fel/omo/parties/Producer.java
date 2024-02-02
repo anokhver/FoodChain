@@ -23,9 +23,9 @@ public class Producer extends Party implements RequestManager, Observer
 
     public Producer(DecisionStrategy decisionStrategy, StorageStrategy storageStrategy, ProductionStrategy productionStrategy)
     {
-        super(PartyType.enPRODUCER, "producerCon.json");
+        super(PartyType.enPRODUCER, "producerCon.json",storageStrategy);
         this.productionStrategy = productionStrategy;
-        receiver=new BasicReceiver(this, decisionStrategy, storageStrategy);
+        receiver=new BasicReceiver(this, decisionStrategy);
     }
 
     @Override
@@ -43,7 +43,6 @@ public class Producer extends Party implements RequestManager, Observer
 
     private void produce()
     {
-        Storage storage = receiver.getStorage();
         productionStrategy.produce(storage);
     }
 

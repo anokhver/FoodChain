@@ -1,5 +1,8 @@
 package cz.cvut.fel.omo.parties.interfaces;
 
+import cz.cvut.fel.omo.food.Consignment;
+import cz.cvut.fel.omo.storage.Storage;
+import cz.cvut.fel.omo.storage.StorageStrategy;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
@@ -8,17 +11,22 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.EnumSet;
+import java.util.UUID;
 
 public abstract class Party
 {
     //TODO what should be protected and what should be private that is the question :(
+    protected final Storage storage;
+    private final String id;
     protected final PartyType partyType;
     protected final EnumSet<PartyType> allowRequestAccept;
-    protected Party(PartyType newType, String configName)
+    protected Party(PartyType newType, String configName, StorageStrategy storageStrategy)
     {
+        id = UUID.randomUUID().toString();
         JSONObject jsonConfig = loadJsonConfig(configName);
         this.allowRequestAccept = loadAllowedPartyTypes(jsonConfig);
         this.partyType = newType;
+        storage = new Storage(storageStrategy);
     }
 
     private JSONObject loadJsonConfig(String filePath) {
@@ -48,12 +56,31 @@ public abstract class Party
         }
     }
 
+
+    /***
+     * Create certificate for the product
+     */
+    private void createCertificate(Consignment consignment) {
+        //TODO
+    }
+
     public Boolean canAccept(PartyType type)
     {
         return this.allowRequestAccept.contains(type);
+    }
+
+    public void receiveProduct(Consignment consignment)
+    {
+        storage.addConsignment(consignment);
+    }
+
+    public void giveProduct(Consignment consignment)
+    {
+        storage.removeConsignment(consignment);
     }
     public PartyType getPartyType() {
         return partyType;
     }
 
+    public Storage getStorage() { return storage; }
 }

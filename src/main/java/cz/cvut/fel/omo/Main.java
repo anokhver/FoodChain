@@ -17,7 +17,7 @@ public class Main
     {
 
         SingletonLogger.getInstance().log(Level.INFO, "Consumer was created in main");
-        Consumer consumer = new Consumer();
+        Consumer consumer = new Consumer(new LongTermStorageStrategy());
 
         SingletonLogger.getInstance().log(Level.INFO, "Seller was created in main");
         Seller seller = new Seller(new AcceptIfPossibleStrategy(), new LongTermStorageStrategy());

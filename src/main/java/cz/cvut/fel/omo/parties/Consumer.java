@@ -6,6 +6,7 @@ import cz.cvut.fel.omo.food.ProductType;
 import cz.cvut.fel.omo.parties.interfaces.Party;
 import cz.cvut.fel.omo.parties.interfaces.PartyType;
 import cz.cvut.fel.omo.parties.interfaces.RequestSender;
+import cz.cvut.fel.omo.storage.StorageStrategy;
 import cz.cvut.fel.omo.transactions.Request;
 import cz.cvut.fel.omo.transactions.Transaction;
 
@@ -13,9 +14,9 @@ public class Consumer extends Party implements RequestSender, Observer
 {
     private final RequestSender sender = new BasicSender();
 
-    public Consumer()
+    public Consumer(StorageStrategy storageStrategy)
     {
-        super(PartyType.enCONSUMER, "consumerCon.json");
+        super(PartyType.enCONSUMER, "consumerCon.json", storageStrategy);
     }
 
     @Override
@@ -29,7 +30,7 @@ public class Consumer extends Party implements RequestSender, Observer
         //TODO replace this mock method with some request generation
 
         ProductType productType = ProductType.Wheat;
-        int quantity = 10;
+        int quantity = 7;
         int maxDuration = 3;
         int price = 10;
         Request request = new Request(this, productType, quantity, maxDuration, 0, price);

@@ -5,27 +5,54 @@ import cz.cvut.fel.omo.food.ProductType;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 public class Storage
 {
+    private final String id;
+
     private StorageStrategy storageStrategy;
     private List<Consignment> consignments = new ArrayList<>();
+
+    public Storage(StorageStrategy storageStrategy)
+    {
+        id = UUID.randomUUID().toString();
+        this.storageStrategy = storageStrategy;
+    }
 
     public void addConsignment(Consignment consignment)
     {
         consignments.add(consignment);
     }
 
-    public boolean hasEnoughProduct(ProductType productType, int quantity)
+    public Consignment getSuitableConsignment(ProductType productType, int quantity)
     {
-        for (Consignment cons : consignments)
+        List<Consignment> consignmentsCopy = new ArrayList<>(consignments);
+        for (Consignment cons : consignmentsCopy)
         {
-            if (cons.getFoodType().equals(productType) && cons.getQuantity() >= quantity)
+            if (cons.isReserved())
             {
-                return true;
+                continue;
             }
+            if (!cons.getFoodType().equals(productType))
+            {
+                continue;
+            }
+            if (cons.getQuantity() < quantity)
+            {
+                continue;
+            }
+            if (cons.getQuantity() == quantity)
+            {
+                cons.reserve();
+                return cons;
+            }
+            Consignment splittedConsignment = cons.split(quantity);
+            addConsignment(splittedConsignment);
+            splittedConsignment.reserve();
+            return splittedConsignment;
         }
-        return false;
+        return null;
     }
 
     public boolean removeConsignment(Consignment consignment)
@@ -36,9 +63,5 @@ public class Storage
     public List<Consignment> getAllConsignments()
     {
         return consignments;
-    }
-    public Storage(StorageStrategy storageStrategy)
-    {
-        this.storageStrategy = storageStrategy;
     }
 }
