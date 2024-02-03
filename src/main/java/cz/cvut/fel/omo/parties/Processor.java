@@ -2,6 +2,7 @@ package cz.cvut.fel.omo.parties;
 
 import cz.cvut.fel.omo.parties.acceptRequestStrategies.DecisionStrategy;
 import cz.cvut.fel.omo.parties.interfaces.*;
+import cz.cvut.fel.omo.proccesesData.reports.SecurityReportGenerator;
 import cz.cvut.fel.omo.sendable.Consignment;
 import cz.cvut.fel.omo.sendable.ProductType;
 import cz.cvut.fel.omo.parties.interfaces.Party;
@@ -21,9 +22,9 @@ public class Processor extends Party implements RequestManager, RequestSender
 
     private final ProcessingStrategy processingStrategy;
 
-    public Processor(DecisionStrategy decisionStrategy, StorageStrategy storageStrategy, ProcessingStrategy processingStrategy, int money)
+    public Processor(DecisionStrategy decisionStrategy, StorageStrategy storageStrategy, ProcessingStrategy processingStrategy, int money, SecurityReportGenerator securityReportGenerator)
     {
-        super(PartyType.enPROCESSOR, "processorCon.json",storageStrategy, money);
+        super(PartyType.enPROCESSOR, "processorCon.json",storageStrategy, money, securityReportGenerator);
         this.sender = new BasicSender();
         this.processingStrategy = processingStrategy;
         receiver=new BasicReceiver(this, decisionStrategy);

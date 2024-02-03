@@ -2,6 +2,7 @@ package cz.cvut.fel.omo.parties.interfaces;
 
 import cz.cvut.fel.omo.proccesesData.CustomPublicKey;
 import cz.cvut.fel.omo.proccesesData.certificates.Certificate;
+import cz.cvut.fel.omo.proccesesData.reports.SecurityReportGenerator;
 import cz.cvut.fel.omo.sendable.Consignment;
 import cz.cvut.fel.omo.storage.Storage;
 import cz.cvut.fel.omo.storage.StorageStrategy;
@@ -29,7 +30,7 @@ public abstract class Party
     protected final EnumSet<PartyType> allowRequestAccept;
     private final CustomPublicKey publicKey;
 
-    protected Party(PartyType newType, String configName, StorageStrategy storageStrategy, int money)
+    protected Party(PartyType newType, String configName, StorageStrategy storageStrategy, int money, SecurityReportGenerator securityReportGenerator)
     {
         id = UUID.randomUUID().toString();
         publicKey = new CustomPublicKey();
@@ -37,7 +38,7 @@ public abstract class Party
         JSONObject jsonConfig = loadJsonConfig(configName);
         this.allowRequestAccept = loadAllowedPartyTypes(jsonConfig);
         this.partyType = newType;
-        storage = new Storage(storageStrategy);
+        storage = new Storage(this, storageStrategy, securityReportGenerator);
         this.money = money;
     }
 
@@ -128,4 +129,6 @@ public abstract class Party
     public Storage getStorage() { return storage; }
 
     public int getMoney() { return money; }
+
+    public String getId() { return id; }
 }

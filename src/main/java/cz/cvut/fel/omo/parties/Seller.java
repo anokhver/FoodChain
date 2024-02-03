@@ -2,6 +2,7 @@ package cz.cvut.fel.omo.parties;
 
 import cz.cvut.fel.omo.parties.acceptRequestStrategies.DecisionStrategy;
 import cz.cvut.fel.omo.parties.interfaces.*;
+import cz.cvut.fel.omo.proccesesData.reports.SecurityReportGenerator;
 import cz.cvut.fel.omo.storage.StorageStrategy;
 import cz.cvut.fel.omo.transactions.*;
 
@@ -10,9 +11,9 @@ public class Seller extends Party implements RequestManager, RequestSender
     private final RequestReceiver receiver;
     private final RequestSender sender;
 
-    public Seller(DecisionStrategy decisionStrategy, StorageStrategy storageStrategy, int money)
+    public Seller(DecisionStrategy decisionStrategy, StorageStrategy storageStrategy, int money, SecurityReportGenerator securityReportGenerator)
     {
-        super(PartyType.enSELLER, "sellerCon.json",storageStrategy, money);
+        super(PartyType.enSELLER, "sellerCon.json",storageStrategy, money, securityReportGenerator);
         this.sender = new BasicSender();
         receiver=new BasicReceiver(this, decisionStrategy);
     }

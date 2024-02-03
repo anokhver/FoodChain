@@ -9,6 +9,7 @@ import cz.cvut.fel.omo.parties.interfaces.PartyType;
 import cz.cvut.fel.omo.parties.interfaces.RequestManager;
 import cz.cvut.fel.omo.parties.interfaces.RequestReceiver;
 import cz.cvut.fel.omo.parties.productionStrategies.ProductionStrategy;
+import cz.cvut.fel.omo.proccesesData.reports.SecurityReportGenerator;
 import cz.cvut.fel.omo.storage.Storage;
 import cz.cvut.fel.omo.storage.StorageStrategy;
 import cz.cvut.fel.omo.transactions.*;
@@ -21,9 +22,9 @@ public class Producer extends Party implements RequestManager, Observer
     private final ProductionStrategy productionStrategy;
 
 
-    public Producer(DecisionStrategy decisionStrategy, StorageStrategy storageStrategy, ProductionStrategy productionStrategy, int money)
+    public Producer(DecisionStrategy decisionStrategy, StorageStrategy storageStrategy, ProductionStrategy productionStrategy, int money, SecurityReportGenerator securityReportGenerator)
     {
-        super(PartyType.enPRODUCER, "producerCon.json",storageStrategy,money);
+        super(PartyType.enPRODUCER, "producerCon.json",storageStrategy,money, securityReportGenerator);
         this.productionStrategy = productionStrategy;
         receiver=new BasicReceiver(this, decisionStrategy);
     }

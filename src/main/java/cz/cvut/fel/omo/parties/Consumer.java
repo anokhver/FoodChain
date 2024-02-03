@@ -2,6 +2,7 @@ package cz.cvut.fel.omo.parties;
 
 import cz.cvut.fel.omo.comunication.MessageType;
 import cz.cvut.fel.omo.comunication.Observer;
+import cz.cvut.fel.omo.proccesesData.reports.SecurityReportGenerator;
 import cz.cvut.fel.omo.sendable.ProductType;
 import cz.cvut.fel.omo.parties.interfaces.Party;
 import cz.cvut.fel.omo.parties.interfaces.PartyType;
@@ -14,10 +15,10 @@ public class Consumer extends Party implements RequestSender, Observer
 {
     private final RequestSender sender = new BasicSender();
 
-    private final int moneyEarnedPerTick = 0;
-    public Consumer(StorageStrategy storageStrategy, int money)
+    private final int moneyEarnedPerTick = 2;
+    public Consumer(StorageStrategy storageStrategy, int money, SecurityReportGenerator securityReportGenerator)
     {
-        super(PartyType.enCONSUMER, "consumerCon.json", storageStrategy, money);
+        super(PartyType.enCONSUMER, "consumerCon.json", storageStrategy, money, securityReportGenerator);
     }
 
     @Override

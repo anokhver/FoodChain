@@ -3,6 +3,7 @@ package cz.cvut.fel.omo;
 import cz.cvut.fel.omo.parties.*;
 import cz.cvut.fel.omo.parties.acceptRequestStrategies.AcceptIfPossibleStrategy;
 import cz.cvut.fel.omo.parties.productionStrategies.WheatProductionStrategy;
+import cz.cvut.fel.omo.proccesesData.reports.SecurityReportGenerator;
 import cz.cvut.fel.omo.time.TimeManager;
 
 import cz.cvut.fel.omo.storage.LongTermStorageStrategy;
@@ -15,15 +16,15 @@ public class Main
 {
     public static void main(String[] args)
     {
-
+        SecurityReportGenerator securityReportGenerator = new SecurityReportGenerator();
         SingletonLogger.getInstance().log(Level.INFO, "Consumer was created in main");
-        Consumer consumer = new Consumer(new LongTermStorageStrategy(), 10);
+        Consumer consumer = new Consumer(new LongTermStorageStrategy(), 30,securityReportGenerator);
 
         SingletonLogger.getInstance().log(Level.INFO, "Seller was created in main");
-        Seller seller = new Seller(new AcceptIfPossibleStrategy(), new LongTermStorageStrategy(), 10);
+        Seller seller = new Seller(new AcceptIfPossibleStrategy(), new LongTermStorageStrategy(), 10,securityReportGenerator);
 
         SingletonLogger.getInstance().log(Level.INFO, "Producer was     created in main");
-        Producer farmer = new Producer(new AcceptIfPossibleStrategy(), new LongTermStorageStrategy(), new WheatProductionStrategy(), 0);
+        Producer farmer = new Producer(new AcceptIfPossibleStrategy(), new LongTermStorageStrategy(), new WheatProductionStrategy(), 0,securityReportGenerator);
 
         SingletonLogger.getInstance().log(Level.INFO, "Adding parties to the observation system");
 
@@ -33,6 +34,14 @@ public class Main
         TimeManager manager = TimeManager.getInstance();
         manager.addObserver(consumer);
         manager.addObserver(farmer);
+        try
+        {
+            Thread.sleep(4000);
+        } catch (InterruptedException e)
+        {
+            throw new RuntimeException(e);
+        }
+        securityReportGenerator.generateReport();
 
     }
 }

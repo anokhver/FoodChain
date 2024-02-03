@@ -1,6 +1,9 @@
 package cz.cvut.fel.omo.storage;
 
+import cz.cvut.fel.omo.parties.interfaces.Party;
 import cz.cvut.fel.omo.proccesesData.certificates.StorageInfo;
+import cz.cvut.fel.omo.proccesesData.reports.SecurityReport;
+import cz.cvut.fel.omo.proccesesData.reports.SecurityReportGenerator;
 import cz.cvut.fel.omo.sendable.Consignment;
 import cz.cvut.fel.omo.sendable.ProductType;
 
@@ -14,11 +17,15 @@ public class Storage
 
     private final StorageStrategy storageStrategy;
     private List<Consignment> consignments = new ArrayList<>();
+    private final SecurityReportGenerator securityReportGenerator;
+    private final Party owner;
 
-    public Storage(StorageStrategy storageStrategy)
+    public Storage(Party owner, StorageStrategy storageStrategy, SecurityReportGenerator securityReportGenerator)
     {
+        this.owner = owner;
         id = UUID.randomUUID().toString();
         this.storageStrategy = storageStrategy;
+        this.securityReportGenerator = securityReportGenerator;
     }
 
     public void addConsignment(Consignment consignment)
@@ -33,6 +40,7 @@ public class Storage
         {
             if (cons.isReserved())
             {
+                securityReportGenerator.reportPartyDoubleSpendingAttempt(owner);
                 continue;
             }
             if (!cons.getProductType().equals(productType))
