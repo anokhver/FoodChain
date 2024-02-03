@@ -17,13 +17,13 @@ public class Main
     {
 
         SingletonLogger.getInstance().log(Level.INFO, "Consumer was created in main");
-        Consumer consumer = new Consumer(new LongTermStorageStrategy());
+        Consumer consumer = new Consumer(new LongTermStorageStrategy(), 10);
 
         SingletonLogger.getInstance().log(Level.INFO, "Seller was created in main");
-        Seller seller = new Seller(new AcceptIfPossibleStrategy(), new LongTermStorageStrategy());
+        Seller seller = new Seller(new AcceptIfPossibleStrategy(), new LongTermStorageStrategy(), 10);
 
         SingletonLogger.getInstance().log(Level.INFO, "Producer was     created in main");
-        Producer farmer = new Producer(new AcceptIfPossibleStrategy(), new LongTermStorageStrategy(), new WheatProductionStrategy());
+        Producer farmer = new Producer(new AcceptIfPossibleStrategy(), new LongTermStorageStrategy(), new WheatProductionStrategy(), 0);
 
         SingletonLogger.getInstance().log(Level.INFO, "Adding parties to the observation system");
 

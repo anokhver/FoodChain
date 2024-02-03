@@ -11,6 +11,11 @@ public class BasicSender implements RequestSender
     @Override
     public Transaction sendRequest(Request request)
     {
+        if (request.sender().getMoney() < request.price())
+        {
+            return null;
+        }
+        request.sender().reserveMoney(request.price());
         ChannelType type = request.productType().getChannelType();
         Channel channel = ChannelManager.getInstance().getChannelOfType(type);
         return channel.receiveRequest(request);

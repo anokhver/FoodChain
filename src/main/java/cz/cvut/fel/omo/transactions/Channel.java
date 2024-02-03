@@ -2,6 +2,7 @@ package cz.cvut.fel.omo.transactions;
 
 import cz.cvut.fel.omo.comunication.MessageType;
 import cz.cvut.fel.omo.comunication.Observer;
+import cz.cvut.fel.omo.food.ProductType;
 import cz.cvut.fel.omo.parties.interfaces.RequestManager;
 
 import java.util.ArrayList;
@@ -9,9 +10,9 @@ import java.util.List;
 
 public class Channel implements Observer
 {
-    private Transaction lastTransaction = null;
-    private ChannelType channelType;
-    private List<RequestManager> listeners = new ArrayList<>();
+    protected Transaction lastTransaction = null;
+    protected ChannelType channelType;
+    protected List<RequestManager> listeners = new ArrayList<>();
 
     Channel(ChannelType chanelType)
     {
@@ -45,17 +46,26 @@ public class Channel implements Observer
     {
         Transaction transaction = new Transaction(parties, data, executeImmediately);
         transaction.addObserver(this);
+        if (!data.product().getProductType().equals(ProductType.Money))
+        {
+            Channel moneyChannel = ChannelManager.getInstance().getChannelOfType(ChannelType.Money);
+            transaction.addObserver(moneyChannel);
+        }
+
         return transaction;
     }
 
     @Override
     public void OnNotified(Object sender, MessageType type, Object data)
     {
-        if (type == MessageType.TransactionStarted)
+        if (type == MessageType.TransactionStarted &&
+                sender instanceof Transaction  &&
+                ((Transaction) sender).getData().product().getProductType().getChannelType().equals(channelType))
         {
             Transaction transaction = (Transaction)sender;
             transaction.setPreviousTransaction(lastTransaction);
             lastTransaction=transaction;
         }
+
     }
 }

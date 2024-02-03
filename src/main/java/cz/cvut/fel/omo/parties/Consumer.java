@@ -14,9 +14,10 @@ public class Consumer extends Party implements RequestSender, Observer
 {
     private final RequestSender sender = new BasicSender();
 
-    public Consumer(StorageStrategy storageStrategy)
+    private final int moneyEarnedPerTick = 0;
+    public Consumer(StorageStrategy storageStrategy, int money)
     {
-        super(PartyType.enCONSUMER, "consumerCon.json", storageStrategy);
+        super(PartyType.enCONSUMER, "consumerCon.json", storageStrategy, money);
     }
 
     @Override
@@ -33,8 +34,15 @@ public class Consumer extends Party implements RequestSender, Observer
         int quantity = 7;
         int maxDuration = 3;
         int price = 10;
+        if (price>money)
+            return;
         Request request = new Request(this, productType, quantity, maxDuration, 0, price);
         sendRequest(request);
+    }
+
+    private void earnMoney()
+    {
+        money+=moneyEarnedPerTick;
     }
 
     @Override
@@ -42,6 +50,7 @@ public class Consumer extends Party implements RequestSender, Observer
     {
         if (type==MessageType.Tick)
         {
+            earnMoney();
             generateRequest();
         }
     }

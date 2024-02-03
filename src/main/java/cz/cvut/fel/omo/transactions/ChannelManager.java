@@ -19,8 +19,16 @@ public class ChannelManager
         {
             return typeChannelHashMap.get(type);
         }
+        Channel channel;
+        if (type.equals(ChannelType.Money))
+        {
+            channel = new MoneyChannel();
+        }
+        else
+        {
+            channel = new Channel(type);
+        }
 
-        Channel channel = new Channel(type);
         typeChannelHashMap.put(type, channel);
         return channel;
     }

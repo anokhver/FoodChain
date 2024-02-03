@@ -12,20 +12,23 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
-import java.util.Date;
 import java.util.EnumSet;
 import java.util.UUID;
 
-public abstract class Party {
+public abstract class Party
+{
     //TODO what should be protected and what should be private that is the question :(
     protected final Storage storage;
+    protected final int priceDifference = 2;  //Difference in price when reselling product
+    protected int money;
+    protected int reservedMoney = 0;
     private final String id;
     protected final PartyType partyType;
     protected final EnumSet<PartyType> allowRequestAccept;
-
     private final CustomPublicKey publicKey;
 
-    protected Party(PartyType newType, String configName, StorageStrategy storageStrategy) {
+    protected Party(PartyType newType, String configName, StorageStrategy storageStrategy, int money)
+    {
         id = UUID.randomUUID().toString();
         publicKey = new CustomPublicKey();
 
@@ -33,6 +36,7 @@ public abstract class Party {
         this.allowRequestAccept = loadAllowedPartyTypes(jsonConfig);
         this.partyType = newType;
         storage = new Storage(storageStrategy);
+        this.money = money;
     }
 
     private JSONObject loadJsonConfig(String filePath) {
@@ -83,19 +87,43 @@ public abstract class Party {
         return this.allowRequestAccept.contains(type);
     }
 
-    public void receiveProduct(Consignment consignment) {
-        storage.addConsignment(consignment);
+    public void receiveProduct(Product product)
+    {
+        if (product instanceof Consignment)
+        {
+            storage.addConsignment((Consignment)product);
+        }
+        else
+        {
+            money+=product.getQuantity();
+        }
+
     }
 
-    public void giveProduct(Consignment consignment) {
-        storage.removeConsignment(consignment);
+    public void giveProduct(Product product)
+    {
+        if (product instanceof Consignment)
+        {
+            storage.removeConsignment((Consignment)product);
+        }
+        else
+        {
+            reservedMoney-=product.getQuantity();
+        }
     }
 
+    public void reserveMoney(int money)
+    {
+        if (this.money<money)
+            throw new IllegalStateException();
+        this.money-=money;
+        reservedMoney+=money;
+    }
     public PartyType getPartyType() {
         return partyType;
     }
 
-    public Storage getStorage() {
-        return storage;
-    }
+    public Storage getStorage() { return storage; }
+
+    public int getMoney() { return money; }
 }

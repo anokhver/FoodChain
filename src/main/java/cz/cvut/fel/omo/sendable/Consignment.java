@@ -11,7 +11,7 @@ import java.util.UUID;
 public class Consignment extends Product
 {
 
-    protected ProductType productType;
+
     private List<Certificate> certificates = new ArrayList<>();
     private boolean reserved = false;
 
@@ -19,23 +19,15 @@ public class Consignment extends Product
 
     public Consignment(ProductType type, int quantity)
     {
-        super();
-        this.productType = type;
-        this.quantity = quantity;
+        super(type, quantity);
         id = UUID.randomUUID().toString();
     }
 
     public ChannelType getChannelType() { return productType.getChannelType(); }
 
-    public ProductType getFoodType()
-    {
-        return productType;
-    }
 
-    public int getQuantity()
-    {
-        return quantity;
-    }
+
+
     public void addCertificate(Certificate certificate)
     {
         certificates.add(certificate);

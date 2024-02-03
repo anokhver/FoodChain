@@ -40,7 +40,6 @@ public class BasicReceiver implements RequestReceiver {
             TransactionInvolvedParties parties = new TransactionInvolvedParties(request.sender(),owner);
             TransactionData data = new TransactionData(consignment, request.price());
             Transaction transaction = channel.createTransaction(parties, data, true);
-
             return TransactionReceiveResult.createAcceptedTransactionResult(transaction);
         }
         return TransactionReceiveResult.createImpossibleTransactionResult();

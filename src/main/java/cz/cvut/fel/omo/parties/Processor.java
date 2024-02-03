@@ -21,9 +21,9 @@ public class Processor extends Party implements RequestManager, RequestSender
 
     private final ProcessingStrategy processingStrategy;
 
-    public Processor(DecisionStrategy decisionStrategy, StorageStrategy storageStrategy, ProcessingStrategy processingStrategy)
+    public Processor(DecisionStrategy decisionStrategy, StorageStrategy storageStrategy, ProcessingStrategy processingStrategy, int money)
     {
-        super(PartyType.enPROCESSOR, "processorCon.json",storageStrategy);
+        super(PartyType.enPROCESSOR, "processorCon.json",storageStrategy, money);
         this.sender = new BasicSender();
         this.processingStrategy = processingStrategy;
         receiver=new BasicReceiver(this, decisionStrategy);
@@ -53,7 +53,7 @@ public class Processor extends Party implements RequestManager, RequestSender
         List<Consignment> consignments = storage.getAllConsignments();
         for (var cons : consignments)
         {
-            if (cons.getFoodType().equals(initial))
+            if (cons.getProductType().equals(initial))
             {
                 processingStrategy.process(cons);
             }
