@@ -4,5 +4,15 @@ public enum PartyType {
     enCONSUMER,
     enSELLER,
     enPROCESSOR,
-    enPRODUCER
+    enPRODUCER;
+    @Override
+    public String toString() {
+        return switch (this) {
+            case enCONSUMER -> "Consumer";
+            case enSELLER -> "Seller";
+            case enPROCESSOR -> "Processor";
+            case enPRODUCER -> "Producer";
+            default -> throw new IllegalArgumentException();
+        };
+    }
 }

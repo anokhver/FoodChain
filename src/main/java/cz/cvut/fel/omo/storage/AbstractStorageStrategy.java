@@ -13,7 +13,7 @@ public abstract class AbstractStorageStrategy implements StorageStrategy {
     protected int humidity;
     protected int daysToExpire;
     protected int ventilation;
-
+    protected StorageType storageType;
 
     /***
      * Constructor for the storage strategy
@@ -21,6 +21,7 @@ public abstract class AbstractStorageStrategy implements StorageStrategy {
      * @param configName name of the configuration file
      */
     public AbstractStorageStrategy(StorageType storageType, String configName) {
+        this.storageType = storageType;
         JSONObject jsonConfig = loadJsonConfig(configName, storageType);
 
         this.temperature = jsonConfig.getInt("temperature");
@@ -56,6 +57,11 @@ public abstract class AbstractStorageStrategy implements StorageStrategy {
     }
 
 
+    @Override
+    public int getHumidity() {
+        return humidity;
+    }
+
     public int getVentilation() {
         return ventilation;
     }
@@ -63,11 +69,11 @@ public abstract class AbstractStorageStrategy implements StorageStrategy {
         return temperature;
     }
 
-    public int getMoisture() {
-        return humidity;
-    }
-
     public int getDaysToExpire() {
         return daysToExpire;
+    }
+
+    public StorageType getStorageType() {
+        return storageType;
     }
 }

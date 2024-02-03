@@ -1,7 +1,7 @@
 package cz.cvut.fel.omo.parties;
 
-import cz.cvut.fel.omo.food.Consignment;
-import cz.cvut.fel.omo.food.ProductType;
+import cz.cvut.fel.omo.sendable.Consignment;
+import cz.cvut.fel.omo.sendable.ProductType;
 
 public interface ProcessingStrategy
 {

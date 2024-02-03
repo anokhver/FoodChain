@@ -1,46 +1,64 @@
 package cz.cvut.fel.omo.proccesesData.certificates;
 
-import cz.cvut.fel.omo.food.ProductType;
-import cz.cvut.fel.omo.transactions.Transaction;
+import cz.cvut.fel.omo.parties.interfaces.PartyType;
+import cz.cvut.fel.omo.sendable.ProductType;
+import cz.cvut.fel.omo.proccesesData.Signable;
 
-import java.time.LocalDateTime;
+import java.io.PrintStream;
 import java.util.Date;
+import java.util.UUID;
 
-public class Certificate
-{
+public class Certificate extends Signable {
+
     //TODO signature
+    //TODO
     private final String certificateId;
     private final String issuerId;
     private final String productId;
-    private final CustomKeyPair keyPair;
-    private final LocalDateTime timestamp;
-    private final Transaction preveiousTransaction;
-    private boolean isSigned;
-    private final Date creationDate;
-    private final Date expirationDate;
-    private final ProductType productType;
 
-    public Certificate(String certificateId, String issuerId, String productId, CustomKeyPair keyPair, LocalDateTime timestamp, Transaction preveiousTransaction, Date creationDate, Date expirationDate, ProductType productType) {
-        this.certificateId = certificateId;
+    private final Date expirationDate;    //Expiration date of the product
+    private final Date creationDate;    //Creation date of the product
+
+    private final ProductType productType;
+    private final PartyType partyType;
+    private final StorageInfo storageInfo;
+
+    public Certificate(String issuerId, String productId,
+                       Date creationDate, Date expirationDate,
+                       ProductType productType, PartyType partyType,
+                       StorageInfo storageInfo) {
+        super();
+        this.partyType = partyType;
+        this.storageInfo = storageInfo;
+        this.certificateId =  UUID.randomUUID().toString();
         this.issuerId = issuerId;
         this.productId = productId;
-        this.keyPair = keyPair;
-        this.timestamp = timestamp;
-        this.preveiousTransaction = preveiousTransaction;
         this.creationDate = creationDate;
         this.expirationDate = expirationDate;
         this.productType = productType;
     } //Made this constructor just to fix errors
 
-    public void signContent(String content) {
-        // Logic for signing content using the private key
-        // Set the 'isSigned' flag and store information about the signature
-        this.isSigned = true;
-        // Additional logic to store signature details
+
+    public void printCertificate(PrintStream output) {
+
+        output.printf("========================================%n");
+        output.printf("| Certificate ID:    %s%n", certificateId);
+        output.printf("| Issuer ID:         %s%n", issuerId);
+        output.printf("| Party Type:        %s%n", partyType.toString());
+        output.printf("----------------------------------------%n");
+        output.printf("| Product ID:        %s%n", productId);
+        output.printf("| Product Type:      %s%n", productType.toString());
+        output.printf("| Creation Date:     %s%n", creationDate);
+        output.printf("| Expiration Date:   %s%n", expirationDate);
+        output.printf("----------------------------------------%n");
+        output.printf("| Storage Info:%n");
+        storageInfo.printStorageInfo(output);
+        output.printf("----------------------------------------%n");
+        output.printf("| Signature:         %s%n", getSignature().toString());
+        output.printf("| Timestamp:         %s%n", getTimestamp());
+        output.printf("========================================%n");
+
     }
 
-    public boolean isSigned() {
-        return isSigned;
-    }
 
 }

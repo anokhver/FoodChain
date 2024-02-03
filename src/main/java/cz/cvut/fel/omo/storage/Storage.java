@@ -1,49 +1,41 @@
 package cz.cvut.fel.omo.storage;
 
-import cz.cvut.fel.omo.food.Consignment;
-import cz.cvut.fel.omo.food.ProductType;
+import cz.cvut.fel.omo.proccesesData.certificates.StorageInfo;
+import cz.cvut.fel.omo.sendable.Consignment;
+import cz.cvut.fel.omo.sendable.ProductType;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-public class Storage
-{
+public class Storage {
     private final String id;
 
     private StorageStrategy storageStrategy;
     private List<Consignment> consignments = new ArrayList<>();
 
-    public Storage(StorageStrategy storageStrategy)
-    {
+    public Storage(StorageStrategy storageStrategy) {
         id = UUID.randomUUID().toString();
         this.storageStrategy = storageStrategy;
     }
 
-    public void addConsignment(Consignment consignment)
-    {
+    public void addConsignment(Consignment consignment) {
         consignments.add(consignment);
     }
 
-    public Consignment getSuitableConsignment(ProductType productType, int quantity)
-    {
+    public Consignment getSuitableConsignment(ProductType productType, int quantity) {
         List<Consignment> consignmentsCopy = new ArrayList<>(consignments);
-        for (Consignment cons : consignmentsCopy)
-        {
-            if (cons.isReserved())
-            {
+        for (Consignment cons : consignmentsCopy) {
+            if (cons.isReserved()) {
                 continue;
             }
-            if (!cons.getFoodType().equals(productType))
-            {
+            if (!cons.getFoodType().equals(productType)) {
                 continue;
             }
-            if (cons.getQuantity() < quantity)
-            {
+            if (cons.getQuantity() < quantity) {
                 continue;
             }
-            if (cons.getQuantity() == quantity)
-            {
+            if (cons.getQuantity() == quantity) {
                 cons.reserve();
                 return cons;
             }
@@ -55,13 +47,20 @@ public class Storage
         return null;
     }
 
-    public boolean removeConsignment(Consignment consignment)
-    {
+    public StorageInfo generateStorageInfo() {
+        return new StorageInfo(id, storageStrategy.getStorageType(), storageStrategy.getTemperature(),
+                storageStrategy.getHumidity(), storageStrategy.getVentilation());
+    }
+
+    public boolean removeConsignment(Consignment consignment) {
         return consignments.remove(consignment);
     }
 
-    public List<Consignment> getAllConsignments()
-    {
+    public List<Consignment> getAllConsignments() {
         return consignments;
+    }
+
+    public String getId() {
+        return id;
     }
 }

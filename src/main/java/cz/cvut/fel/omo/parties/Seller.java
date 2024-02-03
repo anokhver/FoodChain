@@ -1,6 +1,5 @@
 package cz.cvut.fel.omo.parties;
 
-import cz.cvut.fel.omo.food.Consignment;
 import cz.cvut.fel.omo.parties.acceptRequestStrategies.DecisionStrategy;
 import cz.cvut.fel.omo.parties.interfaces.*;
 import cz.cvut.fel.omo.storage.StorageStrategy;

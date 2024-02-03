@@ -2,13 +2,12 @@ package cz.cvut.fel.omo.parties;
 
 import cz.cvut.fel.omo.parties.acceptRequestStrategies.DecisionStrategy;
 import cz.cvut.fel.omo.parties.interfaces.*;
-import cz.cvut.fel.omo.food.Consignment;
-import cz.cvut.fel.omo.food.ProductType;
+import cz.cvut.fel.omo.sendable.Consignment;
+import cz.cvut.fel.omo.sendable.ProductType;
 import cz.cvut.fel.omo.parties.interfaces.Party;
 import cz.cvut.fel.omo.parties.interfaces.RequestManager;
 import cz.cvut.fel.omo.parties.interfaces.RequestReceiver;
 import cz.cvut.fel.omo.parties.interfaces.RequestSender;
-import cz.cvut.fel.omo.storage.Storage;
 import cz.cvut.fel.omo.storage.StorageStrategy;
 import cz.cvut.fel.omo.transactions.*;
 

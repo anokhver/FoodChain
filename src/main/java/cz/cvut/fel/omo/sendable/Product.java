@@ -1,4 +1,4 @@
-package cz.cvut.fel.omo;
+package cz.cvut.fel.omo.sendable;
 
 import java.util.UUID;
 
@@ -11,4 +11,6 @@ public abstract class Product
     protected Product() {
         id = UUID.randomUUID().toString();
     }
+
+
 }

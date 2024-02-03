@@ -1,13 +1,14 @@
 package cz.cvut.fel.omo.storage;
 
-import cz.cvut.fel.omo.food.Consignment;
+import cz.cvut.fel.omo.sendable.Consignment;
 
 import java.util.List;
+
 
 public class ShortTermStorageStrategy extends AbstractStorageStrategy
 {
     public ShortTermStorageStrategy() {
-        super(StorageType.ShortTermStorage, "StorageStrategyCon");
+        super(StorageType.ShortTermStorage, "storageStrategyCon");
     }
 
     @Override

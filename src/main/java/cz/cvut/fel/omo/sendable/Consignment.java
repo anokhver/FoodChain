@@ -1,10 +1,10 @@
-package cz.cvut.fel.omo.food;
+package cz.cvut.fel.omo.sendable;
 
-import cz.cvut.fel.omo.Product;
 import cz.cvut.fel.omo.proccesesData.certificates.Certificate;
 import cz.cvut.fel.omo.transactions.ChannelType;
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.UUID;
 
@@ -62,6 +62,11 @@ public class Consignment extends Product
     {
         return reserved;
     }
+
+    public String getId() {
+        return id;
+    }
+
 
     //TODO: represent different product maybe not like classes but enums or something
 }

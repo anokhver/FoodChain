@@ -1,7 +1,11 @@
 package cz.cvut.fel.omo.proccesesData.reports;
 
-public abstract class Report
-{
+import cz.cvut.fel.omo.proccesesData.Signable;
+
+public abstract class Report extends Signable {
+    public Report() {
+        super();
+    }
     /*
     V každém bodě životního cyklu potraviny lze získat věrohodné informace o tom,
      přes jaké parties potravina prošla a jaké operaci s ní provedly.

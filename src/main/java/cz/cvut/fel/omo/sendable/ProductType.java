@@ -1,4 +1,4 @@
-package cz.cvut.fel.omo.food;
+package cz.cvut.fel.omo.sendable;
 
 import cz.cvut.fel.omo.transactions.ChannelType;
 
@@ -8,6 +8,8 @@ public enum ProductType
     Pork(ChannelType.Meat),
     Flour(ChannelType.Grain),
     Money(ChannelType.Money);
+
+
 
     private ChannelType channelType;
 
@@ -19,5 +21,16 @@ public enum ProductType
     public ChannelType getChannelType()
     {
         return channelType;
+    }
+
+    @Override
+    public String toString() {
+        return switch (this) {
+            case Wheat -> "Wheat";
+            case Pork -> "Pork";
+            case Flour -> "Flour";
+            case Money -> "Money";
+            default -> throw new IllegalArgumentException();
+        };
     }
 }

@@ -18,6 +18,7 @@ public final class Transaction implements Observable, Observer
     private final Observable observable = new SimpleObservable();
     private int elapsedDuration = 0;
     private int duration = 2;
+
     Transaction(TransactionInvolvedParties involvedParties, TransactionData data, boolean executeImmediately)
     {
         this.involvedParties=involvedParties;
