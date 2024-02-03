@@ -7,11 +7,13 @@ import cz.cvut.fel.omo.storage.Storage;
 import cz.cvut.fel.omo.storage.StorageStrategy;
 import org.json.JSONArray;
 import org.json.JSONObject;
+import cz.cvut.fel.omo.sendable.Product;
 
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.util.Date;
 import java.util.EnumSet;
 import java.util.UUID;
 
@@ -74,7 +76,7 @@ public abstract class Party
 
         //TODO dates
         return new Certificate(id, consignment.getId(), new Date(), new Date(),
-               consignment.getFoodType(), partyType, storage.generateStorageInfo());
+               consignment.getProductType(), partyType, storage.generateStorageInfo());
 
     }
 

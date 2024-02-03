@@ -1,6 +1,4 @@
-package cz.cvut.fel.omo.food;
-
-import java.util.UUID;
+package cz.cvut.fel.omo.sendable;
 
 //represents base class of money or food product
 public class Product

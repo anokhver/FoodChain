@@ -1,5 +1,5 @@
 package cz.cvut.fel.omo.transactions;
-import cz.cvut.fel.omo.food.Product;
+import cz.cvut.fel.omo.sendable.Product;
 
 public record TransactionData(Product product, Integer price)
 {

@@ -18,9 +18,12 @@ public final class Transaction implements Observable, Observer
     private TransactionState state = TransactionState.Waiting;
     private final Observable observable = new SimpleObservable();
     private int elapsedDuration = 0;
-    private int duration;
+    private final int duration;
+    private final String id;
+
     Transaction(TransactionInvolvedParties involvedParties, TransactionData data, boolean executeImmediately)
     {
+        id = java.util.UUID.randomUUID().toString();
         this.involvedParties=involvedParties;
         this.data=data;
         if (data.product().getProductType().equals(ProductType.Money))
@@ -75,8 +78,8 @@ public final class Transaction implements Observable, Observer
         SingletonLogger.getInstance().log(Level.INFO, "Transaction ended");
         state = TransactionState.Executed;
         TimeManager.getInstance().removeObserver(this);
-        involvedParties.sender().receiveProduct(data.consignment());
-        involvedParties.receiver().giveProduct(data.consignment());
+        involvedParties.sender().receiveProduct(data.product());
+        involvedParties.receiver().giveProduct(data.product());
         notifyObservers(this,MessageType.TransactionEnded, null);
 
     }
@@ -113,5 +116,10 @@ public final class Transaction implements Observable, Observer
 
     }
 
+    public String getId() {
+        return id;
+    }
+
     public TransactionData getData() { return data; }
+    public TransactionInvolvedParties getInvolvedParties() { return involvedParties; }
 }

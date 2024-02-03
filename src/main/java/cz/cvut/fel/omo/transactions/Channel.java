@@ -2,7 +2,7 @@ package cz.cvut.fel.omo.transactions;
 
 import cz.cvut.fel.omo.comunication.MessageType;
 import cz.cvut.fel.omo.comunication.Observer;
-import cz.cvut.fel.omo.food.ProductType;
+import cz.cvut.fel.omo.sendable.ProductType;
 import cz.cvut.fel.omo.parties.interfaces.RequestManager;
 
 import java.util.ArrayList;

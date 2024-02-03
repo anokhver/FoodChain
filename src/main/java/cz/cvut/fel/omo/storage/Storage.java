@@ -1,5 +1,6 @@
 package cz.cvut.fel.omo.storage;
 
+import cz.cvut.fel.omo.proccesesData.certificates.StorageInfo;
 import cz.cvut.fel.omo.sendable.Consignment;
 import cz.cvut.fel.omo.sendable.ProductType;
 
@@ -11,7 +12,7 @@ public class Storage
 {
     private final String id;
 
-    private StorageStrategy storageStrategy;
+    private final StorageStrategy storageStrategy;
     private List<Consignment> consignments = new ArrayList<>();
 
     public Storage(StorageStrategy storageStrategy)
