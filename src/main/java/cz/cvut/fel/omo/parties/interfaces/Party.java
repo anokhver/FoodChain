@@ -14,7 +14,6 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
-import java.util.Date;
 import java.util.EnumSet;
 import java.util.UUID;
 
@@ -76,14 +75,25 @@ public abstract class Party
     protected Certificate createCertificate(Consignment consignment) {
 
         //TODO dates
-        return new Certificate(id, consignment.getId(), new Date(), new Date(),
+        return new Certificate(id, consignment.getId(), consignment.getCreationTick(), 0,
                consignment.getProductType(), partyType, storage.generateStorageInfo());
 
     }
 
     //TODO signature
-    protected boolean signCertificate(Certificate certificate) {
-        return certificate.getSigned(publicKey);
+    private void signCertificate(Certificate certificate) {
+        if (!certificate.getIssuerId().equals(this.id)) {
+            throw new IllegalArgumentException("Only the owner of the certificate can sign it.");
+        }
+        certificate.getSigned(publicKey);
+    }
+
+    private void addCertificate(Certificate certificate, Consignment consignment)
+    {
+        if (!certificate.getIssuerId().equals(this.id)) {
+            throw new IllegalArgumentException("Only the owner of the certificate can add it.");
+        }
+        consignment.addCertificate(publicKey, certificate);
     }
 
     public Boolean canAccept(PartyType type) {
@@ -94,7 +104,13 @@ public abstract class Party
     {
         if (product instanceof Consignment)
         {
+            //adding consignment to storage
             storage.addConsignment((Consignment)product);
+
+            //creating certificate for the consignment
+            Certificate certificate = createCertificate((Consignment)product);
+            signCertificate(certificate);
+            addCertificate(certificate, (Consignment)product);
         }
         else
         {

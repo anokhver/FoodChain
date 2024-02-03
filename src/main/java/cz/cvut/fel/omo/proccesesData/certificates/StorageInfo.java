@@ -4,28 +4,7 @@ import cz.cvut.fel.omo.storage.StorageType;
 
 import java.io.PrintStream;
 
-public class StorageInfo {
-
-    private final String storageId;
-    private final StorageType storageType;
-    private final int temperature;
-    private final int humidity;
-    private final int ventilation;
-
-
-    public StorageInfo(String storageId, StorageType storageType, int temperature, int humidity, int ventilation) {
-        this.storageId = storageId;
-        this.storageType = storageType;
-        this.temperature = temperature;
-        this.humidity = humidity;
-        this.ventilation = ventilation;
-    }
-
-
-    public String getStorageId() {
-        return storageId;
-    }
-
+public record StorageInfo (String storageId, StorageType storageType, int temperature, int humidity, int ventilation){
 
     public void printStorageInfo(PrintStream output) {
         output.printf("| Storage ID:        %s%n", storageId);

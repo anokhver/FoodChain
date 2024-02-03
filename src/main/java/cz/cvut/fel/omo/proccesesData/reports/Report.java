@@ -1,8 +1,8 @@
 package cz.cvut.fel.omo.proccesesData.reports;
 
-import cz.cvut.fel.omo.proccesesData.Signable;
+import cz.cvut.fel.omo.proccesesData.Singable;
 
-public abstract class Report extends Signable {
+public abstract class Report extends Singable {
     public Report() {
         super();
     }
