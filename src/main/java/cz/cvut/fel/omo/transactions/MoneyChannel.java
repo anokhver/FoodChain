@@ -1,0 +1,42 @@
+package cz.cvut.fel.omo.transactions;
+
+import cz.cvut.fel.omo.SingletonLogger;
+import cz.cvut.fel.omo.comunication.MessageType;
+import cz.cvut.fel.omo.food.Product;
+import cz.cvut.fel.omo.food.ProductType;
+
+import java.util.logging.Level;
+
+public class MoneyChannel extends Channel
+{
+    MoneyChannel()
+    {
+        super(ChannelType.Money);
+    }
+
+
+    @Override
+    public Transaction createTransaction(TransactionInvolvedParties parties, TransactionData data, boolean executeImmediately)
+    {
+        SingletonLogger.getInstance().log(Level.INFO, "Created money transaction");
+        Product money = new Product(ProductType.Money, data.price());
+        TransactionData moneyTransferData = new TransactionData(money, null);
+        //Money transfer is done in opposite direction compared to transfer of product
+        TransactionInvolvedParties inversedParties = new TransactionInvolvedParties(parties.receiver(), parties.sender());
+        Transaction transaction = new Transaction(inversedParties, moneyTransferData, executeImmediately);
+        transaction.setPreviousTransaction(lastTransaction);
+        lastTransaction=transaction;
+
+        return transaction;
+    }
+    @Override
+    public void OnNotified(Object sender, MessageType type, Object data)
+    {
+        if (type==MessageType.TransactionEnded && sender instanceof Transaction)
+        {
+            Transaction endedTransaction = (Transaction)sender;
+            createTransaction(endedTransaction.getInvolvedParties(), endedTransaction.getData(), true);
+        }
+
+    }
+}

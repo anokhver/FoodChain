@@ -1,6 +1,5 @@
 package cz.cvut.fel.omo.parties;
 
-import cz.cvut.fel.omo.Product;
 import cz.cvut.fel.omo.food.Consignment;
 import cz.cvut.fel.omo.food.ProductType;
 
@@ -12,7 +11,7 @@ public class FlourMakingStrategy implements ProcessingStrategy
     @Override
     public void process(Consignment initial)
     {
-        if (initial.getFoodType()!= initialProductType)
+        if (initial.getProductType()!= initialProductType)
             return;
         int newQuantity = (int)(initial.getQuantity()/quantityRatio);
         //initial.transform(resultingProductType, newQuantity);

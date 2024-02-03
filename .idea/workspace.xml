@@ -4,37 +4,23 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="d0f8a12a-8403-4fa8-bf33-59daae0cd114" name="Changes" comment="Changing TimeManager and chaining">
-      <change afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/proccesesData/certificates/Certificate.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/proccesesData/certificates/CustomKeyPair.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/proccesesData/certificates/PrivateKey.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/proccesesData/certificates/PublicKey.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/proccesesData/reports/Report.java" afterDir="false" />
+    <list default="true" id="d0f8a12a-8403-4fa8-bf33-59daae0cd114" name="Changes" comment="Changed TimeManager, implemented chaining mechanism (except for money requests), implemented consignment splitting. Other minor improvements">
+      <change afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/transactions/MoneyChannel.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/Main.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/Product.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/Product.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/comunication/TimeManagerObservable.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/comunication/TimeManagerObservable.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/food/Certificate.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/Product.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/food/Product.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/food/Consignment.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/food/Consignment.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/parties/BasicReceiver.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/parties/BasicReceiver.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/parties/BasicSender.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/parties/BasicSender.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/parties/Consumer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/parties/Consumer.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/parties/FlourMakingStrategy.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/parties/FlourMakingStrategy.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/parties/Processor.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/parties/Processor.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/parties/Producer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/parties/Producer.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/parties/Seller.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/parties/Seller.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/parties/interfaces/Party.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/parties/interfaces/Party.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/parties/interfaces/RequestReceiver.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/parties/interfaces/RequestReceiver.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/reports/FoodChainReport.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/proccesesData/reports/FoodChainReport.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/reports/PartiesReport.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/proccesesData/reports/PartiesReport.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/reports/Report.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/reports/SecurityReport.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/proccesesData/reports/SecurityReport.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/reports/TransactionReport.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/proccesesData/reports/TransactionReport.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/storage/AbstractStorageStrategy.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/storage/AbstractStorageStrategy.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/storage/LongTermStorageStrategy.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/storage/LongTermStorageStrategy.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/storage/ShortTermStorageStrategy.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/storage/ShortTermStorageStrategy.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/storage/Storage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/storage/Storage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/storage/StorageStrategy.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/storage/StorageStrategy.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/transactions/Channel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/transactions/Channel.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/transactions/ChannelManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/transactions/ChannelManager.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/transactions/Transaction.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/transactions/Transaction.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/transactions/TransactionData.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/transactions/TransactionData.java" afterDir="false" />
     </list>
@@ -48,8 +34,8 @@
       <list>
         <option value="Record" />
         <option value="Interface" />
-        <option value="Class" />
         <option value="Enum" />
+        <option value="Class" />
       </list>
     </option>
   </component>
@@ -101,7 +87,7 @@
       <module name="FoodChain" />
       <extension name="coverage">
         <pattern>
-          <option name="PATTERN" value="cz.cvut.fel.omo.*" />
+          <option name="PATTERN" value="cz.cvut.fel.omo.food.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
@@ -140,6 +126,7 @@
       <workItem from="1706686292403" duration="6000" />
       <workItem from="1706876009883" duration="735000" />
       <workItem from="1706878039704" duration="4894000" />
+      <workItem from="1706958685146" duration="7537000" />
     </task>
     <task id="LOCAL-00001" summary="Adding basic logging">
       <option name="closed" value="true" />
@@ -173,7 +160,14 @@
       <option name="project" value="LOCAL" />
       <updated>1706876079307</updated>
     </task>
-    <option name="localTasksCounter" value="5" />
+    <task id="LOCAL-00005" summary="Changed TimeManager, implemented chaining mechanism (except for money requests), implemented consignment splitting. Other minor improvements">
+      <created>1706906784103</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1706906784103</updated>
+    </task>
+    <option name="localTasksCounter" value="6" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -195,36 +189,33 @@
     <MESSAGE value="Implementing proper hierarchy of communication between parties" />
     <MESSAGE value="Changing default resiveRequest logic to take into consideration hierarchy" />
     <MESSAGE value="change configs" />
-    <option name="LAST_COMMIT_MESSAGE" value="change configs" />
+    <MESSAGE value="Changed TimeManager, implemented chaining mechanism (except for money requests), implemented consignment splitting. Other minor improvements" />
+    <option name="LAST_COMMIT_MESSAGE" value="Changed TimeManager, implemented chaining mechanism (except for money requests), implemented consignment splitting. Other minor improvements" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
       <breakpoints>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/transactions/ChannelManager.java</url>
-          <line>28</line>
+          <line>36</line>
           <option name="timeStamp" value="3" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/parties/Processor.java</url>
-          <line>32</line>
+          <line>31</line>
           <option name="timeStamp" value="4" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/transactions/Transaction.java</url>
-          <line>59</line>
-          <option name="timeStamp" value="17" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/food/Consignment.java</url>
-          <line>45</line>
-          <option name="timeStamp" value="18" />
+          <url>file://$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/comunication/TimeManagerObservable.java</url>
+          <line>51</line>
+          <option name="timeStamp" value="23" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
     <pin-to-top-manager>
       <pinned-members>
         <PinnedItemInfo parentTag="cz.cvut.fel.omo.storage.Storage" memberName="consignments" />
+        <PinnedItemInfo parentTag="cz.cvut.fel.omo.parties.Consumer" memberName="storage" />
         <PinnedItemInfo parentTag="java.util.ArrayList" memberName="elementData" />
       </pinned-members>
     </pin-to-top-manager>

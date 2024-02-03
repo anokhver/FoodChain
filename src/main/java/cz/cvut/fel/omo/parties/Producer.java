@@ -21,9 +21,9 @@ public class Producer extends Party implements RequestManager, Observer
     private final ProductionStrategy productionStrategy;
 
 
-    public Producer(DecisionStrategy decisionStrategy, StorageStrategy storageStrategy, ProductionStrategy productionStrategy)
+    public Producer(DecisionStrategy decisionStrategy, StorageStrategy storageStrategy, ProductionStrategy productionStrategy, int money)
     {
-        super(PartyType.enPRODUCER, "producerCon.json",storageStrategy);
+        super(PartyType.enPRODUCER, "producerCon.json",storageStrategy,money);
         this.productionStrategy = productionStrategy;
         receiver=new BasicReceiver(this, decisionStrategy);
     }

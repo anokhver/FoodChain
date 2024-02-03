@@ -34,7 +34,7 @@ public class Storage
             {
                 continue;
             }
-            if (!cons.getFoodType().equals(productType))
+            if (!cons.getProductType().equals(productType))
             {
                 continue;
             }
