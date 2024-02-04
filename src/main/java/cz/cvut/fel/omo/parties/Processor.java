@@ -14,7 +14,6 @@ import cz.cvut.fel.omo.transactions.*;
 
 import java.util.List;
 
-
 public class Processor extends Party implements RequestManager, RequestSender
 {
     private final RequestReceiver receiver;

@@ -9,6 +9,7 @@ import cz.cvut.fel.omo.proccesesData.reports.SecurityReportGenerator;
 import cz.cvut.fel.omo.sendable.Consignment;
 import cz.cvut.fel.omo.storage.Storage;
 import cz.cvut.fel.omo.storage.StorageStrategy;
+import cz.cvut.fel.omo.time.TimeManager;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import cz.cvut.fel.omo.sendable.Product;
@@ -111,8 +112,7 @@ public abstract class Party
         if (!certificate.getIssuerId().equals(this.id)) {
             throw new IllegalArgumentException("Only the owner of the certificate can sign it.");
         }
-        //TODO time
-        certificate.getSigned(publicKey, 0);
+        certificate.getSigned(publicKey, TimeManager.getInstance().getCurrentTime());
     }
 
 

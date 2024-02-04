@@ -1,8 +1,5 @@
 package cz.cvut.fel.omo.proccesesData;
 
-
-import java.time.LocalDateTime;
-
 public abstract class Singable {
 
     private boolean isSigned = false;
