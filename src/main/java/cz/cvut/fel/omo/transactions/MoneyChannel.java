@@ -2,9 +2,12 @@ package cz.cvut.fel.omo.transactions;
 
 import cz.cvut.fel.omo.SingletonLogger;
 import cz.cvut.fel.omo.comunication.MessageType;
+import cz.cvut.fel.omo.comunication.Observer;
 import cz.cvut.fel.omo.sendable.Product;
 import cz.cvut.fel.omo.sendable.ProductType;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.logging.Level;
 
 public class MoneyChannel extends Channel
@@ -23,7 +26,7 @@ public class MoneyChannel extends Channel
         TransactionData moneyTransferData = new TransactionData(money, null);
         //Money transfer is done in opposite direction compared to transfer of product
         TransactionInvolvedParties inversedParties = new TransactionInvolvedParties(parties.receiver(), parties.sender());
-        Transaction transaction = new Transaction(inversedParties, moneyTransferData, executeImmediately);
+        Transaction transaction = new Transaction(inversedParties, moneyTransferData, executeImmediately, null);
         transaction.setPreviousTransaction(lastTransaction);
         lastTransaction=transaction;
 

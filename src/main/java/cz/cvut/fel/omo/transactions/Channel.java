@@ -10,6 +10,7 @@ import java.util.List;
 
 public class Channel implements Observer
 {
+    private final int observerPriority = 4;
     protected Transaction lastTransaction = null;
     protected ChannelType channelType;
     protected List<RequestManager> listeners = new ArrayList<>();
@@ -44,8 +45,9 @@ public class Channel implements Observer
 
     public Transaction createTransaction(TransactionInvolvedParties parties, TransactionData data, boolean executeImmediately)
     {
-        Transaction transaction = new Transaction(parties, data, executeImmediately);
-        transaction.addObserver(this);
+        List<Observer> transactionObservers = new ArrayList<>();
+        transactionObservers.add(this);
+        Transaction transaction = new Transaction(parties, data, executeImmediately, transactionObservers);
         if (!data.product().getProductType().equals(ProductType.Money))
         {
             Channel moneyChannel = ChannelManager.getInstance().getChannelOfType(ChannelType.Money);
@@ -53,6 +55,14 @@ public class Channel implements Observer
         }
 
         return transaction;
+    }
+
+
+
+    @Override
+    public int getPriotiry()
+    {
+        return observerPriority;
     }
 
     @Override
@@ -67,5 +77,10 @@ public class Channel implements Observer
             lastTransaction=transaction;
         }
 
+    }
+
+    public Transaction getLastTransaction()
+    {
+        return lastTransaction;
     }
 }

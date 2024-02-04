@@ -1,6 +1,8 @@
 package cz.cvut.fel.omo.transactions;
 
 import java.util.HashMap;
+import java.util.List;
+import java.util.Set;
 
 public class ChannelManager
 {
@@ -33,5 +35,9 @@ public class ChannelManager
         return channel;
     }
 
+    public Set<ChannelType> getAllChannelTypes()
+    {
+        return typeChannelHashMap.keySet();
+    }
 
 }

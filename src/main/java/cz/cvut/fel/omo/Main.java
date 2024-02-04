@@ -2,20 +2,25 @@ package cz.cvut.fel.omo;
 
 import cz.cvut.fel.omo.parties.*;
 import cz.cvut.fel.omo.parties.acceptRequestStrategies.AcceptIfPossibleStrategy;
+import cz.cvut.fel.omo.parties.interfaces.Party;
 import cz.cvut.fel.omo.parties.productionStrategies.WheatProductionStrategy;
 import cz.cvut.fel.omo.proccesesData.reports.SecurityReportGenerator;
+import cz.cvut.fel.omo.proccesesData.reports.TransactionReportGenerator;
 import cz.cvut.fel.omo.time.TimeManager;
 
 import cz.cvut.fel.omo.storage.LongTermStorageStrategy;
 import cz.cvut.fel.omo.transactions.ChannelManager;
 import cz.cvut.fel.omo.transactions.ChannelType;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.logging.Level;
 
 public class Main
 {
     public static void main(String[] args)
     {
+
         SecurityReportGenerator securityReportGenerator = new SecurityReportGenerator();
         SingletonLogger.getInstance().log(Level.INFO, "Consumer was created in main");
         Consumer consumer = new Consumer(new LongTermStorageStrategy(), 30,securityReportGenerator);
@@ -30,18 +35,25 @@ public class Main
 
         ChannelManager.getInstance().getChannelOfType(ChannelType.Grain).addListener(farmer);
         ChannelManager.getInstance().getChannelOfType(ChannelType.Grain).addListener(seller);
-
+        List<Party> allParties = new ArrayList<>();
+        allParties.add(consumer);
+        allParties.add(seller);
+        allParties.add(farmer);
+        TransactionReportGenerator transactionReportGenerator = new TransactionReportGenerator(allParties);
         TimeManager manager = TimeManager.getInstance();
         manager.addObserver(consumer);
         manager.addObserver(farmer);
+        manager.addObserver(transactionReportGenerator);
         try
         {
-            Thread.sleep(4000);
+            Thread.sleep(3500);
         } catch (InterruptedException e)
         {
             throw new RuntimeException(e);
         }
+        manager.cancel();
         securityReportGenerator.generateReport();
+        transactionReportGenerator.generateReport();
 
     }
 }

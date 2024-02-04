@@ -1,22 +1,30 @@
 package cz.cvut.fel.omo.time;
 
+import cz.cvut.fel.omo.SingletonLogger;
 import cz.cvut.fel.omo.comunication.*;
 
 import java.util.Timer;
 import java.util.TimerTask;
+import java.util.logging.Level;
 
 public class TimeManager implements Observable
 {
     private static final TimeManager instance = new TimeManager();
     private Observable observable = new TimeManagerObservable();
     private Timer timer = new Timer();
-    private int delay = 1;  //
-    private int period = 1; //Get those values from config
+    private int delay = 1000;  //
+    private int period = 1000; //Get those values from config
+
+    private int time = 0;
     private TimeManager()
     {
         tick();
     }
 
+    public int getCurrentTime()
+    {
+        return time;
+    }
     public static TimeManager getInstance()
     {
         return instance;
@@ -28,7 +36,8 @@ public class TimeManager implements Observable
             @Override
             public void run()
             {
-                notifyObservers(this, MessageType.Tick, null);
+                time++;
+                notifyObservers(this, MessageType.Tick, time);
             }
         }, delay, period);
     }
@@ -47,7 +56,13 @@ public class TimeManager implements Observable
     @Override
     public void notifyObservers(Object sender, MessageType type, Object data)
     {
+        SingletonLogger.getInstance().log(Level.INFO, "Current manager time: " + time);
         observable.notifyObservers(sender,type,data);
+    }
+
+    public void cancel()
+    {
+        timer.cancel();
     }
 
 }

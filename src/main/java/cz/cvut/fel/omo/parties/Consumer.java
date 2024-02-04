@@ -15,6 +15,7 @@ public class Consumer extends Party implements RequestSender, Observer
 {
     private final RequestSender sender = new BasicSender();
 
+    private final int observerPriority = 4;
     private final int moneyEarnedPerTick = 2;
     public Consumer(StorageStrategy storageStrategy, int money, SecurityReportGenerator securityReportGenerator)
     {
@@ -44,6 +45,12 @@ public class Consumer extends Party implements RequestSender, Observer
     private void earnMoney()
     {
         money+=moneyEarnedPerTick;
+    }
+
+    @Override
+    public int getPriotiry()
+    {
+        return observerPriority;
     }
 
     @Override

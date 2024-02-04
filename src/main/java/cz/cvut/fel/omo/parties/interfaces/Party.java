@@ -122,6 +122,14 @@ public abstract class Party
         this.money-=money;
         reservedMoney+=money;
     }
+
+    public void unreserveMoney(int money)
+    {
+        if (reservedMoney < money)
+            throw new IllegalStateException();
+        reservedMoney-=money;
+        this.money+=money;
+    }
     public PartyType getPartyType() {
         return partyType;
     }

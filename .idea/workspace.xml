@@ -4,17 +4,24 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="d0f8a12a-8403-4fa8-bf33-59daae0cd114" name="Changes" comment="Implemented money sending. Other minor improvements">
-      <change afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/proccesesData/reports/ReportGenerator.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/proccesesData/reports/SecurityReportGenerator.java" afterDir="false" />
+    <list default="true" id="d0f8a12a-8403-4fa8-bf33-59daae0cd114" name="Changes" comment="Created security reports">
+      <change afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/proccesesData/reports/PartyInfo.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/proccesesData/reports/TransactionReportGenerator.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/proccesesData/reports/TransactionReportStepSummary.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/Main.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/comunication/Observer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/comunication/Observer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/comunication/TimeManagerObservable.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/comunication/TimeManagerObservable.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/parties/BasicSender.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/parties/BasicSender.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/parties/Consumer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/parties/Consumer.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/parties/Processor.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/parties/Processor.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/parties/Producer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/parties/Producer.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/parties/Seller.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/parties/Seller.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/parties/interfaces/Party.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/parties/interfaces/Party.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/storage/Storage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/storage/Storage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/time/TimeManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/time/TimeManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/transactions/Channel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/transactions/Channel.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/transactions/ChannelManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/transactions/ChannelManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/transactions/MoneyChannel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/transactions/MoneyChannel.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/transactions/Transaction.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/transactions/Transaction.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -26,8 +33,8 @@
       <list>
         <option value="Record" />
         <option value="Enum" />
-        <option value="Class" />
         <option value="Interface" />
+        <option value="Class" />
       </list>
     </option>
   </component>
@@ -38,7 +45,7 @@
     <option name="stateVersion" value="1" />
   </component>
   <component name="ProblemsViewState">
-    <option name="selectedTabId" value="ProjectErrors" />
+    <option name="selectedTabId" value="CurrentFile" />
   </component>
   <component name="ProjectId" id="2Y1w1tHoOzMIn4BEgyhwB9vPFFb" />
   <component name="ProjectViewState">
@@ -119,6 +126,7 @@
       <workItem from="1706876009883" duration="735000" />
       <workItem from="1706878039704" duration="4894000" />
       <workItem from="1706958685146" duration="7537000" />
+      <workItem from="1707041595260" duration="15730000" />
     </task>
     <task id="LOCAL-00001" summary="Adding basic logging">
       <option name="closed" value="true" />
@@ -159,7 +167,14 @@
       <option name="project" value="LOCAL" />
       <updated>1706906784103</updated>
     </task>
-    <option name="localTasksCounter" value="6" />
+    <task id="LOCAL-00006" summary="Created security reports">
+      <created>1706979197774</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1706979197774</updated>
+    </task>
+    <option name="localTasksCounter" value="7" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -182,14 +197,15 @@
     <MESSAGE value="Changing default resiveRequest logic to take into consideration hierarchy" />
     <MESSAGE value="change configs" />
     <MESSAGE value="Changed TimeManager, implemented chaining mechanism (except for money requests), implemented consignment splitting. Other minor improvements" />
-    <option name="LAST_COMMIT_MESSAGE" value="Changed TimeManager, implemented chaining mechanism (except for money requests), implemented consignment splitting. Other minor improvements" />
+    <MESSAGE value="Created security reports" />
+    <option name="LAST_COMMIT_MESSAGE" value="Created security reports" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
       <breakpoints>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/transactions/ChannelManager.java</url>
-          <line>36</line>
+          <line>42</line>
           <option name="timeStamp" value="3" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
@@ -202,16 +218,12 @@
           <line>13</line>
           <option name="timeStamp" value="26" />
         </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/src/main/java/cz/cvut/fel/omo/Main.java</url>
-          <line>43</line>
-          <option name="timeStamp" value="27" />
-        </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
     <pin-to-top-manager>
       <pinned-members>
         <PinnedItemInfo parentTag="cz.cvut.fel.omo.storage.Storage" memberName="consignments" />
+        <PinnedItemInfo parentTag="cz.cvut.fel.omo.proccesesData.reports.TransactionReportStepSummary" memberName="idToDataMap" />
         <PinnedItemInfo parentTag="cz.cvut.fel.omo.transactions.Channel" memberName="lastTransaction" />
         <PinnedItemInfo parentTag="cz.cvut.fel.omo.parties.Consumer" memberName="storage" />
         <PinnedItemInfo parentTag="java.util.ArrayList" memberName="elementData" />

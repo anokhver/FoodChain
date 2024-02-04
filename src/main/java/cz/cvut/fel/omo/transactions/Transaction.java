@@ -7,11 +7,15 @@ import cz.cvut.fel.omo.comunication.Observer;
 import cz.cvut.fel.omo.comunication.SimpleObservable;
 import cz.cvut.fel.omo.sendable.ProductType;
 import cz.cvut.fel.omo.time.TimeManager;
+import org.jetbrains.annotations.NotNull;
 
+import java.sql.Time;
+import java.util.List;
 import java.util.logging.Level;
 
 public final class Transaction implements Observable, Observer
 {
+    private final int observerPriority = 3;
     private Transaction previousTransaction;
     private final TransactionInvolvedParties involvedParties;
     private final TransactionData data;
@@ -20,12 +24,23 @@ public final class Transaction implements Observable, Observer
     private int elapsedDuration = 0;
     private final int duration;
     private final String id;
+    private Integer startTime = null;
+    private Integer endTime = null;
 
-    Transaction(TransactionInvolvedParties involvedParties, TransactionData data, boolean executeImmediately)
+    Transaction(TransactionInvolvedParties involvedParties, TransactionData data, boolean executeImmediately, List<Observer> observers)
     {
         id = java.util.UUID.randomUUID().toString();
         this.involvedParties=involvedParties;
         this.data=data;
+
+        if (observers!=null)
+        {
+            for (var observer : observers)
+            {
+                addObserver(observer);
+            }
+        }
+
         if (data.product().getProductType().equals(ProductType.Money))
         {
             duration = 0;
@@ -44,6 +59,7 @@ public final class Transaction implements Observable, Observer
 
     private void startExecution()
     {
+        startTime = TimeManager.getInstance().getCurrentTime();
         if (data.product().getProductType().equals(ProductType.Money))
         {
             SingletonLogger.getInstance().log(Level.INFO, "Money transaction started");
@@ -75,6 +91,7 @@ public final class Transaction implements Observable, Observer
 
     private void endTransaction()
     {
+        endTime = TimeManager.getInstance().getCurrentTime();
         SingletonLogger.getInstance().log(Level.INFO, "Transaction ended");
         state = TransactionState.Executed;
         TimeManager.getInstance().removeObserver(this);
@@ -103,6 +120,12 @@ public final class Transaction implements Observable, Observer
     }
 
     @Override
+    public int getPriotiry()
+    {
+        return observerPriority;
+    }
+
+    @Override
     public void OnNotified(Object sender, MessageType type, Object data)
     {
         if (type==MessageType.TransactionEnded) //Previous transaction in chain ended and notified next to start execution
@@ -122,4 +145,19 @@ public final class Transaction implements Observable, Observer
 
     public TransactionData getData() { return data; }
     public TransactionInvolvedParties getInvolvedParties() { return involvedParties; }
+
+    public Transaction getPreviousTransaction()
+    {
+        return previousTransaction;
+    }
+
+    public Integer getStartTime()
+    {
+        return startTime == null ? null : Integer.valueOf(startTime);
+    }
+
+    public Integer getEndTime()
+    {
+        return endTime == null ? null : Integer.valueOf(endTime);
+    }
 }

@@ -21,6 +21,7 @@ public class Producer extends Party implements RequestManager, Observer
     private final RequestReceiver receiver;
     private final ProductionStrategy productionStrategy;
 
+    private final int observerPriority = 2;
 
     public Producer(DecisionStrategy decisionStrategy, StorageStrategy storageStrategy, ProductionStrategy productionStrategy, int money, SecurityReportGenerator securityReportGenerator)
     {
@@ -47,6 +48,12 @@ public class Producer extends Party implements RequestManager, Observer
         productionStrategy.produce(storage);
     }
 
+
+    @Override
+    public int getPriotiry()
+    {
+        return observerPriority;
+    }
 
     @Override
     public void OnNotified(Object sender, MessageType type, Object data)
