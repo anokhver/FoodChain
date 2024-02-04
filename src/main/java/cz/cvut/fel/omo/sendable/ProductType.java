@@ -5,10 +5,12 @@ import cz.cvut.fel.omo.transactions.ChannelType;
 public enum ProductType
 {
     Wheat(ChannelType.Grain),
-    Pork(ChannelType.Meat),
     Flour(ChannelType.Grain),
+    Pork(ChannelType.Meat),
     Tomato(ChannelType.Vegetables),
+    Ketchup(ChannelType.Vegetables),
     Milk(ChannelType.Dairy),
+    Cheese(ChannelType.Dairy),
     Money(ChannelType.Money);
 
     private ChannelType channelType;

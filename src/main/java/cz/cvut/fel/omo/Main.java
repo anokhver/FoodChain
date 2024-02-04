@@ -3,6 +3,9 @@ package cz.cvut.fel.omo;
 import cz.cvut.fel.omo.parties.*;
 import cz.cvut.fel.omo.parties.acceptRequestStrategies.AcceptIfPossibleStrategy;
 import cz.cvut.fel.omo.parties.interfaces.Party;
+import cz.cvut.fel.omo.parties.processing.ProcessingStrategyImpl;
+import cz.cvut.fel.omo.parties.processing.Processor;
+import cz.cvut.fel.omo.parties.processing.WheatProcessor;
 import cz.cvut.fel.omo.parties.productionStrategies.Producer;
 import cz.cvut.fel.omo.parties.productionStrategies.ProductionStrategyImpl;
 import cz.cvut.fel.omo.parties.productionStrategies.WheatProducer;
@@ -25,6 +28,7 @@ public class Main
         SecurityReportGenerator securityReportGenerator = new SecurityReportGenerator();
         SingletonLogger.getInstance().log(Level.INFO, "Consumer was created in main");
         Consumer consumer = new Consumer(new LongTermStorageStrategy(), 30,securityReportGenerator);
+        Processor processor = new WheatProcessor(new AcceptIfPossibleStrategy(), new LongTermStorageStrategy(), new ProcessingStrategyImpl(),10,securityReportGenerator);
 
         SingletonLogger.getInstance().log(Level.INFO, "Seller was created in main");
         Seller seller = new Seller(new AcceptIfPossibleStrategy(), new LongTermStorageStrategy(), 10,securityReportGenerator);
@@ -45,6 +49,7 @@ public class Main
         manager.addObserver(consumer);
         manager.addObserver(farmer);
         manager.addObserver(transactionReportGenerator);
+        manager.addObserver(processor);
         try
         {
             Thread.sleep(3500);
