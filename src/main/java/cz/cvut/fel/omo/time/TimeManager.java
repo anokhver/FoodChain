@@ -1,9 +1,11 @@
 package cz.cvut.fel.omo.time;
 
+import cz.cvut.fel.omo.SingletonLogger;
 import cz.cvut.fel.omo.comunication.*;
 
 import java.util.Timer;
 import java.util.TimerTask;
+import java.util.logging.Level;
 
 public class TimeManager implements Observable
 {
@@ -57,6 +59,11 @@ public class TimeManager implements Observable
     public void cancel()
     {
         timer.cancel();
+    }
+
+    public int getCurrentTime()
+    {
+        return time;
     }
 
 }
