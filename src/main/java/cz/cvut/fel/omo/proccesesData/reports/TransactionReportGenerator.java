@@ -110,7 +110,7 @@ public class TransactionReportGenerator implements ReportGenerator, Observer
             writer.write("\n");
         } catch (IOException e)
         {
-            e.printStackTrace(); // Handle the exception appropriately in your application
+            e.printStackTrace();
         }
     }
 

@@ -7,9 +7,9 @@ public enum ProductType
     Wheat(ChannelType.Grain),
     Pork(ChannelType.Meat),
     Flour(ChannelType.Grain),
+    Tomato(ChannelType.Vegetables),
+    Milk(ChannelType.Dairy),
     Money(ChannelType.Money);
-
-
 
     private ChannelType channelType;
 

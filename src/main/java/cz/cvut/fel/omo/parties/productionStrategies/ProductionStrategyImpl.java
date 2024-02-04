@@ -8,23 +8,19 @@ import cz.cvut.fel.omo.storage.Storage;
 import java.util.Optional;
 import java.util.logging.Level;
 
-public class WheatProductionStrategy implements ProductionStrategy
+public class ProductionStrategyImpl implements ProductionStrategy
 {
     int timeCounter = 0;
-    final int growingTime = 1;
-    final ProductType productType = ProductType.Wheat;
-    int outputQuantity = 10;
     @Override
-    public Optional<Consignment> produce(Storage storage)
+    public Optional<Consignment> produce(Storage storage, ProductionInfo productionInfo)
     {
         timeCounter++;
         Optional<Consignment> consignmentOpt = Optional.empty();
-        //TODO TIME
-        if (timeCounter%growingTime == 0)
+        if (timeCounter%productionInfo.productionTime() == 0)
         {
-            Consignment consignment = new Consignment(productType, outputQuantity, 0);
+            Consignment consignment = new Consignment(productionInfo.productType(), productionInfo.quantity(), 0);
             storage.addConsignment(consignment);
-            SingletonLogger.getInstance().log(Level.INFO, "    Added wheat" + consignment.getId()  + " in " + storage.getId());
+            SingletonLogger.getInstance().log(Level.INFO, "    Added " + productionInfo.productType().toString() + " " + consignment.getId()  + " in " + storage.getId());
             consignmentOpt = Optional.of(consignment);
         }
         return consignmentOpt;

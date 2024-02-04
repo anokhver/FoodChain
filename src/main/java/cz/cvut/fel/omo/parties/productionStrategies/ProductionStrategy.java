@@ -7,5 +7,5 @@ import java.util.Optional;
 
 public interface ProductionStrategy
 {
-    Optional<Consignment> produce(Storage storage);
+    public Optional<Consignment> produce(Storage storage, ProductionInfo productionInfo);
 }

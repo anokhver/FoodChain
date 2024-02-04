@@ -1,13 +1,15 @@
-package cz.cvut.fel.omo.parties;
+package cz.cvut.fel.omo.parties.productionStrategies;
 
 import cz.cvut.fel.omo.SingletonLogger;
 import cz.cvut.fel.omo.comunication.MessageType;
 import cz.cvut.fel.omo.comunication.Observer;
+import cz.cvut.fel.omo.parties.BasicReceiver;
 import cz.cvut.fel.omo.parties.acceptRequestStrategies.DecisionStrategy;
 import cz.cvut.fel.omo.parties.interfaces.Party;
 import cz.cvut.fel.omo.parties.interfaces.PartyType;
 import cz.cvut.fel.omo.parties.interfaces.RequestManager;
 import cz.cvut.fel.omo.parties.interfaces.RequestReceiver;
+import cz.cvut.fel.omo.parties.productionStrategies.ProductionInfo;
 import cz.cvut.fel.omo.parties.productionStrategies.ProductionStrategy;
 import cz.cvut.fel.omo.proccesesData.certificates.CertificateRegular;
 import cz.cvut.fel.omo.proccesesData.reports.SecurityReportGenerator;
@@ -18,14 +20,16 @@ import cz.cvut.fel.omo.transactions.*;
 import java.util.Optional;
 import java.util.logging.Level;
 
-public class Producer extends Party implements RequestManager, Observer
+public abstract class Producer extends Party implements RequestManager, Observer
 {
+    protected ProductionInfo productionInfo;
     private final RequestReceiver receiver;
     private final ProductionStrategy productionStrategy;
 
     private final int observerPriority = 2;
 
-    public Producer(DecisionStrategy decisionStrategy, StorageStrategy storageStrategy, ProductionStrategy productionStrategy, int money, SecurityReportGenerator securityReportGenerator)
+    public Producer(DecisionStrategy decisionStrategy, StorageStrategy storageStrategy, ProductionStrategy productionStrategy,
+                    int money, SecurityReportGenerator securityReportGenerator)
     {
         super(PartyType.enPRODUCER, "producerCon.json", storageStrategy, money, securityReportGenerator);
         this.productionStrategy = productionStrategy;
@@ -47,7 +51,7 @@ public class Producer extends Party implements RequestManager, Observer
 
     private void produce()
     {
-        Optional<Consignment> newConsignmentOpt = productionStrategy.produce(storage);
+        Optional<Consignment> newConsignmentOpt = productionStrategy.produce(storage, productionInfo);
         if (newConsignmentOpt.isPresent()) {
             Consignment newConsignment = newConsignmentOpt.get();
             SingletonLogger.getInstance().log(Level.INFO, "Producer " + this.getId() + " produced " + newConsignment.getId());

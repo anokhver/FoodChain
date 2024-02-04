@@ -3,7 +3,9 @@ package cz.cvut.fel.omo;
 import cz.cvut.fel.omo.parties.*;
 import cz.cvut.fel.omo.parties.acceptRequestStrategies.AcceptIfPossibleStrategy;
 import cz.cvut.fel.omo.parties.interfaces.Party;
-import cz.cvut.fel.omo.parties.productionStrategies.WheatProductionStrategy;
+import cz.cvut.fel.omo.parties.productionStrategies.Producer;
+import cz.cvut.fel.omo.parties.productionStrategies.ProductionStrategyImpl;
+import cz.cvut.fel.omo.parties.productionStrategies.WheatProducer;
 import cz.cvut.fel.omo.proccesesData.reports.SecurityReportGenerator;
 import cz.cvut.fel.omo.proccesesData.reports.TransactionReportGenerator;
 import cz.cvut.fel.omo.time.TimeManager;
@@ -12,9 +14,6 @@ import cz.cvut.fel.omo.storage.LongTermStorageStrategy;
 import cz.cvut.fel.omo.transactions.ChannelManager;
 import cz.cvut.fel.omo.transactions.ChannelType;
 
-import java.io.FileNotFoundException;
-import java.io.FileOutputStream;
-import java.io.PrintStream;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Level;
@@ -31,7 +30,7 @@ public class Main
         Seller seller = new Seller(new AcceptIfPossibleStrategy(), new LongTermStorageStrategy(), 10,securityReportGenerator);
 
         SingletonLogger.getInstance().log(Level.INFO, "Producer was     created in main");
-        Producer farmer = new Producer(new AcceptIfPossibleStrategy(), new LongTermStorageStrategy(), new WheatProductionStrategy(), 0,securityReportGenerator);
+        Producer farmer = new WheatProducer(new AcceptIfPossibleStrategy(), new LongTermStorageStrategy(), new ProductionStrategyImpl(), 0,securityReportGenerator);
 
         SingletonLogger.getInstance().log(Level.INFO, "Adding parties to the observation system");
 

@@ -1,6 +1,4 @@
 package cz.cvut.fel.omo.comunication;
-import cz.cvut.fel.omo.parties.Consumer;
-import cz.cvut.fel.omo.parties.Producer;
 
 import java.util.ArrayList;
 import java.util.List;
