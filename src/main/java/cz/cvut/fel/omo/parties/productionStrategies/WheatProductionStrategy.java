@@ -17,9 +17,10 @@ public class WheatProductionStrategy implements ProductionStrategy
     public void produce(Storage storage)
     {
         timeCounter++;
+        //TODO TIME
         if (timeCounter%growingTime == 0)
         {
-            Consignment consignment = new Consignment(productType, outputQuantity);
+            Consignment consignment = new Consignment(productType, outputQuantity, 0);
             storage.addConsignment(consignment);
             SingletonLogger.getInstance().log(Level.INFO, "I produced some wheat");
         }

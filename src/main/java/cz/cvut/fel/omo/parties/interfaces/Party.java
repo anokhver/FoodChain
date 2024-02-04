@@ -2,6 +2,9 @@ package cz.cvut.fel.omo.parties.interfaces;
 
 import cz.cvut.fel.omo.proccesesData.CustomPublicKey;
 import cz.cvut.fel.omo.proccesesData.certificates.Certificate;
+import cz.cvut.fel.omo.proccesesData.certificates.CertificateRegular;
+import cz.cvut.fel.omo.proccesesData.certificates.CertificateSplit;
+import cz.cvut.fel.omo.proccesesData.certificates.ProductInfo;
 import cz.cvut.fel.omo.proccesesData.reports.SecurityReportGenerator;
 import cz.cvut.fel.omo.sendable.Consignment;
 import cz.cvut.fel.omo.storage.Storage;
@@ -15,6 +18,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.EnumSet;
+import java.util.Objects;
 import java.util.UUID;
 
 public abstract class Party
@@ -70,23 +74,52 @@ public abstract class Party
 
 
     /***
-     * Create certificate for the product
+     * Create regular certificate for the product
      */
-    protected Certificate createCertificate(Consignment consignment) {
+    protected CertificateRegular createRegularCertificate(Consignment consignment) {
 
-        //TODO dates
-        return new Certificate(id, consignment.getId(), consignment.getCreationTick(), 0,
-               consignment.getProductType(), partyType, storage.generateStorageInfo());
-
+        //TODO time
+        return new CertificateRegular(id, consignment.getId(), consignment.getCreationTick(), 0,
+                consignment.getProductType(), partyType, storage.generateStorageInfo(), consignment.getQuantity());
     }
+
+    public CertificateSplit createSplitCertificate(String id, Consignment consignmentOrg, Consignment consignmentSplit) {
+        //TODO time
+        if(!Objects.equals(id, this.id)) {
+            throw new IllegalArgumentException("Only the owner of the consignment can certificate split.");
+        }
+        //TODO time
+        //TODO experation ticks
+        CertificateSplit certificateSplit = new CertificateSplit(
+                0,
+                this.getId(),
+                partyType,
+                new ProductInfo(consignmentOrg.getId(), consignmentOrg.getCreationTick(),
+                        0, consignmentOrg.getProductType(),
+                        consignmentOrg.getQuantity() + consignmentSplit.getQuantity()),
+
+                new ProductInfo(consignmentOrg.getId(), consignmentOrg.getCreationTick(),
+                        0, consignmentOrg.getProductType(),
+                        consignmentOrg.getQuantity() + consignmentSplit.getQuantity()),
+                new ProductInfo(consignmentSplit.getId(), consignmentSplit.getCreationTick(),
+                        0, consignmentSplit.getProductType(),
+                        consignmentSplit.getQuantity())
+        );
+        signCertificate(certificateSplit);
+        addCertificate(certificateSplit, consignmentSplit);
+        return certificateSplit;
+    }
+
 
     //TODO signature
     private void signCertificate(Certificate certificate) {
         if (!certificate.getIssuerId().equals(this.id)) {
             throw new IllegalArgumentException("Only the owner of the certificate can sign it.");
         }
-        certificate.getSigned(publicKey);
+        //TODO time
+        certificate.getSigned(publicKey, 0);
     }
+
 
     private void addCertificate(Certificate certificate, Consignment consignment)
     {
@@ -107,10 +140,10 @@ public abstract class Party
             //adding consignment to storage
             storage.addConsignment((Consignment)product);
 
-            //creating certificate for the consignment
-            Certificate certificate = createCertificate((Consignment)product);
-            signCertificate(certificate);
-            addCertificate(certificate, (Consignment)product);
+            //creating regular certificate for the consignment
+            CertificateRegular certificateRegular = createRegularCertificate((Consignment)product);
+            signCertificate(certificateRegular);
+            addCertificate(certificateRegular, (Consignment)product);
         }
         else
         {

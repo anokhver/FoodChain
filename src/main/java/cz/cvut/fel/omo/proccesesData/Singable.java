@@ -7,23 +7,22 @@ public abstract class Singable {
 
     private boolean isSigned = false;
     private CustomPublicKey signature;
-    private final LocalDateTime timestampCreation;
-    private LocalDateTime timestampSignature;
+    private final int timestampCreation;
+    private int timestampSignature;
 
-    public Singable() {
-        this.timestampCreation = LocalDateTime.now();
+    public Singable(int timestampCreation) {
+        this.timestampCreation = timestampCreation;
     }
 
     //TODO return boolean
-    public boolean getSigned(CustomPublicKey publicKey) {
+    public void getSigned(CustomPublicKey publicKey, int time) {
         if (isSigned) {
             throw new IllegalStateException("Already signed");
         }
 
-        this.timestampSignature = LocalDateTime.now();
+        this.timestampSignature = time;
         this.signature = publicKey;
         isSigned = true;
-        return true;
     }
 
 
@@ -31,24 +30,12 @@ public abstract class Singable {
         return signature;
     }
 
-    public void setSigned(boolean signed) {
-        throw new IllegalStateException("You can not just set sign");
-    }
-
-    public void setSignature(CustomPublicKey signature) {
-        throw new IllegalStateException("You can not just set signature");
-    }
-
-    public LocalDateTime getTimestampCreation() {
+    public int getTimestampCreation() {
         return timestampCreation;
     }
 
-    public LocalDateTime getTimestampSignature() {
+    public int getTimestampSignature() {
         return timestampSignature;
-    }
-
-    public void setTimestampSignature(LocalDateTime timestampSignature) {
-        throw new IllegalStateException("You can not just set timestampSignature");
     }
 
     public boolean isSigned() {

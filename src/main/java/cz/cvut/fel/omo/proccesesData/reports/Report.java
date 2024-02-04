@@ -4,7 +4,7 @@ import cz.cvut.fel.omo.proccesesData.Singable;
 
 public abstract class Report extends Singable {
     public Report() {
-        super();
+        super(0);
     }
     /*
     V každém bodě životního cyklu potraviny lze získat věrohodné informace o tom,

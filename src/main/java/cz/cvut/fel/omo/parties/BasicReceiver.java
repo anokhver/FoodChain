@@ -9,8 +9,6 @@ import cz.cvut.fel.omo.transactions.*;
 
 public class BasicReceiver implements RequestReceiver {
 
-
-
     private final DecisionStrategy decisionStrategy;
 
     private final Party owner;

@@ -12,15 +12,22 @@ public class TimeManager implements Observable
     private Timer timer = new Timer();
     private int delay = 1;  //
     private int period = 1; //Get those values from config
+
+    private int time = 0;
     private TimeManager()
     {
         tick();
     }
 
+    public int getCurrentTime()
+    {
+        return time;
+    }
     public static TimeManager getInstance()
     {
         return instance;
     }
+
 
     private void tick()
     {
@@ -28,7 +35,8 @@ public class TimeManager implements Observable
             @Override
             public void run()
             {
-                notifyObservers(this, MessageType.Tick, null);
+                time++;
+                notifyObservers(this, MessageType.Tick, time);
             }
         }, delay, period);
     }

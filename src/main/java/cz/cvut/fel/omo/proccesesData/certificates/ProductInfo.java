@@ -8,12 +8,22 @@ import java.io.PrintStream;
  * @param expirationDate Expiration date of the product
  * @param creationDate   Creation date of the product
  */
-public record ProductInfo(String productId, int creationDate, int expirationDate, ProductType productType) {
+public record ProductInfo(String productId, int creationDate, int expirationDate, ProductType productType, int quantity) {
 
-    public void printPrintInfo(PrintStream output) {
+    public void printProductInfo(PrintStream output) {
         output.printf("| Product ID:        %s%n", productId);
         output.printf("| Product Type:      %s%n", productType.toString());
         output.printf("| Creation date:     %d%n", creationDate);
         output.printf("| Expiration date:   %d%n", expirationDate);
+        output.printf("| Quantity :   %d%n", quantity);
+
+    }
+
+    public int getExpirationDate() {
+        return expirationDate;
+    }
+
+    public ProductType getProductType() {
+        return productType;
     }
 }

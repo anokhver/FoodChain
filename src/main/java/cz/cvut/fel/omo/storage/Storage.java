@@ -1,8 +1,8 @@
 package cz.cvut.fel.omo.storage;
 
 import cz.cvut.fel.omo.parties.interfaces.Party;
+import cz.cvut.fel.omo.proccesesData.certificates.CertificateSplit;
 import cz.cvut.fel.omo.proccesesData.certificates.StorageInfo;
-import cz.cvut.fel.omo.proccesesData.reports.SecurityReport;
 import cz.cvut.fel.omo.proccesesData.reports.SecurityReportGenerator;
 import cz.cvut.fel.omo.sendable.Consignment;
 import cz.cvut.fel.omo.sendable.ProductType;
@@ -38,11 +38,6 @@ public class Storage
         List<Consignment> consignmentsCopy = new ArrayList<>(consignments);
         for (Consignment cons : consignmentsCopy)
         {
-            if (cons.isReserved())
-            {
-                securityReportGenerator.reportPartyDoubleSpendingAttempt(owner);
-                continue;
-            }
             if (!cons.getProductType().equals(productType))
             {
                 continue;
@@ -51,12 +46,21 @@ public class Storage
             {
                 continue;
             }
+            if (cons.isReserved())
+            {
+                securityReportGenerator.reportPartyDoubleSpendingAttempt(owner);
+                continue;
+            }
             if (cons.getQuantity() == quantity)
             {
                 cons.reserve();
                 return cons;
             }
+
             Consignment splittedConsignment = cons.split(quantity);
+            CertificateSplit splitCertificate = owner.createSplitCertificate(owner.getId(), cons, splittedConsignment);
+
+
             addConsignment(splittedConsignment);
             splittedConsignment.reserve();
             return splittedConsignment;

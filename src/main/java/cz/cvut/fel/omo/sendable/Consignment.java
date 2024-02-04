@@ -1,7 +1,9 @@
 package cz.cvut.fel.omo.sendable;
 
+import cz.cvut.fel.omo.parties.interfaces.PartyType;
 import cz.cvut.fel.omo.proccesesData.CustomPublicKey;
 import cz.cvut.fel.omo.proccesesData.certificates.Certificate;
+import cz.cvut.fel.omo.proccesesData.certificates.CertificateRegular;
 import cz.cvut.fel.omo.transactions.ChannelType;
 
 import java.util.ArrayList;
@@ -11,11 +13,11 @@ import java.util.UUID;
 public class Consignment extends Product
 {
 
-    private List<Certificate> certificates = new ArrayList<>();
+    private final List<Certificate> certificates = new ArrayList<>();
     private boolean reserved = false;
     private final String id;
-
     private final int creationTick;
+
     public Consignment(ProductType type, int quantity, int creationTick)
     {
         super(type, quantity);
@@ -23,7 +25,6 @@ public class Consignment extends Product
         this.creationTick = creationTick;
     }
 
-    public ChannelType getChannelType() { return productType.getChannelType(); }
 
     public void addCertificate(CustomPublicKey key, Certificate certificate)
     {
@@ -44,10 +45,23 @@ public class Consignment extends Product
         Consignment splittedConsignment = new Consignment(productType, newConsignmentQuantity, creationTick);
         for (var certificate : certificates)
         {
-            //TODO copy certificates
+            splittedConsignment.addCertificate(certificate.getSignature(), certificate);
         }
+
         return splittedConsignment;
     }
+
+    public Certificate getSpecificCertificate(PartyType partyType) {
+        return certificates.stream().filter(certificateRegular -> certificateRegular.getPartyType() == partyType).findFirst().orElse(null);
+    }
+
+    public void printSpecificCertificate(PartyType partyType) {
+        Certificate certificates = getSpecificCertificate(partyType);
+        if (certificates != null) {
+            certificates.printCertificate(System.out);
+        }
+    }
+
     public void reserve()
     {
         reserved = true;
@@ -64,6 +78,14 @@ public class Consignment extends Product
     public int getCreationTick() {
         return creationTick;
     }
+
+    public List<Certificate> getCertificates() {
+        return certificates;
+    }
+
+
+    public ChannelType getChannelType() { return productType.getChannelType(); }
+
 
     //TODO: represent different product maybe not like classes but enums or something
 }
