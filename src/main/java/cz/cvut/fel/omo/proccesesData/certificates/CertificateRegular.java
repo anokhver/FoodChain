@@ -1,22 +1,21 @@
 package cz.cvut.fel.omo.proccesesData.certificates;
 
 import cz.cvut.fel.omo.parties.interfaces.PartyType;
-import cz.cvut.fel.omo.sendable.ProductType;
 
 import java.io.PrintStream;
 
 public class CertificateRegular extends Certificate {
 
     private final StorageInfo storageInfo;
-    private final ProductInfo productInfo;
+    private final ConsigmentInfo consigmentInfo;
 
-    public CertificateRegular(String issuerId, String productId,
-                              int creationDate, int expirationDate,
-                              ProductType productType, PartyType partyType,
-                              StorageInfo storageInfo, int productQuantity) {
-        super(creationDate, issuerId, partyType);
+    public CertificateRegular(String issuerId,
+                              PartyType partyType,
+                              StorageInfo storageInfo, ConsigmentInfo consigmentInfo){
+       //TODO Timestamp
+        super(0, issuerId, partyType);
         this.storageInfo = storageInfo;
-        this.productInfo = new ProductInfo(productId, creationDate, expirationDate, productType, productQuantity);
+        this.consigmentInfo = consigmentInfo;
     }
 
 
@@ -29,7 +28,7 @@ public class CertificateRegular extends Certificate {
         output.printf("| Party Type:        %s%n", partyType.toString());
         output.printf("----------------------------------------%n");
         output.printf("| Product Info:%n");
-        productInfo.printProductInfo(output);
+        consigmentInfo.printProductInfo(output);
         output.printf("----------------------------------------%n");
         output.printf("| Storage Info:%n");
         storageInfo.printStorageInfo(output);
@@ -45,8 +44,8 @@ public class CertificateRegular extends Certificate {
         return storageInfo;
     }
 
-    public ProductInfo getProductInfo() {
-        return productInfo;
+    public ConsigmentInfo getProductInfo() {
+        return consigmentInfo;
     }
 
 }

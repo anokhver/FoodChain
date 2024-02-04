@@ -14,7 +14,6 @@ public class MoneyChannel extends Channel
         super(ChannelType.Money);
     }
 
-
     @Override
     public Transaction createTransaction(TransactionInvolvedParties parties, TransactionData data, boolean executeImmediately)
     {

@@ -36,8 +36,7 @@ public class Storage
     public Consignment getSuitableConsignment(ProductType productType, int quantity)
     {
         List<Consignment> consignmentsCopy = new ArrayList<>(consignments);
-        for (Consignment cons : consignmentsCopy)
-        {
+        for (Consignment cons : consignmentsCopy) {
             if (!cons.getProductType().equals(productType))
             {
                 continue;
@@ -60,7 +59,6 @@ public class Storage
             Consignment splittedConsignment = cons.split(quantity);
             CertificateSplit splitCertificate = owner.createSplitCertificate(owner.getId(), cons, splittedConsignment);
 
-
             addConsignment(splittedConsignment);
             splittedConsignment.reserve();
             return splittedConsignment;
@@ -68,20 +66,24 @@ public class Storage
         return null;
     }
 
-    public StorageInfo generateStorageInfo() {
+    public StorageInfo generateStorageInfo()
+    {
         return new StorageInfo(id, storageStrategy.getStorageType(), storageStrategy.getTemperature(),
                 storageStrategy.getHumidity(), storageStrategy.getVentilation());
     }
 
-    public boolean removeConsignment(Consignment consignment) {
+    public boolean removeConsignment(Consignment consignment)
+    {
         return consignments.remove(consignment);
     }
 
-    public List<Consignment> getAllConsignments() {
+    public List<Consignment> getAllConsignments()
+    {
         return consignments;
     }
 
-    public String getId() {
+    public String getId()
+    {
         return id;
     }
 }

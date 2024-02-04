@@ -9,11 +9,13 @@ import cz.cvut.fel.omo.parties.interfaces.PartyType;
 import cz.cvut.fel.omo.parties.interfaces.RequestManager;
 import cz.cvut.fel.omo.parties.interfaces.RequestReceiver;
 import cz.cvut.fel.omo.parties.productionStrategies.ProductionStrategy;
+import cz.cvut.fel.omo.proccesesData.certificates.CertificateRegular;
 import cz.cvut.fel.omo.proccesesData.reports.SecurityReportGenerator;
-import cz.cvut.fel.omo.storage.Storage;
+import cz.cvut.fel.omo.sendable.Consignment;
 import cz.cvut.fel.omo.storage.StorageStrategy;
 import cz.cvut.fel.omo.transactions.*;
 
+import java.util.Optional;
 import java.util.logging.Level;
 
 public class Producer extends Party implements RequestManager, Observer
@@ -24,19 +26,19 @@ public class Producer extends Party implements RequestManager, Observer
 
     public Producer(DecisionStrategy decisionStrategy, StorageStrategy storageStrategy, ProductionStrategy productionStrategy, int money, SecurityReportGenerator securityReportGenerator)
     {
-        super(PartyType.enPRODUCER, "producerCon.json",storageStrategy,money, securityReportGenerator);
+        super(PartyType.enPRODUCER, "producerCon.json", storageStrategy, money, securityReportGenerator);
         this.productionStrategy = productionStrategy;
-        receiver=new BasicReceiver(this, decisionStrategy);
+        receiver = new BasicReceiver(this, decisionStrategy);
     }
+
 
     @Override
     public Transaction manageRequest(Request request)
     {
 
         TransactionReceiveResult result = receiver.receiveRequest(request);
-        if (result.isAccepted())
-        {
-            SingletonLogger.getInstance().log(Level.INFO, "Accepted request on " + request.productType().toString() + " " + request.quantity() + " from" + request.sender().toString());
+        if (result.isAccepted()) {
+            SingletonLogger.getInstance().log(Level.INFO, "Accepted request(" + this.getId() + ") on " + request.productType().toString() + " " + request.quantity() + " from" + request.sender().getId());
             return result.getTransaction();
         }
         return null;
@@ -44,15 +46,22 @@ public class Producer extends Party implements RequestManager, Observer
 
     private void produce()
     {
-        productionStrategy.produce(storage);
+        Optional<Consignment> newConsignmentOpt = productionStrategy.produce(storage);
+        if (newConsignmentOpt.isPresent()) {
+            Consignment newConsignment = newConsignmentOpt.get();
+            SingletonLogger.getInstance().log(Level.INFO, "Producer " + this.getId() + " produced " + newConsignment.getId());
+
+            CertificateRegular certificateRegular = createRegularCertificate(newConsignment);
+            this.signCertificate(certificateRegular);
+            addCertificate(certificateRegular, newConsignment);
+        }
     }
 
 
     @Override
     public void OnNotified(Object sender, MessageType type, Object data)
     {
-        if (type == MessageType.Tick)
-        {
+        if (type == MessageType.Tick) {
             produce();
         }
     }

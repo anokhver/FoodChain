@@ -3,9 +3,10 @@ package cz.cvut.fel.omo.sendable;
 import cz.cvut.fel.omo.parties.interfaces.PartyType;
 import cz.cvut.fel.omo.proccesesData.CustomPublicKey;
 import cz.cvut.fel.omo.proccesesData.certificates.Certificate;
-import cz.cvut.fel.omo.proccesesData.certificates.CertificateRegular;
+import cz.cvut.fel.omo.proccesesData.certificates.ConsigmentInfo;
 import cz.cvut.fel.omo.transactions.ChannelType;
 
+import java.io.PrintStream;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -51,6 +52,12 @@ public class Consignment extends Product
         return splittedConsignment;
     }
 
+    public ConsigmentInfo generateConsignmentInfo()
+    {
+        ///TODO: expiration date
+        return new ConsigmentInfo(id, creationTick, creationTick, productType, quantity);
+    }
+
     public Certificate getSpecificCertificate(PartyType partyType) {
         return certificates.stream().filter(certificateRegular -> certificateRegular.getPartyType() == partyType).findFirst().orElse(null);
     }
@@ -59,6 +66,12 @@ public class Consignment extends Product
         Certificate certificates = getSpecificCertificate(partyType);
         if (certificates != null) {
             certificates.printCertificate(System.out);
+        }
+    }
+
+    public void printAllCertificates(PrintStream printStream) {
+        for (Certificate certificates : certificates) {
+            certificates.printCertificate(printStream);
         }
     }
 

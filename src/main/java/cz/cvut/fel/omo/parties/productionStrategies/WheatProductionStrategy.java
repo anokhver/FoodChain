@@ -5,6 +5,7 @@ import cz.cvut.fel.omo.sendable.Consignment;
 import cz.cvut.fel.omo.sendable.ProductType;
 import cz.cvut.fel.omo.storage.Storage;
 
+import java.util.Optional;
 import java.util.logging.Level;
 
 public class WheatProductionStrategy implements ProductionStrategy
@@ -14,15 +15,18 @@ public class WheatProductionStrategy implements ProductionStrategy
     final ProductType productType = ProductType.Wheat;
     int outputQuantity = 10;
     @Override
-    public void produce(Storage storage)
+    public Optional<Consignment> produce(Storage storage)
     {
         timeCounter++;
+        Optional<Consignment> consignmentOpt = Optional.empty();
         //TODO TIME
         if (timeCounter%growingTime == 0)
         {
             Consignment consignment = new Consignment(productType, outputQuantity, 0);
             storage.addConsignment(consignment);
-            SingletonLogger.getInstance().log(Level.INFO, "I produced some wheat");
+            SingletonLogger.getInstance().log(Level.INFO, "    Added wheat" + consignment.getId()  + " in " + storage.getId());
+            consignmentOpt = Optional.of(consignment);
         }
+        return consignmentOpt;
     }
 }

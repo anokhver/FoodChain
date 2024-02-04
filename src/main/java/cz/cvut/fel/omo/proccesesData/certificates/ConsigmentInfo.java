@@ -8,7 +8,7 @@ import java.io.PrintStream;
  * @param expirationDate Expiration date of the product
  * @param creationDate   Creation date of the product
  */
-public record ProductInfo(String productId, int creationDate, int expirationDate, ProductType productType, int quantity) {
+public record ConsigmentInfo(String productId, int creationDate, int expirationDate, ProductType productType, int quantity) {
 
     public void printProductInfo(PrintStream output) {
         output.printf("| Product ID:        %s%n", productId);
