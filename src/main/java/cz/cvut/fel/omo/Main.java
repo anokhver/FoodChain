@@ -12,6 +12,9 @@ import cz.cvut.fel.omo.storage.LongTermStorageStrategy;
 import cz.cvut.fel.omo.transactions.ChannelManager;
 import cz.cvut.fel.omo.transactions.ChannelType;
 
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.PrintStream;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Level;
@@ -20,7 +23,6 @@ public class Main
 {
     public static void main(String[] args)
     {
-
         SecurityReportGenerator securityReportGenerator = new SecurityReportGenerator();
         SingletonLogger.getInstance().log(Level.INFO, "Consumer was created in main");
         Consumer consumer = new Consumer(new LongTermStorageStrategy(), 30,securityReportGenerator);

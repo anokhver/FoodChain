@@ -11,6 +11,10 @@ import cz.cvut.fel.omo.storage.StorageStrategy;
 import cz.cvut.fel.omo.transactions.Request;
 import cz.cvut.fel.omo.transactions.Transaction;
 
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.PrintStream;
+
 public class Consumer extends Party implements RequestSender, Observer
 {
     private final RequestSender sender = new BasicSender();
@@ -60,6 +64,19 @@ public class Consumer extends Party implements RequestSender, Observer
         {
             earnMoney();
             generateRequest();
+
+            //TODO remove this
+            try {
+                PrintStream out = new PrintStream(new FileOutputStream("certifitates.txt"));
+                this.getStorage().getAllConsignments().forEach(consignment -> {
+                    out.println("All certificates for one consignment:");
+                    consignment.printAllCertificates(out);
+                });
+            } catch (FileNotFoundException e)
+            {
+                e.printStackTrace();
+            }
+
         }
     }
 
