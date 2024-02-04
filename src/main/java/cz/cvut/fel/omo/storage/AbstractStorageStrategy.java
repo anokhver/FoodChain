@@ -1,5 +1,7 @@
 package cz.cvut.fel.omo.storage;
 
+import cz.cvut.fel.omo.sendable.Consignment;
+import cz.cvut.fel.omo.time.TimeManager;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
@@ -7,11 +9,12 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.util.List;
 
 public abstract class AbstractStorageStrategy implements StorageStrategy {
     protected int temperature;
     protected int humidity;
-    protected int daysToExpire;
+    protected int expirationTimeDiffer;
     protected int ventilation;
     protected StorageType storageType;
 
@@ -26,7 +29,7 @@ public abstract class AbstractStorageStrategy implements StorageStrategy {
 
         this.temperature = jsonConfig.getInt("temperature");
         this.humidity = jsonConfig.getInt("humidity");
-        this.daysToExpire = jsonConfig.getInt("daysToExpire");
+        this.expirationTimeDiffer = jsonConfig.getInt("daysToExpire");
         this.ventilation = jsonConfig.getInt("ventilation");
     }
 
@@ -56,6 +59,15 @@ public abstract class AbstractStorageStrategy implements StorageStrategy {
         }
     }
 
+    @Override
+    public void adjustExpirationDate(Consignment consignment) {
+        consignment.changeExpirationDate(expirationTimeDiffer);
+    }
+
+    @Override
+    public void trowAwayExpired(List<Consignment> consignments) {
+        consignments.removeIf(consignment -> TimeManager.getInstance().getCurrentTime() - consignment.getCreationTick() >= consignment.getDaysToExpire());
+    }
 
     @Override
     public int getHumidity() {
@@ -69,8 +81,8 @@ public abstract class AbstractStorageStrategy implements StorageStrategy {
         return temperature;
     }
 
-    public int getDaysToExpire() {
-        return daysToExpire;
+    public int getExpirationTimeDiffer() {
+        return expirationTimeDiffer;
     }
 
     public StorageType getStorageType() {

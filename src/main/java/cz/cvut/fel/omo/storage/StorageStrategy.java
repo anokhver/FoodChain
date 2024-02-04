@@ -7,15 +7,11 @@ import java.util.List;
 public interface StorageStrategy {
 
     /***
-     * Removes one day from expiration date of all consignments in storage
-     */
-    void oneDayPass();
-
-    /***
      * Removes expired consignments from storage
      * @param consignments list of consignments in storage
      */
     void trowAwayExpired(List<Consignment> consignments);
+    void adjustExpirationDate(Consignment consignment);
 
     int getTemperature();
     int getHumidity();

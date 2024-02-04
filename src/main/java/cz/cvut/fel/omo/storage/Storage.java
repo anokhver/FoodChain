@@ -1,5 +1,7 @@
 package cz.cvut.fel.omo.storage;
 
+import cz.cvut.fel.omo.comunication.MessageType;
+import cz.cvut.fel.omo.comunication.Observer;
 import cz.cvut.fel.omo.parties.interfaces.Party;
 import cz.cvut.fel.omo.proccesesData.certificates.CertificateSplit;
 import cz.cvut.fel.omo.proccesesData.certificates.StorageInfo;
@@ -11,7 +13,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-public class Storage
+public class Storage implements Observer
 {
     private final String id;
 
@@ -30,6 +32,7 @@ public class Storage
 
     public void addConsignment(Consignment consignment)
     {
+        storageStrategy.adjustExpirationDate(consignment);
         consignments.add(consignment);
     }
 
@@ -72,9 +75,9 @@ public class Storage
                 storageStrategy.getHumidity(), storageStrategy.getVentilation());
     }
 
-    public boolean removeConsignment(Consignment consignment)
+    public void removeConsignment(Consignment consignment)
     {
-        return consignments.remove(consignment);
+        consignments.remove(consignment);
     }
 
     public List<Consignment> getAllConsignments()
@@ -85,5 +88,20 @@ public class Storage
     public String getId()
     {
         return id;
+    }
+
+    @Override
+    public int getPriotiry()
+    {
+        return 0;
+    }
+
+    @Override
+    public void OnNotified(Object sender, MessageType type, Object data)
+    {
+        if (type == MessageType.Tick)
+        {
+            storageStrategy.trowAwayExpired(consignments);
+        }
     }
 }

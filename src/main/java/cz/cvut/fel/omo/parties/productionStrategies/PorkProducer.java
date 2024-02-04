@@ -11,6 +11,6 @@ public class PorkProducer extends Producer
                         int money, SecurityReportGenerator securityReportGenerator)
     {
         super(decisionStrategy, storageStrategy, productionStrategy, money, securityReportGenerator);
-        productionInfo = new ProductionInfo(2, 5, ProductType.Pork);
+        productionInfo = new ProductionInfo(2, 5, ProductType.Pork, 6);
     }
 }

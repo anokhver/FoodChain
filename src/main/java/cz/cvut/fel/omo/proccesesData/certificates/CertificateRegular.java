@@ -1,6 +1,7 @@
 package cz.cvut.fel.omo.proccesesData.certificates;
 
 import cz.cvut.fel.omo.parties.interfaces.PartyType;
+import cz.cvut.fel.omo.time.TimeManager;
 
 import java.io.PrintStream;
 
@@ -12,8 +13,7 @@ public class CertificateRegular extends Certificate {
     public CertificateRegular(String issuerId,
                               PartyType partyType,
                               StorageInfo storageInfo, ConsigmentInfo consigmentInfo){
-       //TODO Timestamp
-        super(0, issuerId, partyType);
+        super(TimeManager.getInstance().getCurrentTime(), issuerId, partyType);
         this.storageInfo = storageInfo;
         this.consigmentInfo = consigmentInfo;
     }

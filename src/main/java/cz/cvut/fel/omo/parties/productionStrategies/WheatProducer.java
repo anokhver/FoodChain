@@ -11,6 +11,6 @@ public class WheatProducer extends Producer
                         int money, SecurityReportGenerator securityReportGenerator)
     {
         super(decisionStrategy, storageStrategy, productionStrategy, money, securityReportGenerator);
-        productionInfo = new ProductionInfo(5, 10, ProductType.Wheat);
+        productionInfo = new ProductionInfo(5, 10, ProductType.Wheat, 100);
     }
 }
