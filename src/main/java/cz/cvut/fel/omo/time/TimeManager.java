@@ -7,13 +7,17 @@ import java.util.Timer;
 import java.util.TimerTask;
 import java.util.logging.Level;
 
+/**
+ * TimeManager is a singleton class that is responsible for managing time in the system.
+ * It is an observable class that notifies all observers about the time change.
+ */
 public class TimeManager implements Observable
 {
     private static final TimeManager instance = new TimeManager();
-    private Observable observable = new TimeManagerObservable();
-    private Timer timer = new Timer();
-    private int delay = 1000;  //
-    private int period = 1000; //Get those values from config
+    private final Observable observable = new TimeManagerObservable();
+    private final Timer timer = new Timer();
+    private int delay = 1000;
+    private int period = 1000;
 
     private int time = 0;
     private TimeManager()

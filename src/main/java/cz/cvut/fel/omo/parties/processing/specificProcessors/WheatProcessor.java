@@ -8,6 +8,11 @@ import cz.cvut.fel.omo.proccesesData.reports.SecurityReportGenerator;
 import cz.cvut.fel.omo.sendable.ProductType;
 import cz.cvut.fel.omo.storage.StorageStrategy;
 
+/**
+ * Processor for wheat
+ * It can process wheat into flour
+ * Contains only basic constructor
+ */
 public class WheatProcessor extends Processor
 {
     public WheatProcessor(DecisionStrategy decisionStrategy, StorageStrategy storageStrategy, ProcessingStrategy processingStrategy, int money, SecurityReportGenerator securityReportGenerator)

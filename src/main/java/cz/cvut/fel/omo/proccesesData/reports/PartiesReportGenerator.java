@@ -6,7 +6,6 @@ import cz.cvut.fel.omo.parties.interfaces.Party;
 import cz.cvut.fel.omo.parties.processing.Processor;
 import cz.cvut.fel.omo.parties.producing.Producer;
 import cz.cvut.fel.omo.proccesesData.certificates.StorageInfo;
-import cz.cvut.fel.omo.proccesesData.reports.ReportGenerator;
 
 import java.io.FileWriter;
 import java.io.IOException;

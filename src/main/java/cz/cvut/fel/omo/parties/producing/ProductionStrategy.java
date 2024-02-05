@@ -5,7 +5,10 @@ import cz.cvut.fel.omo.storage.Storage;
 
 import java.util.Optional;
 
+/**
+ * Interface representing production strategy
+ */
 public interface ProductionStrategy
 {
-    public Optional<Consignment> produce(Storage storage, ProductionInfo productionInfo);
+    Optional<Consignment> produce(Storage storage, ProductionInfo productionInfo);
 }

@@ -20,14 +20,27 @@ import cz.cvut.fel.omo.transactions.recordsEnums.Request;
 import java.util.Optional;
 import java.util.logging.Level;
 
+
+/**
+ * Producer is a party that produces products and stores them in storage
+ * Is the first party in the chain
+ */
 public abstract class Producer extends Party implements RequestManager, Observer
 {
-    protected ProductionInfo productionInfo;
+    protected ProductionInfo productionInfo;    // info about production
     private final RequestReceiver receiver;
-    private final ProductionStrategy productionStrategy;
+    private final ProductionStrategy productionStrategy; // strategy for production
 
     private final int observerPriority = 2;
 
+    /***
+     * Constructor for Producer
+     * @param decisionStrategy strategy for decision
+     * @param storageStrategy strategy for storage
+     * @param productionStrategy strategy for production
+     * @param money starting money
+     * @param securityReportGenerator passed to be later used for generating security reports
+     */
     public Producer(DecisionStrategy decisionStrategy, StorageStrategy storageStrategy, ProductionStrategy productionStrategy,
                     int money, SecurityReportGenerator securityReportGenerator)
     {
@@ -49,6 +62,9 @@ public abstract class Producer extends Party implements RequestManager, Observer
         return null;
     }
 
+    /***
+     * Produces product and stores it in storage
+     */
     private void produce()
     {
         Optional<Consignment> newConsignmentOpt = productionStrategy.produce(storage, productionInfo);

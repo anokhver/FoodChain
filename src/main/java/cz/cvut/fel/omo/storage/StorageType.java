@@ -1,5 +1,8 @@
 package cz.cvut.fel.omo.storage;
 
+/**
+ * Enum representing storage types
+ */
 public enum StorageType {
     LongTermStorage,
     ShortTermStorage;

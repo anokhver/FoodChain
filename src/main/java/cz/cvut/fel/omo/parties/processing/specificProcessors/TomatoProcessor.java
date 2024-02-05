@@ -8,6 +8,11 @@ import cz.cvut.fel.omo.proccesesData.reports.SecurityReportGenerator;
 import cz.cvut.fel.omo.sendable.ProductType;
 import cz.cvut.fel.omo.storage.StorageStrategy;
 
+/**
+ * Processor for tomato
+ * It can process tomato into ketchup
+ * Contains only basic constructor
+ */
 public class TomatoProcessor extends Processor
 {
     public TomatoProcessor(DecisionStrategy decisionStrategy, StorageStrategy storageStrategy, ProcessingStrategy processingStrategy, int money, SecurityReportGenerator securityReportGenerator)

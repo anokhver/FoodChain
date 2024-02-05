@@ -5,13 +5,26 @@ import cz.cvut.fel.omo.parties.interfaces.PartyType;
 import java.io.FileWriter;
 import java.io.IOException;
 
+/**
+ * Certificate for processing consignment
+ * Is only created by the processors
+ * Contains information about the previous consignment and the newly made consignment
+ */
 public class CertificateProccesing extends Certificate
 {
-    private final ConsignmentInfo previousConsignmentInfo;
-    private final ConsignmentInfo proccessedConsignmentInfo;
+    private final ConsignmentInfo previousConsignmentInfo; //info about the consignment before processing
+    private final ConsignmentInfo proccessedConsignmentInfo; //info about the consignment after processing
 
-    private final Integer timeToProcess;
+    private final Integer timeToProcess; //time it took to process the consignment
 
+
+    /**
+     * Constructor for the certificate
+     * @param timeToProcess time it took to process the consignment
+     * @param issuerId id of the issuer
+     * @param previousConsignmentInfo info about the consignment before processing
+     * @param proccessedConsignmentInfo info about the consignment after processing
+     */
     public CertificateProccesing(Integer timeToProcess, String issuerId,
                                  ConsignmentInfo previousConsignmentInfo,
                                  ConsignmentInfo proccessedConsignmentInfo)

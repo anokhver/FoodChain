@@ -8,9 +8,13 @@ import cz.cvut.fel.omo.time.TimeManager;
 import java.util.Optional;
 import java.util.logging.Level;
 
+
+/**
+ * Class representing production strategy
+ */
 public class ProductionStrategyImpl implements ProductionStrategy
 {
-    int timeCounter = 0;
+    int timeCounter = 0; // counter for production time
     @Override
     public Optional<Consignment> produce(Storage storage, ProductionInfo productionInfo)
     {

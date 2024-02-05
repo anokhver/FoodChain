@@ -12,7 +12,6 @@ import cz.cvut.fel.omo.storage.StorageStrategy;
 import cz.cvut.fel.omo.transactions.recordsEnums.Request;
 import cz.cvut.fel.omo.transactions.Transaction;
 
-import java.io.*;
 import java.util.Random;
 import java.util.logging.Level;
 
@@ -75,18 +74,6 @@ public class Consumer extends Party implements RequestSender, Observer
         {
             earnMoney();
             generateRequest();
-
-            //TODO remove this
-            //TODO bad test
-            this.getStorage().getAllConsignments().forEach(consignment -> {
-                try {
-                    consignment.printAllCertificates();
-                } catch (IOException e) {
-                    throw new RuntimeException(e);
-                }
-            });
-
-
         }
     }
 

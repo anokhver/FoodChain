@@ -9,7 +9,6 @@ import cz.cvut.fel.omo.sendable.Consignment;
 
 import java.io.FileWriter;
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Level;
 
@@ -30,7 +29,7 @@ public class FoodChainReportGenerator implements ReportGenerator
     @Override
     public void generateReport()
     {
-        //TODO say that we need an id to generate
+        //the foodreport is designated only for one consignment at the time so this method is not used
     }
 
     /***

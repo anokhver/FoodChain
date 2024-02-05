@@ -1,5 +1,9 @@
 package cz.cvut.fel.omo.parties.interfaces;
 
+
+/**
+ * Enum representing the type of the party
+ */
 public enum PartyType
 {
     enCONSUMER,

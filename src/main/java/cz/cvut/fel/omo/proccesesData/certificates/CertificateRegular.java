@@ -12,10 +12,19 @@ import java.io.IOException;
  */
 public class CertificateRegular extends Certificate {
 
-    private final StorageInfo storageInfo;
-    private final ConsignmentInfo consignmentInfo;
+    private final StorageInfo storageInfo; //info about the storage
+    private final ConsignmentInfo consignmentInfo; //info about the consignment
 
-    private final int appliedMargin;
+    private final int appliedMargin; //margin applied to the consignment
+
+    /**
+     * Constructor for the certificate
+     * @param issuerId id of the issuer
+     * @param partyType type of the issuer
+     * @param storageInfo info about the storage
+     * @param consignmentInfo info about the consignment
+     * @param appliedMargin margin applied to the consignment
+     */
     public CertificateRegular(String issuerId,
                               PartyType partyType,
                               StorageInfo storageInfo, ConsignmentInfo consignmentInfo
@@ -27,7 +36,7 @@ public class CertificateRegular extends Certificate {
     }
 
 
-
+    @Override
     public void printCertificate(FileWriter output) throws IOException
     {
         output.write("=============Regular certificate========\n");

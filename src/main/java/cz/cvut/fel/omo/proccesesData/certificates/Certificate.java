@@ -7,14 +7,23 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.util.UUID;
 
+
+/***
+ * Abstract class for all certificates
+ * All the certificates have common attributes and methods
+ */
 public abstract class Certificate extends Signable
 {
 
-    protected final String certificateId;
-    protected final String issuerId;
-    protected final PartyType partyType;
+    protected final String certificateId; // unique identifier of the certificate
+    protected final String issuerId; // unique identifier of the issuer
+    protected final PartyType partyType; // type of the party that the certificate is issued by
 
-
+    /***
+     * Constructor for the certificate
+     * @param issuerId unique identifier of the issuer
+     * @param partyType type of the party that the certificate is issued by
+     */
     public Certificate(String issuerId, PartyType partyType) {
         super();
         this.certificateId = UUID.randomUUID().toString();

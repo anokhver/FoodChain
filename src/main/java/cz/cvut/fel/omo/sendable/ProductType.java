@@ -2,6 +2,9 @@ package cz.cvut.fel.omo.sendable;
 
 import cz.cvut.fel.omo.transactions.recordsEnums.ChannelType;
 
+/**
+ * Enum representing types of products that can be sent.
+ */
 public enum ProductType
 {
     Wheat(ChannelType.Grain),

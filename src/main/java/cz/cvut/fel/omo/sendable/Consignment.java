@@ -12,27 +12,17 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
+/***
+ * Class representing a package of consignment
+ */
 public class Consignment extends Product
 {
 
-    private final List<Certificate> certificates = new ArrayList<>();
-    private boolean reserved = false;
-    private final String id;
-
-    /**
-     * The day it was created
-     */
-    private final int creationTick;
-
-    /**
-     * How many days it can be stored
-     */
-    private int daysToExpire;
-
-    public int getDaysToExpire()
-    {
-        return daysToExpire;
-    }
+    private final List<Certificate> certificates = new ArrayList<>(); // list of certificates that it has
+    private boolean reserved = false; // if it is reserved for the transaction
+    private final String id; // unique id of the consignment
+    private final int creationTick; // the tick when it was created
+    private int daysToExpire; // the ticks till expireation
 
     public Consignment(ProductType type, int quantity, int creationTick, int daysToExpire)
     {
@@ -140,8 +130,7 @@ public class Consignment extends Product
     }
 
     /***
-     * Reserves the consignment
-     *
+     * Reserves the consignment for the transaction
      */
     public void reserve()
     {
@@ -165,6 +154,11 @@ public class Consignment extends Product
     }
 
     public ChannelType getChannelType() { return productType.getChannelType(); }
+
+    public int getDaysToExpire()
+    {
+        return daysToExpire;
+    }
 
     public static Consignment copyConsignment(Consignment original)
     {

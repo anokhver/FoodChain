@@ -25,15 +25,27 @@ import cz.cvut.fel.omo.transactions.TransactionReceiveResult;
 import java.util.List;
 
 
+/***
+ * Abstract class for processors
+ * Contains basic methods for processing and sending requests
+ */
 public abstract class Processor extends Party implements RequestManager, RequestSender, Observer
 {
     private final int observerPriority = 4;
-    private final int processingDuration = 1;
-    protected ProcessingInfo processingInfo;
+    private final int processingDuration = 1; // for how long is one package of consignment processed in ticks
+    protected ProcessingInfo processingInfo; // info about what is processed into what
     private final RequestReceiver receiver;
     private final RequestSender sender;
-    private final ProcessingStrategy processingStrategy;
+    private final ProcessingStrategy processingStrategy; // strategy for processing
 
+    /***
+     * Constructor for processor
+     * @param decisionStrategy strategy for decision
+     * @param storageStrategy strategy for storage
+     * @param processingStrategy strategy for processing
+     * @param money starting money of the party
+     * @param securityReportGenerator passed to be later used for generating security reports
+     */
     public Processor(DecisionStrategy decisionStrategy, StorageStrategy storageStrategy, ProcessingStrategy processingStrategy, int money, SecurityReportGenerator securityReportGenerator)
     {
         super(PartyType.enPROCESSOR, "processorCon.json",storageStrategy, money, securityReportGenerator);
@@ -41,6 +53,7 @@ public abstract class Processor extends Party implements RequestManager, Request
         this.processingStrategy = processingStrategy;
         receiver=new BasicReceiver(this, decisionStrategy);
     }
+
     @Override
     public Transaction manageRequest(Request request)
     {
@@ -71,6 +84,9 @@ public abstract class Processor extends Party implements RequestManager, Request
         return transaction;
     }
 
+    /***
+     * Processes the consignment
+     */
     private void process()
     {
         ProductType initial = processingInfo.initialProduct();
@@ -91,7 +107,7 @@ public abstract class Processor extends Party implements RequestManager, Request
 
 
     /***
-     * Creates signs and adds certificate to the party
+     * Creates signs and adds processing certificate to the party
      * @param intialConsignment consignment before processing
      * @param resultingConsignment consignment after processing
      */
@@ -105,6 +121,9 @@ public abstract class Processor extends Party implements RequestManager, Request
     }
 
 
+    /***
+     * Buys initial product
+     */
     private void buyInitialProduct()
     {
         ProductType productType = processingInfo.initialProduct();
@@ -123,12 +142,6 @@ public abstract class Processor extends Party implements RequestManager, Request
     }
 
     @Override
-    public int getPriotiry()
-    {
-        return observerPriority;
-    }
-
-    @Override
     public void OnNotified(Object sender, MessageType type, Object data)
     {
         if (type==MessageType.Tick)
@@ -142,16 +155,17 @@ public abstract class Processor extends Party implements RequestManager, Request
     {
         return processingInfo.initialProduct();
     }
-
     public int getProcessingDuration()
     {
         return processingDuration;
     }
-
     public ProcessingInfo getProcessingInfo()
     {
         return processingInfo;
     }
-
+    public int getPriotiry()
+    {
+        return observerPriority;
+    }
 
 }

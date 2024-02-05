@@ -8,6 +8,12 @@ import cz.cvut.fel.omo.proccesesData.reports.SecurityReportGenerator;
 import cz.cvut.fel.omo.sendable.ProductType;
 import cz.cvut.fel.omo.storage.StorageStrategy;
 
+
+/**
+ * Processor for milk
+ * It can process milk into cheese
+ * Contains only basic constructor
+ */
 public class MilkProcessor extends Processor
 {
     public MilkProcessor(DecisionStrategy decisionStrategy, StorageStrategy storageStrategy, ProcessingStrategy processingStrategy, int money, SecurityReportGenerator securityReportGenerator)

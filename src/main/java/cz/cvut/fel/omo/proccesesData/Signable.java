@@ -14,14 +14,15 @@ public abstract class Signable
     private final int timestampCreation; //the time of creation
     private int timestampSignature; //the time of signature
 
-    /***
-     * Constructor
-     */
     public Signable() {
         this.timestampCreation = TimeManager.getInstance().getCurrentTime();
     }
 
-    //TODO return boolean????
+    /***
+     * Method to sign the object
+     * @param publicKey the public key of the party that signs it
+     * @param time the time of signature
+     */
     public void getSigned(CustomPublicKey publicKey, int time) {
         if (isSigned) {
             throw new IllegalStateException("Already signed");

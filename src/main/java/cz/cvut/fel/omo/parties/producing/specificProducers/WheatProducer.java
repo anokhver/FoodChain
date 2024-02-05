@@ -8,6 +8,10 @@ import cz.cvut.fel.omo.proccesesData.reports.SecurityReportGenerator;
 import cz.cvut.fel.omo.sendable.ProductType;
 import cz.cvut.fel.omo.storage.StorageStrategy;
 
+/**
+ * Class representing a tomato producer
+ * Contains basic constructor
+ */
 public class WheatProducer extends Producer
 {
     public WheatProducer(DecisionStrategy decisionStrategy, StorageStrategy storageStrategy, ProductionStrategy productionStrategy,

@@ -1,7 +1,10 @@
 package cz.cvut.fel.omo.comunication;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
+
+
 public class TimeManagerObservable implements Observable
 {
     List<Observer> observers = new ArrayList<>();
@@ -22,7 +25,7 @@ public class TimeManagerObservable implements Observable
     public void notifyObservers(Object sender, MessageType type, Object data)
     {
         List<Observer> observersCopy = new ArrayList<>(observers);
-        observersCopy.sort((x,y)->Integer.compare(x.getPriotiry(), y.getPriotiry()));
+        observersCopy.sort(Comparator.comparingInt(Observer::getPriotiry));
         for (var observer : observersCopy)
         {
             observer.OnNotified(sender,type,data);
