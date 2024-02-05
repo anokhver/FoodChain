@@ -9,9 +9,6 @@ import cz.cvut.fel.omo.parties.interfaces.Party;
 import cz.cvut.fel.omo.parties.interfaces.PartyType;
 import cz.cvut.fel.omo.parties.interfaces.RequestManager;
 import cz.cvut.fel.omo.parties.interfaces.RequestReceiver;
-import cz.cvut.fel.omo.parties.productionStrategies.ProductionInfo;
-import cz.cvut.fel.omo.parties.productionStrategies.ProductionStrategy;
-import cz.cvut.fel.omo.proccesesData.certificates.CertificateRegular;
 import cz.cvut.fel.omo.proccesesData.reports.SecurityReportGenerator;
 import cz.cvut.fel.omo.sendable.Consignment;
 import cz.cvut.fel.omo.storage.StorageStrategy;
@@ -55,10 +52,6 @@ public abstract class Producer extends Party implements RequestManager, Observer
         if (newConsignmentOpt.isPresent()) {
             Consignment newConsignment = newConsignmentOpt.get();
             SingletonLogger.getInstance().log(Level.INFO, "Producer " + this.getId() + " produced " + newConsignment.getId());
-
-            CertificateRegular certificateRegular = createRegularCertificate(newConsignment);
-            this.signCertificate(certificateRegular);
-            addCertificate(certificateRegular, newConsignment);
         }
     }
 

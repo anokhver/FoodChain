@@ -33,6 +33,8 @@ public class Storage implements Observer
     public void addConsignment(Consignment consignment)
     {
         storageStrategy.adjustExpirationDate(consignment);
+        //creating regular certificate for the consignment
+        owner.createRegularCertificate(owner.getId(), consignment);
         consignments.add(consignment);
     }
 
@@ -60,8 +62,7 @@ public class Storage implements Observer
             }
 
             Consignment splittedConsignment = cons.split(quantity);
-            CertificateSplit splitCertificate = owner.createSplitCertificate(owner.getId(), cons, splittedConsignment);
-
+            owner.createSplitCertificate(owner.getId(), cons, splittedConsignment);
             addConsignment(splittedConsignment);
             splittedConsignment.reserve();
             return splittedConsignment;

@@ -29,7 +29,7 @@ public abstract class AbstractStorageStrategy implements StorageStrategy {
 
         this.temperature = jsonConfig.getInt("temperature");
         this.humidity = jsonConfig.getInt("humidity");
-        this.expirationTimeDiffer = jsonConfig.getInt("daysToExpire");
+        this.expirationTimeDiffer = jsonConfig.getInt("expirationTimeDiffer");
         this.ventilation = jsonConfig.getInt("ventilation");
     }
 

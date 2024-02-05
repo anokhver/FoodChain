@@ -2,7 +2,6 @@ package cz.cvut.fel.omo.parties.productionStrategies;
 
 import cz.cvut.fel.omo.SingletonLogger;
 import cz.cvut.fel.omo.sendable.Consignment;
-import cz.cvut.fel.omo.sendable.ProductType;
 import cz.cvut.fel.omo.storage.Storage;
 import cz.cvut.fel.omo.time.TimeManager;
 

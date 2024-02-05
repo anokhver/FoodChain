@@ -9,6 +9,7 @@ import cz.cvut.fel.omo.parties.processing.WheatProcessor;
 import cz.cvut.fel.omo.parties.productionStrategies.Producer;
 import cz.cvut.fel.omo.parties.productionStrategies.ProductionStrategyImpl;
 import cz.cvut.fel.omo.parties.productionStrategies.WheatProducer;
+import cz.cvut.fel.omo.proccesesData.reports.FoodChainReportGenerator;
 import cz.cvut.fel.omo.proccesesData.reports.SecurityReportGenerator;
 import cz.cvut.fel.omo.proccesesData.reports.TransactionReportGenerator;
 import cz.cvut.fel.omo.time.TimeManager;
@@ -17,13 +18,15 @@ import cz.cvut.fel.omo.storage.LongTermStorageStrategy;
 import cz.cvut.fel.omo.transactions.ChannelManager;
 import cz.cvut.fel.omo.transactions.ChannelType;
 
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Level;
 
 public class Main
 {
-    public static void main(String[] args)
+    public static void main(String[] args) throws IOException
     {
         SecurityReportGenerator securityReportGenerator = new SecurityReportGenerator();
         SingletonLogger.getInstance().log(Level.INFO, "Consumer was created in main");
@@ -45,6 +48,7 @@ public class Main
         allParties.add(seller);
         allParties.add(farmer);
         TransactionReportGenerator transactionReportGenerator = new TransactionReportGenerator(allParties);
+        FoodChainReportGenerator foodChainReportGenerator = new FoodChainReportGenerator(allParties);
         TimeManager manager = TimeManager.getInstance();
         manager.addObserver(consumer);
         manager.addObserver(farmer);
@@ -52,14 +56,15 @@ public class Main
         manager.addObserver(processor);
         try
         {
-            Thread.sleep(3500);
+            Thread.sleep(8000);
         } catch (InterruptedException e)
         {
             throw new RuntimeException(e);
         }
+
         manager.cancel();
         securityReportGenerator.generateReport();
         transactionReportGenerator.generateReport();
-
+        foodChainReportGenerator.generateReportFromId(consumer.getStorage().getAllConsignments().get(0).getId());
     }
 }

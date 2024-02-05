@@ -11,9 +11,7 @@ import cz.cvut.fel.omo.storage.StorageStrategy;
 import cz.cvut.fel.omo.transactions.Request;
 import cz.cvut.fel.omo.transactions.Transaction;
 
-import java.io.FileNotFoundException;
-import java.io.FileOutputStream;
-import java.io.PrintStream;
+import java.io.*;
 
 public class Consumer extends Party implements RequestSender, Observer
 {
@@ -60,29 +58,21 @@ public class Consumer extends Party implements RequestSender, Observer
     @Override
     public void OnNotified(Object sender, MessageType type, Object data)
     {
-        if (type==MessageType.Tick)
-        {
+        if (type == MessageType.Tick) {
             earnMoney();
             generateRequest();
 
             //TODO remove this
-            try {
-                PrintStream out = new PrintStream(new FileOutputStream("certifitates.txt"));
-                this.getStorage().getAllConsignments().forEach(consignment -> {
-                    out.println("All certificates for one consignment:");
-                    consignment.printAllCertificates(out);
-                });
-            } catch (FileNotFoundException e)
-            {
-                e.printStackTrace();
-            }
+            //TODO bad test
+            this.getStorage().getAllConsignments().forEach(consignment -> {
+                try {
+                    consignment.printAllCertificates();
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            });
+
 
         }
     }
-
-
-    /*  TODO list of requests every tick will geenrate new request
-    *   if reuests returns unwanted and undone resent it after some time
-    */
-
 }

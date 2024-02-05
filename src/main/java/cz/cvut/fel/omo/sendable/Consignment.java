@@ -3,10 +3,11 @@ package cz.cvut.fel.omo.sendable;
 import cz.cvut.fel.omo.parties.interfaces.PartyType;
 import cz.cvut.fel.omo.proccesesData.CustomPublicKey;
 import cz.cvut.fel.omo.proccesesData.certificates.Certificate;
-import cz.cvut.fel.omo.proccesesData.certificates.ConsigmentInfo;
+import cz.cvut.fel.omo.proccesesData.certificates.ConsignmentInfo;
 import cz.cvut.fel.omo.transactions.ChannelType;
 
-import java.io.PrintStream;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -81,14 +82,11 @@ public class Consignment extends Product
      * Generates a consignment info object
      * @return the consignment info object
      */
-    public ConsigmentInfo generateConsignmentInfo()
+    public ConsignmentInfo generateConsignmentInfo()
     {
-        ///TODO: expiration date
-        return new ConsigmentInfo(id, creationTick, creationTick, productType, quantity);
+        return new ConsignmentInfo(id, creationTick, daysToExpire, productType, quantity);
     }
 
-
-    //TODO the difference beetwen regualr certificate and split certificate
 
     /***
      * Gets a specific certificate
@@ -101,23 +99,34 @@ public class Consignment extends Product
 
     /***
      * Prints a specific certificate given by some party
-     * @param partyType the type of the party
      */
-    public void printSpecificCertificate(PartyType partyType) {
+    public void printSpecificCertificate(PartyType partyType) throws IOException
+    {
+        FileWriter out = new FileWriter("SpecificCertificate_" + partyType + "_" + id + ".txt");
         Certificate certificates = getSpecificCertificate(partyType);
         if (certificates != null) {
-            certificates.printCertificate(System.out);
+            certificates.printCertificate(out);
         }
+        else
+        {
+            out.write("No certificate found");
+        }
+        out.close();
     }
 
     /***
      * Prints all certificates
-     * @param printStream the stream to print to
      */
-    public void printAllCertificates(PrintStream printStream) {
+    public void printAllCertificates() throws IOException
+    {
+        FileWriter out = new FileWriter("AllCertificates_" + id + ".txt");
+        out.write("Consignment ID: " + id + "\n");
+        out.write("Consignment type: " + getProductType() + "\n");
+
         for (Certificate certificates : certificates) {
-            certificates.printCertificate(printStream);
+            certificates.printCertificate(out);
         }
+        out.close();
     }
 
     /***
@@ -127,7 +136,7 @@ public class Consignment extends Product
      */
     public void changeExpirationDate(int difference)
     {
-        daysToExpire -= difference;
+        this.daysToExpire -= difference;
     }
 
     /***
@@ -156,7 +165,4 @@ public class Consignment extends Product
     }
 
     public ChannelType getChannelType() { return productType.getChannelType(); }
-
-
-    //TODO: represent different product maybe not like classes but enums or something
 }

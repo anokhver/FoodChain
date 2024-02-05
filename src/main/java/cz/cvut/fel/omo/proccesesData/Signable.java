@@ -1,17 +1,27 @@
 package cz.cvut.fel.omo.proccesesData;
 
-public abstract class Singable {
 
-    private boolean isSigned = false;
-    private CustomPublicKey signature;
-    private final int timestampCreation;
-    private int timestampSignature;
+import cz.cvut.fel.omo.time.TimeManager;
 
-    public Singable(int timestampCreation) {
-        this.timestampCreation = timestampCreation;
+/***
+ * Class representing a signable object
+ * as reports or certificates
+ */
+public abstract class Signable
+{
+    private boolean isSigned = false; //if it is signed
+    private CustomPublicKey signature; //the signature of the party that signed it
+    private final int timestampCreation; //the time of creation
+    private int timestampSignature; //the time of signature
+
+    /***
+     * Constructor
+     */
+    public Signable() {
+        this.timestampCreation = TimeManager.getInstance().getCurrentTime();
     }
 
-    //TODO return boolean
+    //TODO return boolean????
     public void getSigned(CustomPublicKey publicKey, int time) {
         if (isSigned) {
             throw new IllegalStateException("Already signed");

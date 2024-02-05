@@ -4,7 +4,7 @@ import cz.cvut.fel.omo.proccesesData.CustomPublicKey;
 import cz.cvut.fel.omo.proccesesData.certificates.Certificate;
 import cz.cvut.fel.omo.proccesesData.certificates.CertificateRegular;
 import cz.cvut.fel.omo.proccesesData.certificates.CertificateSplit;
-import cz.cvut.fel.omo.proccesesData.certificates.ConsigmentInfo;
+import cz.cvut.fel.omo.proccesesData.certificates.ConsignmentInfo;
 import cz.cvut.fel.omo.proccesesData.reports.SecurityReportGenerator;
 import cz.cvut.fel.omo.sendable.Consignment;
 import cz.cvut.fel.omo.storage.Storage;
@@ -24,7 +24,6 @@ import java.util.UUID;
 
 public abstract class Party
 {
-    //TODO what should be protected and what should be private that is the question :(
     protected final Storage storage;
     protected final int priceDifference = 2;  //Difference in price when reselling product
     protected int money;
@@ -77,37 +76,44 @@ public abstract class Party
     /***
      * Create regular certificate for the product
      */
-    protected CertificateRegular createRegularCertificate(Consignment consignment) {
+    public void createRegularCertificate(String id, Consignment consignment) {
 
-        //TODO time
-        return new CertificateRegular(id, partyType, storage.generateStorageInfo(), consignment.generateConsignmentInfo());
-    }
-
-    public CertificateSplit createSplitCertificate(String id, Consignment consignmentOrg, Consignment consignmentSplit) {
-        //TODO time
         if(!Objects.equals(id, this.id)) {
             throw new IllegalArgumentException("Only the owner of the consignment can certificate split.");
         }
 
-        //TODO time
-        //TODO experation ticks
+        CertificateRegular certificateRegular = new CertificateRegular
+                (id, partyType, storage.generateStorageInfo(),
+                consignment.generateConsignmentInfo(), priceDifference);
+
+        signCertificate(certificateRegular);
+        addCertificate(certificateRegular, consignment);
+    }
+
+    /***
+     * Creates signs and adds certificate of the splitting to the product
+     */
+    public void createSplitCertificate(String id, Consignment consignmentOrg, Consignment consignmentSplit) {
+        if(!Objects.equals(id, this.id)) {
+            throw new IllegalArgumentException("Only the owner of the consignment can certificate split.");
+        }
+
         CertificateSplit certificateSplit = new CertificateSplit(
-                0,
                 this.getId(),
                 partyType,
-                new ConsigmentInfo(consignmentOrg.getId(), consignmentOrg.getCreationTick(),
-                        0, consignmentOrg.getProductType(),
+                new ConsignmentInfo(consignmentOrg.getId(), consignmentOrg.getCreationTick(),
+                            consignmentOrg.getDaysToExpire(), consignmentOrg.getProductType(),
                         consignmentOrg.getQuantity() + consignmentSplit.getQuantity()),
-               consignmentOrg.generateConsignmentInfo(),
-              consignmentSplit.generateConsignmentInfo()
+                consignmentOrg.generateConsignmentInfo(),
+                consignmentSplit.generateConsignmentInfo()
         );
         signCertificate(certificateSplit);
         addCertificate(certificateSplit, consignmentSplit);
-        return certificateSplit;
     }
 
-
-    //TODO signature
+    /***
+     * Sign certificate
+     */
     protected void signCertificate(Certificate certificate) {
         if (!certificate.getIssuerId().equals(this.id)) {
             throw new IllegalArgumentException("Only the owner of the certificate can sign it.");
@@ -115,7 +121,9 @@ public abstract class Party
         certificate.getSigned(publicKey, TimeManager.getInstance().getCurrentTime());
     }
 
-
+    /***
+     * Add certificate to the consignment
+     */
     protected void addCertificate(Certificate certificate, Consignment consignment)
     {
         if (!certificate.getIssuerId().equals(this.id)) {
@@ -124,21 +132,16 @@ public abstract class Party
         consignment.addCertificate(publicKey, certificate);
     }
 
-    public Boolean canAccept(PartyType type) {
-        return this.allowRequestAccept.contains(type);
-    }
-
+    /***
+     * Receive product to its storage or money
+     * (creates a certificate that indicates receiving)
+     */
     public void receiveProduct(Product product)
     {
         if (product instanceof Consignment)
         {
             //adding consignment to storage
             storage.addConsignment((Consignment)product);
-
-            //creating regular certificate for the consignment
-            CertificateRegular certificateRegular = createRegularCertificate((Consignment)product);
-            signCertificate(certificateRegular);
-            addCertificate(certificateRegular, (Consignment)product);
         }
         else
         {
@@ -147,6 +150,9 @@ public abstract class Party
 
     }
 
+    /***
+     * Removes product from its storage or money
+     */
     public void giveProduct(Product product)
     {
         if (product instanceof Consignment)
@@ -159,6 +165,9 @@ public abstract class Party
         }
     }
 
+    /***
+     * Reserve money for the request
+     */
     public void reserveMoney(int money)
     {
         if (this.money<money)
@@ -167,6 +176,9 @@ public abstract class Party
         reservedMoney+=money;
     }
 
+    /***
+     * Unreserve money that are no longer needed
+     */
     public void unreserveMoney(int money)
     {
         if (reservedMoney < money)
@@ -174,6 +186,11 @@ public abstract class Party
         reservedMoney-=money;
         this.money+=money;
     }
+
+    public Boolean canAccept(PartyType type) {
+        return this.allowRequestAccept.contains(type);
+    }
+
     public PartyType getPartyType() {
         return partyType;
     }

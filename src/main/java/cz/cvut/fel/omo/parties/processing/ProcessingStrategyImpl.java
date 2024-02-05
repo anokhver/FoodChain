@@ -16,6 +16,7 @@ public class ProcessingStrategyImpl implements ProcessingStrategy
         {
             newConsignment.addCertificate(certificate.getSignature(), certificate);
         }
+
         return newConsignment;
     }
 

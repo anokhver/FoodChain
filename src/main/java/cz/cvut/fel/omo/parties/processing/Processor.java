@@ -6,7 +6,7 @@ import cz.cvut.fel.omo.parties.BasicReceiver;
 import cz.cvut.fel.omo.parties.BasicSender;
 import cz.cvut.fel.omo.parties.acceptRequestStrategies.DecisionStrategy;
 import cz.cvut.fel.omo.parties.interfaces.*;
-import cz.cvut.fel.omo.parties.processing.ProcessingStrategy;
+import cz.cvut.fel.omo.proccesesData.certificates.CertificateProccesing;
 import cz.cvut.fel.omo.proccesesData.reports.SecurityReportGenerator;
 import cz.cvut.fel.omo.sendable.Consignment;
 import cz.cvut.fel.omo.sendable.ProductType;
@@ -23,6 +23,8 @@ import java.util.List;
 public abstract class Processor extends Party implements RequestManager, RequestSender, Observer
 {
     private final int observerPriority = 5;
+
+    private final int processingDuration = 1;
     protected ProcessingInfo processingInfo;
     private final RequestReceiver receiver;
     private final RequestSender sender;
@@ -59,17 +61,35 @@ public abstract class Processor extends Party implements RequestManager, Request
     {
         ProductType initial = processingStrategy.getInitialProductType();
         List<Consignment> consignments = storage.getAllConsignments();
+
         for (var cons : consignments)
         {
             if (cons.getProductType().equals(initial))
             {
                 storage.removeConsignment(cons);
                 Consignment processedConsignment = processingStrategy.process(cons, processingInfo);
+                createCertificateProccesing(cons, processedConsignment);
                 storage.addConsignment(processedConsignment);
                 break;
             }
         }
     }
+
+
+    /***
+     * Creates signs and adds certificate to the party
+     * @param intialConsignment consignment before processing
+     * @param resultingConsignment consignment after processing
+     */
+    private void createCertificateProccesing(Consignment intialConsignment, Consignment resultingConsignment)
+    {
+        CertificateProccesing certificateProccesing =  new CertificateProccesing(processingDuration,
+                this.getId(), intialConsignment.generateConsignmentInfo(),
+                resultingConsignment.generateConsignmentInfo());
+        signCertificate(certificateProccesing);
+        addCertificate(certificateProccesing, resultingConsignment);
+    }
+
 
     @Override
     public Transaction sendRequest(Request request)

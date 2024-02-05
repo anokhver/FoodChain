@@ -1,51 +1,55 @@
 package cz.cvut.fel.omo.proccesesData.certificates;
 
 import cz.cvut.fel.omo.parties.interfaces.PartyType;
-import cz.cvut.fel.omo.time.TimeManager;
 
-import java.io.PrintStream;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.PrintWriter;
 
+
+/***
+ * Certificate created after just accepting consignment
+ * to ints storage
+ */
 public class CertificateRegular extends Certificate {
 
     private final StorageInfo storageInfo;
-    private final ConsigmentInfo consigmentInfo;
+    private final ConsignmentInfo consignmentInfo;
 
+    private final int appliedMargin;
     public CertificateRegular(String issuerId,
                               PartyType partyType,
-                              StorageInfo storageInfo, ConsigmentInfo consigmentInfo){
-        super(TimeManager.getInstance().getCurrentTime(), issuerId, partyType);
+                              StorageInfo storageInfo, ConsignmentInfo consignmentInfo
+    , int appliedMargin){
+        super(issuerId, partyType);
         this.storageInfo = storageInfo;
-        this.consigmentInfo = consigmentInfo;
+        this.consignmentInfo = consignmentInfo;
+        this.appliedMargin = appliedMargin;
     }
 
 
 
-    public void printCertificate(PrintStream output) {
-
-        output.printf("========================================%n");
-        output.printf("| Certificate ID:    %s%n", certificateId);
-        output.printf("| Issuer ID:         %s%n", issuerId);
-        output.printf("| Party Type:        %s%n", partyType.toString());
-        output.printf("----------------------------------------%n");
-        output.printf("| Product Info:%n");
-        consigmentInfo.printProductInfo(output);
-        output.printf("----------------------------------------%n");
-        output.printf("| Storage Info:%n");
+    public void printCertificate(FileWriter output) throws IOException
+    {
+        output.write("=============Regular certificate========\n");
+        printBasicCertificateInfo(output);
+        output.write("----------------------------------------\n");
+        output.write(String.format("| Applied Margin:    %d%n", appliedMargin));
+        output.write("----------------------------------------\n");
+        output.write("| Consignment Info:\n");
+        consignmentInfo.printProductInfo(output);
+        output.write("----------------------------------------\n");
+        output.write("| Storage Info:\n");
         storageInfo.printStorageInfo(output);
-        output.printf("----------------------------------------%n");
-        output.printf("| Signature:         %s%n", getSignature().toString());
-        output.printf("| TimestampCreation:         %s%n", getTimestampCreation());
-        output.printf("| TimestampSignature:         %s%n", getTimestampSignature());
-        output.printf("========================================%n");
-
+        output.write("========================================\n");
     }
 
     public StorageInfo getStorageInfo() {
         return storageInfo;
     }
 
-    public ConsigmentInfo getProductInfo() {
-        return consigmentInfo;
+    public ConsignmentInfo getProductInfo() {
+        return consignmentInfo;
     }
 
 }
