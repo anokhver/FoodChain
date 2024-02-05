@@ -62,11 +62,11 @@ public final class Transaction implements Observable, Observer
         startTime = TimeManager.getInstance().getCurrentTime();
         if (data.product().getProductType().equals(ProductType.Money))
         {
-            SingletonLogger.getInstance().log(Level.INFO, "Money transaction started");
+            SingletonLogger.getInstance().log(Level.INFO, "Money transaction started\n");
         }
         else
         {
-            SingletonLogger.getInstance().log(Level.INFO, "Transaction started");
+            SingletonLogger.getInstance().log(Level.INFO, "Transaction started\n");
         }
 
         state=TransactionState.InProgress;
@@ -77,7 +77,7 @@ public final class Transaction implements Observable, Observer
 
     private void progressTransaction()
     {
-        SingletonLogger.getInstance().log(Level.INFO, "Transaction progressed");
+        SingletonLogger.getInstance().log(Level.INFO, "Transaction progressed\n");
         if (state!=TransactionState.InProgress)
         {
             return;
@@ -92,7 +92,7 @@ public final class Transaction implements Observable, Observer
     private void endTransaction()
     {
         endTime = TimeManager.getInstance().getCurrentTime();
-        SingletonLogger.getInstance().log(Level.INFO, "Transaction ended");
+        SingletonLogger.getInstance().log(Level.INFO, "Transaction ended\n");
         state = TransactionState.Executed;
         TimeManager.getInstance().removeObserver(this);
         involvedParties.sender().receiveProduct(data.product());

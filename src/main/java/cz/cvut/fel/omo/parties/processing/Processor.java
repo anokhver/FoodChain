@@ -113,4 +113,9 @@ public abstract class Processor extends Party implements RequestManager, Request
             process();
         }
     }
+
+    public ProductType getInitialProductType()
+    {
+        return processingInfo.initialProduct();
+    }
 }

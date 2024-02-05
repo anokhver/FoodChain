@@ -14,6 +14,8 @@ import cz.cvut.fel.omo.parties.productionStrategies.ProductionStrategy;
 import cz.cvut.fel.omo.proccesesData.certificates.CertificateRegular;
 import cz.cvut.fel.omo.proccesesData.reports.SecurityReportGenerator;
 import cz.cvut.fel.omo.sendable.Consignment;
+import cz.cvut.fel.omo.sendable.Product;
+import cz.cvut.fel.omo.sendable.ProductType;
 import cz.cvut.fel.omo.storage.StorageStrategy;
 import cz.cvut.fel.omo.transactions.*;
 
@@ -42,8 +44,8 @@ public abstract class Producer extends Party implements RequestManager, Observer
     {
 
         TransactionReceiveResult result = receiver.receiveRequest(request);
-        if (result.isAccepted()) {
-            SingletonLogger.getInstance().log(Level.INFO, "Accepted request(" + this.getId() + ") on " + request.productType().toString() + " " + request.quantity() + " from" + request.sender().getId());
+        if (result.isAccepted())
+        {
             return result.getTransaction();
         }
         return null;
@@ -54,7 +56,7 @@ public abstract class Producer extends Party implements RequestManager, Observer
         Optional<Consignment> newConsignmentOpt = productionStrategy.produce(storage, productionInfo);
         if (newConsignmentOpt.isPresent()) {
             Consignment newConsignment = newConsignmentOpt.get();
-            SingletonLogger.getInstance().log(Level.INFO, "Producer " + this.getId() + " produced " + newConsignment.getProductType().toString());
+            SingletonLogger.getInstance().log(Level.INFO, "Producer " + this.getId() + " produced " + newConsignment.getProductType().toString() + "\n");
 
             CertificateRegular certificateRegular = createRegularCertificate(newConsignment);
             this.signCertificate(certificateRegular);
@@ -75,5 +77,10 @@ public abstract class Producer extends Party implements RequestManager, Observer
         if (type == MessageType.Tick) {
             produce();
         }
+    }
+
+    public ProductType getProducedProductType()
+    {
+        return productionInfo.productType();
     }
 }
