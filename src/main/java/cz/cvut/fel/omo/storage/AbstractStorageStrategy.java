@@ -64,6 +64,8 @@ public abstract class AbstractStorageStrategy implements StorageStrategy {
         consignment.changeExpirationDate(expirationTimeDiffer);
     }
 
+
+    //TODO fix sometimes does not remove expired consignments
     @Override
     public void trowAwayExpired(List<Consignment> consignments) {
         consignments.removeIf(consignment -> TimeManager.getInstance().getCurrentTime() - consignment.getCreationTick() >= consignment.getDaysToExpire());

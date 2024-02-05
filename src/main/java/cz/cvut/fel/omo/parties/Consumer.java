@@ -43,7 +43,6 @@ public class Consumer extends Party implements RequestSender, Observer
 
         if (price > money)
             return;
-
         Request request = new Request(this, productType, quantity, price);
         SingletonLogger.getInstance().log(Level.INFO, "Consumer created request for " + quantity + " " + productType.toString() + " \n");
         Transaction requestResult = sendRequest(request);

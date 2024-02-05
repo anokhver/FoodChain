@@ -1,6 +1,6 @@
 package cz.cvut.fel.omo.factories;
 
-import cz.cvut.fel.omo.parties.productionStrategies.Producer;
+import cz.cvut.fel.omo.parties.producing.Producer;
 
 public interface ProducerFactoryMethod
 {

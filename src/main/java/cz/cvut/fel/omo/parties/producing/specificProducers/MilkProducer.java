@@ -14,6 +14,6 @@ public class MilkProducer extends Producer
                         int money, SecurityReportGenerator securityReportGenerator)
     {
         super(decisionStrategy, storageStrategy, productionStrategy, money, securityReportGenerator);
-        productionInfo = new ProductionInfo(1, 15, ProductType.Milk,4);
+        productionInfo = new ProductionInfo(1, 15, ProductType.Milk,8);
     }
 }

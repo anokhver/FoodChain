@@ -14,6 +14,6 @@ public class TomatoProducer extends Producer
                         int money, SecurityReportGenerator securityReportGenerator)
     {
         super(decisionStrategy, storageStrategy, productionStrategy, money, securityReportGenerator);
-        productionInfo = new ProductionInfo(4, 8, ProductType.Tomato, 7);
+        productionInfo = new ProductionInfo(4, 8, ProductType.Tomato, 18);
     }
 }

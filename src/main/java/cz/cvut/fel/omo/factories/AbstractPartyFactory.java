@@ -3,7 +3,7 @@ package cz.cvut.fel.omo.factories;
 import cz.cvut.fel.omo.parties.Consumer;
 import cz.cvut.fel.omo.parties.Seller;
 import cz.cvut.fel.omo.parties.processing.Processor;
-import cz.cvut.fel.omo.parties.productionStrategies.Producer;
+import cz.cvut.fel.omo.parties.producing.Producer;
 
 public interface AbstractPartyFactory
 {

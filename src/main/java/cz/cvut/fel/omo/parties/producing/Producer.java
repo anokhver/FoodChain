@@ -73,6 +73,11 @@ public abstract class Producer extends Party implements RequestManager, Observer
         }
     }
 
+    public ProductionInfo getProductionInfo()
+    {
+        return productionInfo;
+    }
+
     public ProductType getProducedProductType()
     {
         return productionInfo.productType();

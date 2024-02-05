@@ -2,11 +2,11 @@ package cz.cvut.fel.omo.factories;
 
 import cz.cvut.fel.omo.SingletonLogger;
 import cz.cvut.fel.omo.parties.acceptRequestStrategies.DecisionStrategy;
-import cz.cvut.fel.omo.parties.productionStrategies.*;
-import cz.cvut.fel.omo.parties.productionStrategies.specificProducers.MilkProducer;
-import cz.cvut.fel.omo.parties.productionStrategies.specificProducers.PorkProducer;
-import cz.cvut.fel.omo.parties.productionStrategies.specificProducers.TomatoProducer;
-import cz.cvut.fel.omo.parties.productionStrategies.specificProducers.WheatProducer;
+import cz.cvut.fel.omo.parties.producing.*;
+import cz.cvut.fel.omo.parties.producing.specificProducers.MilkProducer;
+import cz.cvut.fel.omo.parties.producing.specificProducers.PorkProducer;
+import cz.cvut.fel.omo.parties.producing.specificProducers.TomatoProducer;
+import cz.cvut.fel.omo.parties.producing.specificProducers.WheatProducer;
 import cz.cvut.fel.omo.proccesesData.reports.SecurityReportGenerator;
 import cz.cvut.fel.omo.sendable.ProductType;
 import cz.cvut.fel.omo.storage.StorageStrategy;
@@ -14,7 +14,6 @@ import cz.cvut.fel.omo.time.TimeManager;
 import cz.cvut.fel.omo.transactions.Channel;
 import cz.cvut.fel.omo.transactions.ChannelManager;
 
-import java.lang.reflect.Type;
 import java.util.logging.Level;
 
 public abstract class ProducerCreatorImpl

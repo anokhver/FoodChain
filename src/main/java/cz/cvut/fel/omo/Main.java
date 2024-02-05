@@ -7,9 +7,10 @@ import cz.cvut.fel.omo.parties.acceptRequestStrategies.AcceptIfPossibleStrategy;
 import cz.cvut.fel.omo.parties.interfaces.Party;
 import cz.cvut.fel.omo.parties.processing.ProcessingStrategyImpl;
 import cz.cvut.fel.omo.parties.processing.Processor;
-import cz.cvut.fel.omo.parties.productionStrategies.Producer;
-import cz.cvut.fel.omo.parties.productionStrategies.ProductionStrategyImpl;
+import cz.cvut.fel.omo.parties.producing.Producer;
+import cz.cvut.fel.omo.parties.producing.ProductionStrategyImpl;
 import cz.cvut.fel.omo.proccesesData.reports.FoodChainReportGenerator;
+import cz.cvut.fel.omo.proccesesData.reports.PartiesReportGenerator;
 import cz.cvut.fel.omo.proccesesData.reports.SecurityReportGenerator;
 import cz.cvut.fel.omo.proccesesData.reports.TransactionReportGenerator;
 import cz.cvut.fel.omo.storage.LongTermStorageStrategy;
@@ -70,6 +71,8 @@ public class Main
 
         FoodChainReportGenerator foodChainReportGenerator = new FoodChainReportGenerator(allParties);
         TransactionReportGenerator transactionReportGenerator = new TransactionReportGenerator(allParties);
+        PartiesReportGenerator partiesReportGenerator = new PartiesReportGenerator(allParties);
+
         timeManager.addObserver(transactionReportGenerator);
 
         try
@@ -83,5 +86,6 @@ public class Main
         securityReportGenerator.generateReport();
         transactionReportGenerator.generateReport();
         foodChainReportGenerator.generateReportFromId(consumer1.getStorage().getAllConsignments().get(0).getId());
+        partiesReportGenerator.generateReport();
     }
 }
