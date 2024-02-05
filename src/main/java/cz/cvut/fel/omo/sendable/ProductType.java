@@ -32,6 +32,10 @@ public enum ProductType
             case Pork -> "Pork";
             case Flour -> "Flour";
             case Money -> "Money";
+            case Tomato -> "Tomato";
+            case Ketchup -> "Ketchup";
+            case Milk -> "Milk";
+            case Cheese -> "Cheese";
             default -> throw new IllegalArgumentException();
         };
     }

@@ -22,8 +22,7 @@ import java.util.List;
 
 public abstract class Processor extends Party implements RequestManager, RequestSender, Observer
 {
-    private final int observerPriority = 5;
-
+    private final int observerPriority = 4;
     private final int processingDuration = 1;
     protected ProcessingInfo processingInfo;
     private final RequestReceiver receiver;
@@ -52,9 +51,20 @@ public abstract class Processor extends Party implements RequestManager, Request
         }
 
         Request newRequest = new Request(this, request.productType(), request.quantity(),
-                                            request.maxDuration(), request.currentDuration()+1,
-                                            request.price());
-        return sendRequest(newRequest);
+                request.price()-priceDifference);
+        if (newRequest.price()<=0)
+            return null;
+        Transaction previousTransactionInChain = sendRequest(newRequest);
+        if (previousTransactionInChain == null)
+            return null;
+
+        ChannelType type = request.productType().getChannelType();
+        Channel channel = ChannelManager.getInstance().getChannelOfType(type);
+        TransactionInvolvedParties parties = new TransactionInvolvedParties(request.sender(),this);
+        TransactionData data = new TransactionData(previousTransactionInChain.getData().product(), request.price());
+        Transaction transaction = channel.createTransaction(parties, data,false);
+        previousTransactionInChain.addObserver(transaction);
+        return transaction;
     }
 
     private void process()
@@ -91,6 +101,17 @@ public abstract class Processor extends Party implements RequestManager, Request
     }
 
 
+    private void buyInitialProduct()
+    {
+        ProductType productType = processingInfo.initialProduct();
+        int quantity = 3;
+        int price = 5;
+        if (price>money)
+            return;
+        Request request = new Request(this, productType, quantity, price);
+        sendRequest(request);
+    }
+
     @Override
     public Transaction sendRequest(Request request)
     {
@@ -108,6 +129,7 @@ public abstract class Processor extends Party implements RequestManager, Request
     {
         if (type==MessageType.Tick)
         {
+            buyInitialProduct();
             process();
         }
     }

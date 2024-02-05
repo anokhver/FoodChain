@@ -17,6 +17,7 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.util.*;
 import java.util.logging.Level;
+import java.util.stream.Collectors;
 
 public class TransactionReportGenerator implements ReportGenerator, Observer
 {
@@ -45,7 +46,7 @@ public class TransactionReportGenerator implements ReportGenerator, Observer
             TransactionReportStepSummary stepSummary = new TransactionReportStepSummary();
             for (var party : parties)
             {
-                List<Consignment> partiesConsignments = new ArrayList<>(party.getStorage().getAllConsignments());
+                List<Consignment> partiesConsignments = party.getStorage().getAllConsignments().stream().map(original->Consignment.copyConsignment(original)).collect(Collectors.toList());
                 int money = party.getMoney();
                 PartyType partyType = party.getPartyType();
                 PartyInfo partyInfo = new PartyInfo(partiesConsignments, money, partyType);

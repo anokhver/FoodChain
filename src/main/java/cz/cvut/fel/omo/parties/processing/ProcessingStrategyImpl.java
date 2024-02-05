@@ -20,15 +20,4 @@ public class ProcessingStrategyImpl implements ProcessingStrategy
         return newConsignment;
     }
 
-    @Override
-    public ProductType getInitialProductType()
-    {
-        return ProductType.Wheat;
-    }
-
-    @Override
-    public ProductType getResultingProductType()
-    {
-        return ProductType.Flour;
-    }
 }

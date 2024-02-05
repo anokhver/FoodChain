@@ -31,7 +31,6 @@ public class Seller extends Party implements RequestManager, RequestSender
         }
 
         Request newRequest = new Request(this, request.productType(), request.quantity(),
-                request.maxDuration(), request.currentDuration()+1,
                 request.price()-priceDifference);
         if (newRequest.price()<=0)
             return null;

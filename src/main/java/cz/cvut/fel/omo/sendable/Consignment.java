@@ -165,4 +165,15 @@ public class Consignment extends Product
     }
 
     public ChannelType getChannelType() { return productType.getChannelType(); }
+
+    public static Consignment copyConsignment(Consignment original)
+    {
+        Consignment result = new Consignment(original.productType, original.quantity, original.creationTick, original.daysToExpire);
+        for (var certificate : original.certificates)
+        {
+             result.addCertificate(certificate.getSignature(), certificate);
+        }
+
+        return result;
+    }
 }
