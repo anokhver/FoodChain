@@ -1,7 +1,7 @@
 package cz.cvut.fel.omo.parties.acceptRequestStrategies;
 
 import cz.cvut.fel.omo.storage.Storage;
-import cz.cvut.fel.omo.transactions.Request;
+import cz.cvut.fel.omo.transactions.recordsEnums.Request;
 
 public interface DecisionStrategy
 {

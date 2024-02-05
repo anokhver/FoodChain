@@ -4,6 +4,10 @@ import cz.cvut.fel.omo.comunication.MessageType;
 import cz.cvut.fel.omo.comunication.Observer;
 import cz.cvut.fel.omo.sendable.ProductType;
 import cz.cvut.fel.omo.parties.interfaces.RequestManager;
+import cz.cvut.fel.omo.transactions.recordsEnums.ChannelType;
+import cz.cvut.fel.omo.transactions.recordsEnums.Request;
+import cz.cvut.fel.omo.transactions.recordsEnums.TransactionData;
+import cz.cvut.fel.omo.transactions.recordsEnums.TransactionInvolvedParties;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -69,10 +73,9 @@ public class Channel implements Observer
     public void OnNotified(Object sender, MessageType type, Object data)
     {
         if (type == MessageType.TransactionStarted &&
-                sender instanceof Transaction  &&
+                sender instanceof Transaction transaction &&
                 ((Transaction) sender).getData().product().getProductType().getChannelType().equals(channelType))
         {
-            Transaction transaction = (Transaction)sender;
             transaction.setPreviousTransaction(lastTransaction);
             lastTransaction=transaction;
         }

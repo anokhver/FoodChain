@@ -6,6 +6,11 @@ import cz.cvut.fel.omo.parties.interfaces.Party;
 import cz.cvut.fel.omo.parties.interfaces.RequestReceiver;
 import cz.cvut.fel.omo.storage.Storage;
 import cz.cvut.fel.omo.transactions.*;
+import cz.cvut.fel.omo.transactions.recordsEnums.ChannelType;
+import cz.cvut.fel.omo.transactions.recordsEnums.Request;
+import cz.cvut.fel.omo.transactions.recordsEnums.TransactionData;
+import cz.cvut.fel.omo.transactions.recordsEnums.TransactionInvolvedParties;
+import cz.cvut.fel.omo.transactions.TransactionReceiveResult;
 
 public class BasicReceiver implements RequestReceiver {
 

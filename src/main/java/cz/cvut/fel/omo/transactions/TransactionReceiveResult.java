@@ -1,5 +1,7 @@
 package cz.cvut.fel.omo.transactions;
 
+import cz.cvut.fel.omo.transactions.recordsEnums.TransactionStatus;
+
 public class TransactionReceiveResult
 {
     private final Transaction transaction;
@@ -8,7 +10,7 @@ public class TransactionReceiveResult
     {
         this.transaction = transaction;
         this.state = state;
-    };
+    }
 
     public static TransactionReceiveResult createDeclinedTransaction()
     {
@@ -35,7 +37,7 @@ public class TransactionReceiveResult
         return state.equals(TransactionStatus.Declined);
     }
 
-    public Boolean сanBeFulfilled()
+    public Boolean canBeFulfilled()
     {
         return state!= TransactionStatus.Impossible;
     }

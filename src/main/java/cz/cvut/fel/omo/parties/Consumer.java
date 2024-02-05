@@ -9,12 +9,10 @@ import cz.cvut.fel.omo.parties.interfaces.Party;
 import cz.cvut.fel.omo.parties.interfaces.PartyType;
 import cz.cvut.fel.omo.parties.interfaces.RequestSender;
 import cz.cvut.fel.omo.storage.StorageStrategy;
-import cz.cvut.fel.omo.transactions.Request;
+import cz.cvut.fel.omo.transactions.recordsEnums.Request;
 import cz.cvut.fel.omo.transactions.Transaction;
 
-import java.io.FileNotFoundException;
-import java.io.FileOutputStream;
-import java.io.PrintStream;
+import java.io.*;
 import java.util.Random;
 import java.util.logging.Level;
 
@@ -80,23 +78,17 @@ public class Consumer extends Party implements RequestSender, Observer
             generateRequest();
 
             //TODO remove this
-            try {
-                PrintStream out = new PrintStream(new FileOutputStream("certifitates.txt"));
-                this.getStorage().getAllConsignments().forEach(consignment -> {
-                    out.println("All certificates for one consignment:");
-                    consignment.printAllCertificates(out);
-                });
-            } catch (FileNotFoundException e)
-            {
-                e.printStackTrace();
-            }
+            //TODO bad test
+            this.getStorage().getAllConsignments().forEach(consignment -> {
+                try {
+                    consignment.printAllCertificates();
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            });
+
 
         }
     }
-
-
-    /*  TODO list of requests every tick will geenrate new request
-    *   if reuests returns unwanted and undone resent it after some time
-    */
 
 }

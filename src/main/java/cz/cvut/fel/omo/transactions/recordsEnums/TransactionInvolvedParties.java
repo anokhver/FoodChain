@@ -1,4 +1,4 @@
-package cz.cvut.fel.omo.transactions;
+package cz.cvut.fel.omo.transactions.recordsEnums;
 
 import cz.cvut.fel.omo.parties.interfaces.Party;
 

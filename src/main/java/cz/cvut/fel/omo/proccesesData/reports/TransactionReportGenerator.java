@@ -9,7 +9,7 @@ import cz.cvut.fel.omo.sendable.Consignment;
 import cz.cvut.fel.omo.time.TimeManager;
 import cz.cvut.fel.omo.transactions.Channel;
 import cz.cvut.fel.omo.transactions.ChannelManager;
-import cz.cvut.fel.omo.transactions.ChannelType;
+import cz.cvut.fel.omo.transactions.recordsEnums.ChannelType;
 import cz.cvut.fel.omo.transactions.Transaction;
 
 import java.io.File;
@@ -22,7 +22,7 @@ import java.util.stream.Collectors;
 public class TransactionReportGenerator implements ReportGenerator, Observer
 {
     private final int observerPriority = 6;
-    private Map<Integer, TransactionReportStepSummary> data = new HashMap<>();
+    private final Map<Integer, TransactionReportStepSummary> data = new HashMap<>();
     private List<Party> parties = new ArrayList<>();
     public TransactionReportGenerator(List<Party> parties)
     {
@@ -46,7 +46,7 @@ public class TransactionReportGenerator implements ReportGenerator, Observer
             TransactionReportStepSummary stepSummary = new TransactionReportStepSummary();
             for (var party : parties)
             {
-                List<Consignment> partiesConsignments = party.getStorage().getAllConsignments().stream().map(original->Consignment.copyConsignment(original)).collect(Collectors.toList());
+                List<Consignment> partiesConsignments = party.getStorage().getAllConsignments().stream().map(Consignment::copyConsignment).collect(Collectors.toList());
                 int money = party.getMoney();
                 PartyType partyType = party.getPartyType();
                 PartyInfo partyInfo = new PartyInfo(partiesConsignments, money, partyType);

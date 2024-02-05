@@ -5,6 +5,11 @@ import cz.cvut.fel.omo.parties.interfaces.*;
 import cz.cvut.fel.omo.proccesesData.reports.SecurityReportGenerator;
 import cz.cvut.fel.omo.storage.StorageStrategy;
 import cz.cvut.fel.omo.transactions.*;
+import cz.cvut.fel.omo.transactions.recordsEnums.ChannelType;
+import cz.cvut.fel.omo.transactions.recordsEnums.Request;
+import cz.cvut.fel.omo.transactions.recordsEnums.TransactionData;
+import cz.cvut.fel.omo.transactions.recordsEnums.TransactionInvolvedParties;
+import cz.cvut.fel.omo.transactions.TransactionReceiveResult;
 
 public class Seller extends Party implements RequestManager, RequestSender
 {

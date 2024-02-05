@@ -6,7 +6,7 @@
       "temperature": "-5",
       "humidity": "80",
       "ventilation": "10",
-      "daysToExpire": 5
+      "expirationTimeDiffer": 3
 
     },
     {
@@ -15,7 +15,7 @@
       "temperature": "5",
       "humidity": "60",
       "ventilation": "5",
-      "daysToExpire": 30
+      "expirationTimeDiffer": 1
     }
   ]
 }
