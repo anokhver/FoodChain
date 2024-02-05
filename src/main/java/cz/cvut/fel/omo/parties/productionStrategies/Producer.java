@@ -13,6 +13,8 @@ import cz.cvut.fel.omo.proccesesData.reports.SecurityReportGenerator;
 import cz.cvut.fel.omo.sendable.Consignment;
 import cz.cvut.fel.omo.storage.StorageStrategy;
 import cz.cvut.fel.omo.transactions.*;
+import cz.cvut.fel.omo.transactions.TransactionReceiveResult;
+import cz.cvut.fel.omo.transactions.recordsEnums.Request;
 
 import java.util.Optional;
 import java.util.logging.Level;

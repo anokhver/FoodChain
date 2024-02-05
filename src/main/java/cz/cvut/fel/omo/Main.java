@@ -3,14 +3,12 @@ package cz.cvut.fel.omo;
 import cz.cvut.fel.omo.parties.*;
 import cz.cvut.fel.omo.parties.acceptRequestStrategies.AcceptIfPossibleStrategy;
 import cz.cvut.fel.omo.parties.interfaces.Party;
-import cz.cvut.fel.omo.parties.processing.MilkProcessor;
+import cz.cvut.fel.omo.parties.processing.specificProcessors.MilkProcessor;
 import cz.cvut.fel.omo.parties.processing.ProcessingStrategyImpl;
 import cz.cvut.fel.omo.parties.processing.Processor;
-import cz.cvut.fel.omo.parties.processing.WheatProcessor;
-import cz.cvut.fel.omo.parties.productionStrategies.MilkProducer;
+import cz.cvut.fel.omo.parties.productionStrategies.specificProducers.MilkProducer;
 import cz.cvut.fel.omo.parties.productionStrategies.Producer;
 import cz.cvut.fel.omo.parties.productionStrategies.ProductionStrategyImpl;
-import cz.cvut.fel.omo.parties.productionStrategies.WheatProducer;
 import cz.cvut.fel.omo.proccesesData.reports.FoodChainReportGenerator;
 import cz.cvut.fel.omo.proccesesData.reports.SecurityReportGenerator;
 import cz.cvut.fel.omo.proccesesData.reports.TransactionReportGenerator;
@@ -18,10 +16,8 @@ import cz.cvut.fel.omo.time.TimeManager;
 
 import cz.cvut.fel.omo.storage.LongTermStorageStrategy;
 import cz.cvut.fel.omo.transactions.ChannelManager;
-import cz.cvut.fel.omo.transactions.ChannelType;
+import cz.cvut.fel.omo.transactions.recordsEnums.ChannelType;
 
-import java.io.FileWriter;
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Level;

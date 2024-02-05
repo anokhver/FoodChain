@@ -1,6 +1,6 @@
 package cz.cvut.fel.omo.sendable;
 
-import cz.cvut.fel.omo.transactions.ChannelType;
+import cz.cvut.fel.omo.transactions.recordsEnums.ChannelType;
 
 public enum ProductType
 {
@@ -13,7 +13,7 @@ public enum ProductType
     Cheese(ChannelType.Dairy),
     Money(ChannelType.Money);
 
-    private ChannelType channelType;
+    private final ChannelType channelType;
 
     ProductType(ChannelType channelType)
     {

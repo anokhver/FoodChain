@@ -16,6 +16,11 @@ import cz.cvut.fel.omo.parties.interfaces.RequestReceiver;
 import cz.cvut.fel.omo.parties.interfaces.RequestSender;
 import cz.cvut.fel.omo.storage.StorageStrategy;
 import cz.cvut.fel.omo.transactions.*;
+import cz.cvut.fel.omo.transactions.recordsEnums.ChannelType;
+import cz.cvut.fel.omo.transactions.recordsEnums.Request;
+import cz.cvut.fel.omo.transactions.recordsEnums.TransactionData;
+import cz.cvut.fel.omo.transactions.recordsEnums.TransactionInvolvedParties;
+import cz.cvut.fel.omo.transactions.TransactionReceiveResult;
 
 import java.util.List;
 
@@ -69,7 +74,7 @@ public abstract class Processor extends Party implements RequestManager, Request
 
     private void process()
     {
-        ProductType initial = processingStrategy.getInitialProductType();
+        ProductType initial = processingInfo.initialProduct();
         List<Consignment> consignments = storage.getAllConsignments();
 
         for (var cons : consignments)

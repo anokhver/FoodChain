@@ -4,7 +4,7 @@ import cz.cvut.fel.omo.parties.interfaces.PartyType;
 import cz.cvut.fel.omo.proccesesData.CustomPublicKey;
 import cz.cvut.fel.omo.proccesesData.certificates.Certificate;
 import cz.cvut.fel.omo.proccesesData.certificates.ConsignmentInfo;
-import cz.cvut.fel.omo.transactions.ChannelType;
+import cz.cvut.fel.omo.transactions.recordsEnums.ChannelType;
 
 import java.io.FileWriter;
 import java.io.IOException;

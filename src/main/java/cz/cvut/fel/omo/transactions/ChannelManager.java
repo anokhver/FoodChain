@@ -1,13 +1,14 @@
 package cz.cvut.fel.omo.transactions;
 
+import cz.cvut.fel.omo.transactions.recordsEnums.ChannelType;
+
 import java.util.HashMap;
-import java.util.List;
 import java.util.Set;
 
 public class ChannelManager
 {
     private static final ChannelManager instance = new ChannelManager();
-    private HashMap<ChannelType, Channel> typeChannelHashMap = new HashMap<>();
+    private final HashMap<ChannelType, Channel> typeChannelHashMap = new HashMap<>();
     private ChannelManager() {}
 
     public static ChannelManager getInstance()

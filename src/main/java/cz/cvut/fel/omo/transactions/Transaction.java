@@ -7,9 +7,10 @@ import cz.cvut.fel.omo.comunication.Observer;
 import cz.cvut.fel.omo.comunication.SimpleObservable;
 import cz.cvut.fel.omo.sendable.ProductType;
 import cz.cvut.fel.omo.time.TimeManager;
-import org.jetbrains.annotations.NotNull;
+import cz.cvut.fel.omo.transactions.recordsEnums.TransactionData;
+import cz.cvut.fel.omo.transactions.recordsEnums.TransactionInvolvedParties;
+import cz.cvut.fel.omo.transactions.recordsEnums.TransactionState;
 
-import java.sql.Time;
 import java.util.List;
 import java.util.logging.Level;
 

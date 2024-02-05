@@ -1,6 +1,9 @@
-package cz.cvut.fel.omo.parties.processing;
+package cz.cvut.fel.omo.parties.processing.specificProcessors;
 
 import cz.cvut.fel.omo.parties.acceptRequestStrategies.DecisionStrategy;
+import cz.cvut.fel.omo.parties.processing.ProcessingInfo;
+import cz.cvut.fel.omo.parties.processing.ProcessingStrategy;
+import cz.cvut.fel.omo.parties.processing.Processor;
 import cz.cvut.fel.omo.proccesesData.reports.SecurityReportGenerator;
 import cz.cvut.fel.omo.sendable.ProductType;
 import cz.cvut.fel.omo.storage.StorageStrategy;

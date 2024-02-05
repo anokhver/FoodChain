@@ -2,6 +2,8 @@ package cz.cvut.fel.omo.parties;
 
 import cz.cvut.fel.omo.parties.interfaces.RequestSender;
 import cz.cvut.fel.omo.transactions.*;
+import cz.cvut.fel.omo.transactions.recordsEnums.ChannelType;
+import cz.cvut.fel.omo.transactions.recordsEnums.Request;
 
 public class BasicSender implements RequestSender
 {

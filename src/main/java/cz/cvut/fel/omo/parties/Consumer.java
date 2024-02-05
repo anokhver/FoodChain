@@ -8,13 +8,10 @@ import cz.cvut.fel.omo.parties.interfaces.Party;
 import cz.cvut.fel.omo.parties.interfaces.PartyType;
 import cz.cvut.fel.omo.parties.interfaces.RequestSender;
 import cz.cvut.fel.omo.storage.StorageStrategy;
-import cz.cvut.fel.omo.transactions.Request;
+import cz.cvut.fel.omo.transactions.recordsEnums.Request;
 import cz.cvut.fel.omo.transactions.Transaction;
 
 import java.io.*;
-import java.io.FileNotFoundException;
-import java.io.FileOutputStream;
-import java.io.PrintStream;
 import java.util.Random;
 
 public class Consumer extends Party implements RequestSender, Observer

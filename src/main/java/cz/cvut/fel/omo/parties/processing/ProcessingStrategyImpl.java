@@ -1,7 +1,6 @@
 package cz.cvut.fel.omo.parties.processing;
 
 import cz.cvut.fel.omo.sendable.Consignment;
-import cz.cvut.fel.omo.sendable.ProductType;
 import cz.cvut.fel.omo.time.TimeManager;
 
 public class ProcessingStrategyImpl implements ProcessingStrategy
@@ -19,5 +18,6 @@ public class ProcessingStrategyImpl implements ProcessingStrategy
 
         return newConsignment;
     }
+
 
 }
