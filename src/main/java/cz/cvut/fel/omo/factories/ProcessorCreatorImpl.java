@@ -2,8 +2,11 @@ package cz.cvut.fel.omo.factories;
 
 import cz.cvut.fel.omo.SingletonLogger;
 import cz.cvut.fel.omo.parties.acceptRequestStrategies.DecisionStrategy;
-import cz.cvut.fel.omo.parties.processing.*;
-import cz.cvut.fel.omo.parties.productionStrategies.*;
+import cz.cvut.fel.omo.parties.processing.ProcessingStrategy;
+import cz.cvut.fel.omo.parties.processing.Processor;
+import cz.cvut.fel.omo.parties.processing.specificProcessors.MilkProcessor;
+import cz.cvut.fel.omo.parties.processing.specificProcessors.TomatoProcessor;
+import cz.cvut.fel.omo.parties.processing.specificProcessors.WheatProcessor;
 import cz.cvut.fel.omo.proccesesData.reports.SecurityReportGenerator;
 import cz.cvut.fel.omo.sendable.ProductType;
 import cz.cvut.fel.omo.storage.StorageStrategy;

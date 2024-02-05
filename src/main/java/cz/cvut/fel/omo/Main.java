@@ -1,29 +1,23 @@
 package cz.cvut.fel.omo;
 
 import cz.cvut.fel.omo.factories.*;
-import cz.cvut.fel.omo.parties.*;
+import cz.cvut.fel.omo.parties.Consumer;
+import cz.cvut.fel.omo.parties.Seller;
 import cz.cvut.fel.omo.parties.acceptRequestStrategies.AcceptIfPossibleStrategy;
 import cz.cvut.fel.omo.parties.interfaces.Party;
-import cz.cvut.fel.omo.parties.processing.MilkProcessor;
 import cz.cvut.fel.omo.parties.processing.ProcessingStrategyImpl;
 import cz.cvut.fel.omo.parties.processing.Processor;
-import cz.cvut.fel.omo.parties.processing.WheatProcessor;
-import cz.cvut.fel.omo.parties.productionStrategies.MilkProducer;
 import cz.cvut.fel.omo.parties.productionStrategies.Producer;
 import cz.cvut.fel.omo.parties.productionStrategies.ProductionStrategyImpl;
-import cz.cvut.fel.omo.parties.productionStrategies.WheatProducer;
+import cz.cvut.fel.omo.proccesesData.reports.FoodChainReportGenerator;
 import cz.cvut.fel.omo.proccesesData.reports.SecurityReportGenerator;
 import cz.cvut.fel.omo.proccesesData.reports.TransactionReportGenerator;
+import cz.cvut.fel.omo.storage.LongTermStorageStrategy;
 import cz.cvut.fel.omo.storage.ShortTermStorageStrategy;
 import cz.cvut.fel.omo.time.TimeManager;
 
-import cz.cvut.fel.omo.storage.LongTermStorageStrategy;
-import cz.cvut.fel.omo.transactions.ChannelManager;
-import cz.cvut.fel.omo.transactions.ChannelType;
-
 import java.util.ArrayList;
 import java.util.List;
-import java.util.logging.Level;
 
 public class Main
 {
@@ -74,7 +68,7 @@ public class Main
         Processor processor4 = partyFactory.createProcessor();
         Processor processor5 = partyFactory.createProcessor();
 
-
+        FoodChainReportGenerator foodChainReportGenerator = new FoodChainReportGenerator(allParties);
         TransactionReportGenerator transactionReportGenerator = new TransactionReportGenerator(allParties);
         timeManager.addObserver(transactionReportGenerator);
 
@@ -88,6 +82,6 @@ public class Main
         timeManager.cancel();
         securityReportGenerator.generateReport();
         transactionReportGenerator.generateReport();
-
+        foodChainReportGenerator.generateReportFromId(consumer1.getStorage().getAllConsignments().get(0).getId());
     }
 }

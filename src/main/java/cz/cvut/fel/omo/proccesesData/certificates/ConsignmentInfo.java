@@ -4,7 +4,6 @@ import cz.cvut.fel.omo.sendable.ProductType;
 
 import java.io.FileWriter;
 import java.io.IOException;
-import java.io.PrintWriter;
 
 public record ConsignmentInfo(String productId, int creationDate, int daysToExpire, ProductType productType, int quantity) {
 

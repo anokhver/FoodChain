@@ -1,8 +1,6 @@
 package cz.cvut.fel.omo.proccesesData.reports;
 
 import cz.cvut.fel.omo.parties.interfaces.Party;
-import cz.cvut.fel.omo.sendable.Consignment;
-import cz.cvut.fel.omo.transactions.Transaction;
 
 import java.io.FileWriter;
 import java.io.IOException;

@@ -3,8 +3,6 @@ package cz.cvut.fel.omo.factories;
 import cz.cvut.fel.omo.parties.acceptRequestStrategies.DecisionStrategy;
 import cz.cvut.fel.omo.parties.processing.ProcessingStrategy;
 import cz.cvut.fel.omo.parties.processing.Processor;
-import cz.cvut.fel.omo.parties.productionStrategies.Producer;
-import cz.cvut.fel.omo.parties.productionStrategies.ProductionStrategy;
 import cz.cvut.fel.omo.proccesesData.reports.SecurityReportGenerator;
 import cz.cvut.fel.omo.sendable.ProductType;
 import cz.cvut.fel.omo.storage.StorageStrategy;

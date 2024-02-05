@@ -8,16 +8,13 @@ import cz.cvut.fel.omo.parties.acceptRequestStrategies.DecisionStrategy;
 import cz.cvut.fel.omo.parties.interfaces.Party;
 import cz.cvut.fel.omo.parties.processing.Processor;
 import cz.cvut.fel.omo.parties.productionStrategies.Producer;
-import cz.cvut.fel.omo.parties.productionStrategies.ProductionStrategy;
-import cz.cvut.fel.omo.parties.productionStrategies.ProductionStrategyImpl;
 import cz.cvut.fel.omo.proccesesData.reports.SecurityReportGenerator;
 import cz.cvut.fel.omo.storage.LongTermStorageStrategy;
 import cz.cvut.fel.omo.storage.ShortTermStorageStrategy;
-import cz.cvut.fel.omo.storage.StorageStrategy;
 import cz.cvut.fel.omo.time.TimeManager;
 import cz.cvut.fel.omo.transactions.Channel;
 import cz.cvut.fel.omo.transactions.ChannelManager;
-import cz.cvut.fel.omo.transactions.ChannelType;
+import cz.cvut.fel.omo.transactions.recordsEnums.ChannelType;
 
 import java.util.List;
 import java.util.Random;
