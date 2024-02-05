@@ -14,6 +14,7 @@ import cz.cvut.fel.omo.transactions.Transaction;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.PrintStream;
+import java.util.Random;
 
 public class Consumer extends Party implements RequestSender, Observer
 {
@@ -34,15 +35,16 @@ public class Consumer extends Party implements RequestSender, Observer
 
     private void generateRequest()
     {
-        //TODO replace this mock method with some request generation
+        Random random = new Random();
 
-        ProductType productType = ProductType.Wheat;
-        int quantity = 7;
-        int maxDuration = 3;
-        int price = 10;
-        if (price>money)
+        ProductType productType = ProductType.values()[random.nextInt(ProductType.values().length)];
+        int quantity = random.nextInt(10) + 1;
+        int price = random.nextInt(20) + 1;
+
+        if (price > money)
             return;
-        Request request = new Request(this, productType, quantity, maxDuration, 0, price);
+
+        Request request = new Request(this, productType, quantity, price);
         sendRequest(request);
     }
 

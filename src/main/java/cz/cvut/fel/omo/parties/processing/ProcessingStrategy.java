@@ -7,7 +7,4 @@ public interface ProcessingStrategy
 {
     public Consignment process(Consignment initial, ProcessingInfo processingInfo);
 
-    public ProductType getInitialProductType();
-
-    public ProductType getResultingProductType();
 }

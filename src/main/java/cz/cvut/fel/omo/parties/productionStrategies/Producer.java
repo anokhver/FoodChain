@@ -54,7 +54,7 @@ public abstract class Producer extends Party implements RequestManager, Observer
         Optional<Consignment> newConsignmentOpt = productionStrategy.produce(storage, productionInfo);
         if (newConsignmentOpt.isPresent()) {
             Consignment newConsignment = newConsignmentOpt.get();
-            SingletonLogger.getInstance().log(Level.INFO, "Producer " + this.getId() + " produced " + newConsignment.getId());
+            SingletonLogger.getInstance().log(Level.INFO, "Producer " + this.getId() + " produced " + newConsignment.getProductType().toString());
 
             CertificateRegular certificateRegular = createRegularCertificate(newConsignment);
             this.signCertificate(certificateRegular);

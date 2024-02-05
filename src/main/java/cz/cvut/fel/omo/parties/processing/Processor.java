@@ -6,7 +6,6 @@ import cz.cvut.fel.omo.parties.BasicReceiver;
 import cz.cvut.fel.omo.parties.BasicSender;
 import cz.cvut.fel.omo.parties.acceptRequestStrategies.DecisionStrategy;
 import cz.cvut.fel.omo.parties.interfaces.*;
-import cz.cvut.fel.omo.parties.processing.ProcessingStrategy;
 import cz.cvut.fel.omo.proccesesData.reports.SecurityReportGenerator;
 import cz.cvut.fel.omo.sendable.Consignment;
 import cz.cvut.fel.omo.sendable.ProductType;
@@ -22,7 +21,7 @@ import java.util.List;
 
 public abstract class Processor extends Party implements RequestManager, RequestSender, Observer
 {
-    private final int observerPriority = 5;
+    private final int observerPriority = 4;
     protected ProcessingInfo processingInfo;
     private final RequestReceiver receiver;
     private final RequestSender sender;
@@ -50,14 +49,25 @@ public abstract class Processor extends Party implements RequestManager, Request
         }
 
         Request newRequest = new Request(this, request.productType(), request.quantity(),
-                                            request.maxDuration(), request.currentDuration()+1,
-                                            request.price());
-        return sendRequest(newRequest);
+                request.price()-priceDifference);
+        if (newRequest.price()<=0)
+            return null;
+        Transaction previousTransactionInChain = sendRequest(newRequest);
+        if (previousTransactionInChain == null)
+            return null;
+
+        ChannelType type = request.productType().getChannelType();
+        Channel channel = ChannelManager.getInstance().getChannelOfType(type);
+        TransactionInvolvedParties parties = new TransactionInvolvedParties(request.sender(),this);
+        TransactionData data = new TransactionData(previousTransactionInChain.getData().product(), request.price());
+        Transaction transaction = channel.createTransaction(parties, data,false);
+        previousTransactionInChain.addObserver(transaction);
+        return transaction;
     }
 
     private void process()
     {
-        ProductType initial = processingStrategy.getInitialProductType();
+        ProductType initial = processingInfo.initialProduct();
         List<Consignment> consignments = storage.getAllConsignments();
         for (var cons : consignments)
         {
@@ -69,6 +79,17 @@ public abstract class Processor extends Party implements RequestManager, Request
                 break;
             }
         }
+    }
+
+    private void buyInitialProduct()
+    {
+        ProductType productType = processingInfo.initialProduct();
+        int quantity = 3;
+        int price = 5;
+        if (price>money)
+            return;
+        Request request = new Request(this, productType, quantity, price);
+        sendRequest(request);
     }
 
     @Override
@@ -88,6 +109,7 @@ public abstract class Processor extends Party implements RequestManager, Request
     {
         if (type==MessageType.Tick)
         {
+            buyInitialProduct();
             process();
         }
     }
