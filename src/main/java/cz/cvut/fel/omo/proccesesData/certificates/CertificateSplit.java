@@ -4,7 +4,6 @@ import cz.cvut.fel.omo.parties.interfaces.PartyType;
 
 import java.io.FileWriter;
 import java.io.IOException;
-import java.io.PrintWriter;
 
 public class CertificateSplit extends Certificate{
 

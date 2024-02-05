@@ -13,7 +13,7 @@ public class CertificateProccesing extends Certificate
     private final Integer timeToProcess;
 
     public CertificateProccesing(Integer timeToProcess, String issuerId,
-                                  ConsignmentInfo previousConsignmentInfo,
+                                 ConsignmentInfo previousConsignmentInfo,
                                  ConsignmentInfo proccessedConsignmentInfo)
     {
         super(issuerId, PartyType.enPRODUCER);

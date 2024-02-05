@@ -1,71 +1,87 @@
 package cz.cvut.fel.omo;
 
-import cz.cvut.fel.omo.parties.*;
+import cz.cvut.fel.omo.factories.*;
+import cz.cvut.fel.omo.parties.Consumer;
+import cz.cvut.fel.omo.parties.Seller;
 import cz.cvut.fel.omo.parties.acceptRequestStrategies.AcceptIfPossibleStrategy;
 import cz.cvut.fel.omo.parties.interfaces.Party;
-import cz.cvut.fel.omo.parties.processing.specificProcessors.MilkProcessor;
 import cz.cvut.fel.omo.parties.processing.ProcessingStrategyImpl;
 import cz.cvut.fel.omo.parties.processing.Processor;
-import cz.cvut.fel.omo.parties.producing.specificProducers.MilkProducer;
-import cz.cvut.fel.omo.parties.producing.Producer;
-import cz.cvut.fel.omo.parties.producing.ProductionStrategyImpl;
+import cz.cvut.fel.omo.parties.productionStrategies.Producer;
+import cz.cvut.fel.omo.parties.productionStrategies.ProductionStrategyImpl;
 import cz.cvut.fel.omo.proccesesData.reports.FoodChainReportGenerator;
 import cz.cvut.fel.omo.proccesesData.reports.SecurityReportGenerator;
 import cz.cvut.fel.omo.proccesesData.reports.TransactionReportGenerator;
-import cz.cvut.fel.omo.time.TimeManager;
-
 import cz.cvut.fel.omo.storage.LongTermStorageStrategy;
-import cz.cvut.fel.omo.transactions.ChannelManager;
-import cz.cvut.fel.omo.transactions.recordsEnums.ChannelType;
+import cz.cvut.fel.omo.storage.ShortTermStorageStrategy;
+import cz.cvut.fel.omo.time.TimeManager;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.logging.Level;
 
 public class Main
 {
     public static void main(String[] args)
     {
         SecurityReportGenerator securityReportGenerator = new SecurityReportGenerator();
-        SingletonLogger.getInstance().log(Level.INFO, "Consumer was created in main");
-        Consumer consumer = new Consumer(new LongTermStorageStrategy(), 30,securityReportGenerator);
-        Processor processor = new MilkProcessor(new AcceptIfPossibleStrategy(), new LongTermStorageStrategy(), new ProcessingStrategyImpl(),30,securityReportGenerator);
 
-        SingletonLogger.getInstance().log(Level.INFO, "Seller was created in main");
-        Seller seller = new Seller(new AcceptIfPossibleStrategy(), new LongTermStorageStrategy(), 20,securityReportGenerator);
+        TimeManager timeManager = TimeManager.getInstance();
 
-        SingletonLogger.getInstance().log(Level.INFO, "Producer was     created in main");
-        Producer farmer = new MilkProducer(new AcceptIfPossibleStrategy(), new LongTermStorageStrategy(), new ProductionStrategyImpl(), 0,securityReportGenerator);
+        List<ProcessorFactoryMethod> processorCreators = new ArrayList<>();
+        processorCreators.add(new MilkProcessorCreator(new AcceptIfPossibleStrategy(), new LongTermStorageStrategy(), new ProcessingStrategyImpl(), 20,securityReportGenerator));
+        processorCreators.add(new TomatoProcessorCreator(new AcceptIfPossibleStrategy(), new ShortTermStorageStrategy(), new ProcessingStrategyImpl(), 15,securityReportGenerator));
+        processorCreators.add(new WheatProcessorCreator(new AcceptIfPossibleStrategy(), new LongTermStorageStrategy(), new ProcessingStrategyImpl(), 40,securityReportGenerator));
 
-        SingletonLogger.getInstance().log(Level.INFO, "Adding parties to the observation system");
+        List<ProducerFactoryMethod> producerCreators = new ArrayList<>();
+        producerCreators.add(new WheatProducerCreator(new AcceptIfPossibleStrategy(), new LongTermStorageStrategy(), new ProductionStrategyImpl(), 0,securityReportGenerator));
+        producerCreators.add(new MilkProducerCreator(new AcceptIfPossibleStrategy(), new ShortTermStorageStrategy(), new ProductionStrategyImpl(), 5,securityReportGenerator));
+        producerCreators.add(new PorkProducerCreator(new AcceptIfPossibleStrategy(), new LongTermStorageStrategy(), new ProductionStrategyImpl(), 10,securityReportGenerator));
+        producerCreators.add(new TomatoProducerCreator(new AcceptIfPossibleStrategy(), new ShortTermStorageStrategy(), new ProductionStrategyImpl(), 15,securityReportGenerator));
 
-        ChannelManager.getInstance().getChannelOfType(ChannelType.Dairy).addListener(farmer);
-        ChannelManager.getInstance().getChannelOfType(ChannelType.Dairy).addListener(processor);
-        ChannelManager.getInstance().getChannelOfType(ChannelType.Dairy).addListener(seller);
         List<Party> allParties = new ArrayList<>();
-        allParties.add(consumer);
-        allParties.add(seller);
-        allParties.add(farmer);
-        allParties.add(processor);
-        TransactionReportGenerator transactionReportGenerator = new TransactionReportGenerator(allParties);
+
+        AbstractPartyFactory partyFactory = new NormalAbstractFactory(producerCreators, processorCreators, securityReportGenerator, allParties);
+
+        Consumer consumer1 = partyFactory.createConsumer();
+        Consumer consumer2 = partyFactory.createConsumer();
+        Consumer consumer3 = partyFactory.createConsumer();
+        Consumer consumer4 = partyFactory.createConsumer();
+        Consumer consumer5 = partyFactory.createConsumer();
+
+        Producer producer1 = partyFactory.createProducer();
+        Producer producer2 = partyFactory.createProducer();
+        Producer producer3 = partyFactory.createProducer();
+        Producer producer4 = partyFactory.createProducer();
+        Producer producer5 = partyFactory.createProducer();
+        Producer producer6 = partyFactory.createProducer();
+        Producer producer7 = partyFactory.createProducer();
+
+        Seller seller1 = partyFactory.createSeller();
+        Seller seller2 = partyFactory.createSeller();
+        Seller seller3 = partyFactory.createSeller();
+        Seller seller4 = partyFactory.createSeller();
+        Seller seller5 = partyFactory.createSeller();
+
+        Processor processor1 = partyFactory.createProcessor();
+        Processor processor2 = partyFactory.createProcessor();
+        Processor processor3 = partyFactory.createProcessor();
+        Processor processor4 = partyFactory.createProcessor();
+        Processor processor5 = partyFactory.createProcessor();
+
         FoodChainReportGenerator foodChainReportGenerator = new FoodChainReportGenerator(allParties);
-        TimeManager manager = TimeManager.getInstance();
-        manager.addObserver(consumer);
-        manager.addObserver(farmer);
-        manager.addObserver(transactionReportGenerator);
-        manager.addObserver(processor);
+        TransactionReportGenerator transactionReportGenerator = new TransactionReportGenerator(allParties);
+        timeManager.addObserver(transactionReportGenerator);
+
         try
         {
-            Thread.sleep(5500);
-            Thread.sleep(8000);
+            Thread.sleep(10500);
         } catch (InterruptedException e)
         {
             throw new RuntimeException(e);
         }
-
-        manager.cancel();
+        timeManager.cancel();
         securityReportGenerator.generateReport();
         transactionReportGenerator.generateReport();
-        foodChainReportGenerator.generateReportFromId(consumer.getStorage().getAllConsignments().get(0).getId());
+        foodChainReportGenerator.generateReportFromId(consumer1.getStorage().getAllConsignments().get(0).getId());
     }
 }

@@ -1,5 +1,6 @@
 package cz.cvut.fel.omo.parties;
 
+import cz.cvut.fel.omo.SingletonLogger;
 import cz.cvut.fel.omo.comunication.MessageType;
 import cz.cvut.fel.omo.comunication.Observer;
 import cz.cvut.fel.omo.proccesesData.reports.SecurityReportGenerator;
@@ -13,6 +14,7 @@ import cz.cvut.fel.omo.transactions.Transaction;
 
 import java.io.*;
 import java.util.Random;
+import java.util.logging.Level;
 
 public class Consumer extends Party implements RequestSender, Observer
 {
@@ -43,7 +45,17 @@ public class Consumer extends Party implements RequestSender, Observer
             return;
 
         Request request = new Request(this, productType, quantity, price);
-        sendRequest(request);
+        SingletonLogger.getInstance().log(Level.INFO, "Consumer created request for " + quantity + " " + productType.toString() + " \n");
+        Transaction requestResult = sendRequest(request);
+        if (requestResult==null)
+        {
+            SingletonLogger.getInstance().log(Level.INFO, "Request rejected\n");
+        }
+        else
+        {
+            SingletonLogger.getInstance().log(Level.INFO, "Request accepted\n");
+        }
+
     }
 
     private void earnMoney()

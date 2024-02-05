@@ -59,11 +59,26 @@ public class TransactionReportGenerator implements ReportGenerator, Observer
         SingletonLogger.getInstance().log(Level.INFO, "Generating Transaction Report");
         collectTransactionsInformation();
         int currentTime = TimeManager.getInstance().getCurrentTime();
+        String filepath = "reports" + File.separator + "TransactionsReport.txt";
+        clearFile(filepath);
         for (int i=1;i<=currentTime;i++)
         {
             TransactionReportStepSummary stepSummary = data.get(i);
-            writeStepSummaryToFile("reports" + File.separator + "TransactionsReport.txt",stepSummary, i);
+            writeStepSummaryToFile(filepath,stepSummary, i);
         }
+    }
+
+    private void clearFile(String filepath)
+    {
+        try (FileWriter writer = new FileWriter(filepath))
+        {
+            writer.write("");
+        }
+        catch (IOException e)
+        {
+            e.printStackTrace();
+        }
+
     }
 
     private void writeStepSummaryToFile(String filepath, TransactionReportStepSummary stepSummary, int stepNumber)

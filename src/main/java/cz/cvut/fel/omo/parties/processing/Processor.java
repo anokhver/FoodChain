@@ -32,6 +32,7 @@ public abstract class Processor extends Party implements RequestManager, Request
     protected ProcessingInfo processingInfo;
     private final RequestReceiver receiver;
     private final RequestSender sender;
+
     private final ProcessingStrategy processingStrategy;
 
     public Processor(DecisionStrategy decisionStrategy, StorageStrategy storageStrategy, ProcessingStrategy processingStrategy, int money, SecurityReportGenerator securityReportGenerator)
@@ -136,6 +137,11 @@ public abstract class Processor extends Party implements RequestManager, Request
             buyInitialProduct();
             process();
         }
+    }
+
+    public ProductType getInitialProductType()
+    {
+        return processingInfo.initialProduct();
     }
 
     public int getProcessingDuration()
