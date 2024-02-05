@@ -5,6 +5,7 @@ import cz.cvut.fel.omo.proccesesData.certificates.Certificate;
 import cz.cvut.fel.omo.proccesesData.certificates.CertificateRegular;
 import cz.cvut.fel.omo.proccesesData.certificates.CertificateSplit;
 import cz.cvut.fel.omo.proccesesData.certificates.ConsignmentInfo;
+import cz.cvut.fel.omo.proccesesData.reports.PartyInfo;
 import cz.cvut.fel.omo.proccesesData.reports.SecurityReportGenerator;
 import cz.cvut.fel.omo.sendable.Consignment;
 import cz.cvut.fel.omo.storage.Storage;
@@ -19,8 +20,10 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.EnumSet;
+import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 public abstract class Party
 {
@@ -187,6 +190,12 @@ public abstract class Party
         this.money+=money;
     }
 
+    public PartyInfo generatePartyInfo()
+    {
+        List<Consignment> partiesConsignments = storage.getAllConsignments().stream().map(Consignment::copyConsignment).collect(Collectors.toList());
+        return new PartyInfo(partiesConsignments, money, partyType, storage.getStorageType(), priceDifference);
+    }
+
     public Boolean canAccept(PartyType type) {
         return this.allowRequestAccept.contains(type);
     }
@@ -198,6 +207,11 @@ public abstract class Party
     public Storage getStorage() { return storage; }
 
     public int getMoney() { return money; }
+
+    public int getPriceDifference()
+    {
+        return priceDifference;
+    }
 
     public String getId() { return id; }
 }

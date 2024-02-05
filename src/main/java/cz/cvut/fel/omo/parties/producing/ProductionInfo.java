@@ -1,4 +1,4 @@
-package cz.cvut.fel.omo.parties.productionStrategies;
+package cz.cvut.fel.omo.parties.producing;
 
 import cz.cvut.fel.omo.sendable.ProductType;
 

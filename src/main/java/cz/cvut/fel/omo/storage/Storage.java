@@ -3,7 +3,6 @@ package cz.cvut.fel.omo.storage;
 import cz.cvut.fel.omo.comunication.MessageType;
 import cz.cvut.fel.omo.comunication.Observer;
 import cz.cvut.fel.omo.parties.interfaces.Party;
-import cz.cvut.fel.omo.proccesesData.certificates.CertificateSplit;
 import cz.cvut.fel.omo.proccesesData.certificates.StorageInfo;
 import cz.cvut.fel.omo.proccesesData.reports.SecurityReportGenerator;
 import cz.cvut.fel.omo.sendable.Consignment;
@@ -97,6 +96,10 @@ public class Storage implements Observer
         return 0;
     }
 
+    public StorageType getStorageType()
+    {
+        return storageStrategy.getStorageType();
+    }
     @Override
     public void OnNotified(Object sender, MessageType type, Object data)
     {

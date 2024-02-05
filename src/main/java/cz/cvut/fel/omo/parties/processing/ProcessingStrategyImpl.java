@@ -5,6 +5,7 @@ import cz.cvut.fel.omo.time.TimeManager;
 
 public class ProcessingStrategyImpl implements ProcessingStrategy
 {
+
     @Override
     public Consignment process(Consignment initial, ProcessingInfo processingInfo)
     {
@@ -18,6 +19,5 @@ public class ProcessingStrategyImpl implements ProcessingStrategy
 
         return newConsignment;
     }
-
 
 }

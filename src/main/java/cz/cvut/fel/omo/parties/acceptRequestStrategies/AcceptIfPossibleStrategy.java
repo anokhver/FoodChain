@@ -8,7 +8,6 @@ public class AcceptIfPossibleStrategy implements DecisionStrategy
     @Override
     public boolean decide(Request request, Storage storage)
     {
-        //TODO implement
         return true;
     }
 }

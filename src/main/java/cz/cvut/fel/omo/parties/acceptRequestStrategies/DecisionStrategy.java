@@ -6,6 +6,4 @@ import cz.cvut.fel.omo.transactions.recordsEnums.Request;
 public interface DecisionStrategy
 {
     boolean decide(Request request, Storage storage);
-
-    //TODO at least one basic strategy
 }

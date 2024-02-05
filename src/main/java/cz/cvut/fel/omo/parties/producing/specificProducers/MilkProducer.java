@@ -1,9 +1,9 @@
-package cz.cvut.fel.omo.parties.productionStrategies.specificProducers;
+package cz.cvut.fel.omo.parties.producing.specificProducers;
 
 import cz.cvut.fel.omo.parties.acceptRequestStrategies.DecisionStrategy;
-import cz.cvut.fel.omo.parties.productionStrategies.Producer;
-import cz.cvut.fel.omo.parties.productionStrategies.ProductionInfo;
-import cz.cvut.fel.omo.parties.productionStrategies.ProductionStrategy;
+import cz.cvut.fel.omo.parties.producing.Producer;
+import cz.cvut.fel.omo.parties.producing.ProductionInfo;
+import cz.cvut.fel.omo.parties.producing.ProductionStrategy;
 import cz.cvut.fel.omo.proccesesData.reports.SecurityReportGenerator;
 import cz.cvut.fel.omo.sendable.ProductType;
 import cz.cvut.fel.omo.storage.StorageStrategy;

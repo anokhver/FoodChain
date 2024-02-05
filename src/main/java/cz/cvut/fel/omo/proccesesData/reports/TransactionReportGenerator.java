@@ -46,10 +46,7 @@ public class TransactionReportGenerator implements ReportGenerator, Observer
             TransactionReportStepSummary stepSummary = new TransactionReportStepSummary();
             for (var party : parties)
             {
-                List<Consignment> partiesConsignments = party.getStorage().getAllConsignments().stream().map(Consignment::copyConsignment).collect(Collectors.toList());
-                int money = party.getMoney();
-                PartyType partyType = party.getPartyType();
-                PartyInfo partyInfo = new PartyInfo(partiesConsignments, money, partyType);
+                PartyInfo partyInfo = party.generatePartyInfo();
                 stepSummary.addPartyInfo(party.getId(), partyInfo);
             }
             this.data.put(currentTime, stepSummary);

@@ -22,9 +22,6 @@ public class FoodChainReportGenerator implements ReportGenerator
     private final List<Party> parties;
     private String filepath = "reports/FoodChainReport";
 
-    //TODO delete
-    private final List<Integer> timeSpendParty = new ArrayList<>();
-
     public FoodChainReportGenerator(List<Party> parties)
     {
         this.parties = parties;
@@ -33,26 +30,13 @@ public class FoodChainReportGenerator implements ReportGenerator
     @Override
     public void generateReport()
     {
+        //TODO say that we need an id to generate
     }
 
-
-    //TODO: implement
-    private void calculateTimeSpend(Consignment consignment)
-    {
-        int previousTime = 0;
-        for(var certificate : consignment.getCertificates())
-        {
-            if(certificate instanceof CertificateRegular)
-            {
-                int currentTime = certificate.getTimestampCreation();
-                int timeSpent = currentTime - previousTime;
-                timeSpendParty.add(timeSpent);
-                previousTime = currentTime;
-            }
-        }
-    }
-
-
+    /***
+     * Generates report for consignment with given id
+     * @param id id of consignment to generate report for
+     */
     public void generateReportFromId(String id)
     {
         SingletonLogger.getInstance().log(Level.INFO, "Generating FoodChain report for consignment with id: " + id);
