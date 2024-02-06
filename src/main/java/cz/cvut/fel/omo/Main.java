@@ -135,8 +135,8 @@ public class Main
         timeManager.cancel();
 
         //Generating reports
-        String reportInput = "";
-        while (!reportInput.equals("exit")) {
+        String reportInput;
+        do {
             System.out.println("Which report do you want to generate? Enter corresponding number:");
             System.out.println("1. Security Report: For each party writes how many times it tried to sell an already sold consignment (if any).");
             System.out.println("2. Transaction Report: reports info for each made transaction.");
@@ -166,7 +166,6 @@ public class Main
                 default ->
                         System.out.println("Invalid choice. Please enter a number between 1 and 5.");
             }
-        }
-
+        } while (!reportInput.equals("exit"));
     }
 }
