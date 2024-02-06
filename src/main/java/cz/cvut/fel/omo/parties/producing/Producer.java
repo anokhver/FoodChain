@@ -9,7 +9,7 @@ import cz.cvut.fel.omo.parties.interfaces.Party;
 import cz.cvut.fel.omo.parties.interfaces.PartyType;
 import cz.cvut.fel.omo.parties.interfaces.RequestManager;
 import cz.cvut.fel.omo.parties.interfaces.RequestReceiver;
-import cz.cvut.fel.omo.proccesesData.reports.SecurityReportGenerator;
+import cz.cvut.fel.omo.statisticData.reports.SecurityReportGenerator;
 import cz.cvut.fel.omo.sendable.Consignment;
 import cz.cvut.fel.omo.sendable.ProductType;
 import cz.cvut.fel.omo.storage.StorageStrategy;

@@ -1,10 +1,10 @@
-package cz.cvut.fel.omo.proccesesData.reports;
+package cz.cvut.fel.omo.statisticData.reports;
 
 import cz.cvut.fel.omo.SingletonLogger;
 import cz.cvut.fel.omo.comunication.MessageType;
 import cz.cvut.fel.omo.comunication.Observer;
 import cz.cvut.fel.omo.parties.interfaces.Party;
-import cz.cvut.fel.omo.proccesesData.recordsOfInfo.PartyInfo;
+import cz.cvut.fel.omo.statisticData.recordsOfInfo.PartyInfo;
 import cz.cvut.fel.omo.sendable.Consignment;
 import cz.cvut.fel.omo.time.TimeManager;
 import cz.cvut.fel.omo.transactions.Channel;

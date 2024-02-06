@@ -1,6 +1,6 @@
-package cz.cvut.fel.omo.proccesesData.reports;
+package cz.cvut.fel.omo.statisticData.reports;
 
-import cz.cvut.fel.omo.proccesesData.recordsOfInfo.PartyInfo;
+import cz.cvut.fel.omo.statisticData.recordsOfInfo.PartyInfo;
 import cz.cvut.fel.omo.transactions.Transaction;
 
 import java.util.ArrayList;

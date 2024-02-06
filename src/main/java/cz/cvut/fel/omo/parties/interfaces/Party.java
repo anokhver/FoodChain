@@ -1,12 +1,12 @@
 package cz.cvut.fel.omo.parties.interfaces;
 
-import cz.cvut.fel.omo.proccesesData.CustomPublicKey;
-import cz.cvut.fel.omo.proccesesData.certificates.Certificate;
-import cz.cvut.fel.omo.proccesesData.certificates.CertificateRegular;
-import cz.cvut.fel.omo.proccesesData.certificates.CertificateSplit;
-import cz.cvut.fel.omo.proccesesData.recordsOfInfo.ConsignmentInfo;
-import cz.cvut.fel.omo.proccesesData.recordsOfInfo.PartyInfo;
-import cz.cvut.fel.omo.proccesesData.reports.SecurityReportGenerator;
+import cz.cvut.fel.omo.statisticData.CustomPublicKey;
+import cz.cvut.fel.omo.statisticData.certificates.Certificate;
+import cz.cvut.fel.omo.statisticData.certificates.CertificateRegular;
+import cz.cvut.fel.omo.statisticData.certificates.CertificateSplit;
+import cz.cvut.fel.omo.statisticData.recordsOfInfo.ConsignmentInfo;
+import cz.cvut.fel.omo.statisticData.recordsOfInfo.PartyInfo;
+import cz.cvut.fel.omo.statisticData.reports.SecurityReportGenerator;
 import cz.cvut.fel.omo.sendable.Consignment;
 import cz.cvut.fel.omo.storage.Storage;
 import cz.cvut.fel.omo.storage.StorageStrategy;

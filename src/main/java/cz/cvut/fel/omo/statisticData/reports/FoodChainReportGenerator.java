@@ -1,10 +1,10 @@
-package cz.cvut.fel.omo.proccesesData.reports;
+package cz.cvut.fel.omo.statisticData.reports;
 
 import cz.cvut.fel.omo.SingletonLogger;
 import cz.cvut.fel.omo.parties.interfaces.Party;
-import cz.cvut.fel.omo.proccesesData.certificates.CertificateProccesing;
-import cz.cvut.fel.omo.proccesesData.certificates.CertificateRegular;
-import cz.cvut.fel.omo.proccesesData.certificates.CertificateSplit;
+import cz.cvut.fel.omo.statisticData.certificates.CertificateProccesing;
+import cz.cvut.fel.omo.statisticData.certificates.CertificateRegular;
+import cz.cvut.fel.omo.statisticData.certificates.CertificateSplit;
 import cz.cvut.fel.omo.sendable.Consignment;
 
 import java.io.FileWriter;

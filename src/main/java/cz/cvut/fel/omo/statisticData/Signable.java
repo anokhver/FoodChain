@@ -1,4 +1,4 @@
-package cz.cvut.fel.omo.proccesesData;
+package cz.cvut.fel.omo.statisticData;
 
 
 import cz.cvut.fel.omo.time.TimeManager;

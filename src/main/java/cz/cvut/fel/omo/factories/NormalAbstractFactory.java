@@ -8,7 +8,7 @@ import cz.cvut.fel.omo.parties.acceptRequestStrategies.DecisionStrategy;
 import cz.cvut.fel.omo.parties.interfaces.Party;
 import cz.cvut.fel.omo.parties.processing.Processor;
 import cz.cvut.fel.omo.parties.producing.Producer;
-import cz.cvut.fel.omo.proccesesData.reports.SecurityReportGenerator;
+import cz.cvut.fel.omo.statisticData.reports.SecurityReportGenerator;
 import cz.cvut.fel.omo.storage.LongTermStorageStrategy;
 import cz.cvut.fel.omo.storage.ShortTermStorageStrategy;
 import cz.cvut.fel.omo.time.TimeManager;

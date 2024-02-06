@@ -1,4 +1,4 @@
-package cz.cvut.fel.omo.proccesesData.reports;
+package cz.cvut.fel.omo.statisticData.reports;
 
 
 /***

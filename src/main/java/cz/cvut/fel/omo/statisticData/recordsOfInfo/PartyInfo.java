@@ -1,4 +1,4 @@
-package cz.cvut.fel.omo.proccesesData.recordsOfInfo;
+package cz.cvut.fel.omo.statisticData.recordsOfInfo;
 
 import cz.cvut.fel.omo.parties.interfaces.PartyType;
 import cz.cvut.fel.omo.sendable.Consignment;

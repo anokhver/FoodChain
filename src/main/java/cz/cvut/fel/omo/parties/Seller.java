@@ -2,7 +2,7 @@ package cz.cvut.fel.omo.parties;
 
 import cz.cvut.fel.omo.parties.acceptRequestStrategies.DecisionStrategy;
 import cz.cvut.fel.omo.parties.interfaces.*;
-import cz.cvut.fel.omo.proccesesData.reports.SecurityReportGenerator;
+import cz.cvut.fel.omo.statisticData.reports.SecurityReportGenerator;
 import cz.cvut.fel.omo.storage.StorageStrategy;
 import cz.cvut.fel.omo.transactions.*;
 import cz.cvut.fel.omo.transactions.recordsEnums.ChannelType;

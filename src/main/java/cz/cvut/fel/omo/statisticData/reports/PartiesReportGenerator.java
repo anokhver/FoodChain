@@ -1,11 +1,11 @@
-package cz.cvut.fel.omo.proccesesData.reports;
+package cz.cvut.fel.omo.statisticData.reports;
 
 import cz.cvut.fel.omo.parties.Consumer;
 import cz.cvut.fel.omo.parties.Seller;
 import cz.cvut.fel.omo.parties.interfaces.Party;
 import cz.cvut.fel.omo.parties.processing.Processor;
 import cz.cvut.fel.omo.parties.producing.Producer;
-import cz.cvut.fel.omo.proccesesData.recordsOfInfo.StorageInfo;
+import cz.cvut.fel.omo.statisticData.recordsOfInfo.StorageInfo;
 
 import java.io.FileWriter;
 import java.io.IOException;

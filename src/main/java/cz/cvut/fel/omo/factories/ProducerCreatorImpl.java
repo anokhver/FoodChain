@@ -7,7 +7,7 @@ import cz.cvut.fel.omo.parties.producing.specificProducers.MilkProducer;
 import cz.cvut.fel.omo.parties.producing.specificProducers.PorkProducer;
 import cz.cvut.fel.omo.parties.producing.specificProducers.TomatoProducer;
 import cz.cvut.fel.omo.parties.producing.specificProducers.WheatProducer;
-import cz.cvut.fel.omo.proccesesData.reports.SecurityReportGenerator;
+import cz.cvut.fel.omo.statisticData.reports.SecurityReportGenerator;
 import cz.cvut.fel.omo.sendable.ProductType;
 import cz.cvut.fel.omo.storage.StorageStrategy;
 import cz.cvut.fel.omo.time.TimeManager;

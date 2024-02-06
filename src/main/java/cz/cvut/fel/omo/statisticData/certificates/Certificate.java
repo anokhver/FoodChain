@@ -1,7 +1,7 @@
-package cz.cvut.fel.omo.proccesesData.certificates;
+package cz.cvut.fel.omo.statisticData.certificates;
 
 import cz.cvut.fel.omo.parties.interfaces.PartyType;
-import cz.cvut.fel.omo.proccesesData.Signable;
+import cz.cvut.fel.omo.statisticData.Signable;
 
 import java.io.FileWriter;
 import java.io.IOException;

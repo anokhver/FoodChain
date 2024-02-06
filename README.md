@@ -3,15 +3,47 @@
 ## Project description
 
 ## Usage
-TODO: For now the is no communication true terminal it will be added in the soon.
+User start the simulation and choose in milliseconds how long the simulation will last.
 
 In the main class factory generates all the parties that will be participating in the food chain.
 Then it starts the simulation of the food chain.
-After the simulation is done the main class will print out reports
+
+After the simulation is done user than can generate any report that he wants.
+
+## Navigation through the code
+Here will be described some pakages and classes of the project.
+That might be hard to understand at first glance.
+
+### Main
+
+Main class is the entry point of the program. It is responsible for creating all the parties and starting the simulation.
+
+### Parties package
+    Stores classes for parties that are participating in the food chain.
+    And classes for the instances that work with requests.
+- AcceptanceStrategy:
+    Basic decision starategy of request acceptance.
+- Interfaces:
+    Interface for all parties. And instances that work with requests.
+- Processing:
+     Contains everething related to proccesor party.
+- Producing:
+    Contains everething related to producer party.
+
+### StatisticData package
+Stores classes for certificates and reports.
+
+### Sendable package
+Stores classes for consignment and money. As they both can be send a a result of a transaction.
+
+### Factory package
+Stores classes for creating different producers and processors.
 
 ## UML
 ![UML](./UML.png)
+
 will be added
+
 ## Use Case Diagram
 
 ![Use Case Diagram](diagrams/UseCaseDiagram.png)

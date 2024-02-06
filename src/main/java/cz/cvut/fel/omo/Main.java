@@ -9,13 +9,13 @@ import cz.cvut.fel.omo.parties.processing.ProcessingStrategyImpl;
 import cz.cvut.fel.omo.parties.processing.Processor;
 import cz.cvut.fel.omo.parties.producing.Producer;
 import cz.cvut.fel.omo.parties.producing.ProductionStrategyImpl;
-import cz.cvut.fel.omo.proccesesData.reports.FoodChainReportGenerator;
-import cz.cvut.fel.omo.proccesesData.reports.PartiesReportGenerator;
-import cz.cvut.fel.omo.proccesesData.reports.SecurityReportGenerator;
-import cz.cvut.fel.omo.proccesesData.reports.TransactionReportGenerator;
+import cz.cvut.fel.omo.statisticData.reports.FoodChainReportGenerator;
+import cz.cvut.fel.omo.statisticData.reports.PartiesReportGenerator;
+import cz.cvut.fel.omo.statisticData.reports.SecurityReportGenerator;
+import cz.cvut.fel.omo.statisticData.reports.TransactionReportGenerator;
 import cz.cvut.fel.omo.storage.LongTermStorageStrategy;
 import cz.cvut.fel.omo.storage.ShortTermStorageStrategy;
-import cz.cvut.fel.omo.proccesesData.reports.StorageReportGenerator;
+import cz.cvut.fel.omo.statisticData.reports.StorageReportGenerator;
 import cz.cvut.fel.omo.time.TimeManager;
 
 import java.io.IOException;

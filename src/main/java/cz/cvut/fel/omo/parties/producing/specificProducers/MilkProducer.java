@@ -4,7 +4,7 @@ import cz.cvut.fel.omo.parties.acceptRequestStrategies.DecisionStrategy;
 import cz.cvut.fel.omo.parties.producing.Producer;
 import cz.cvut.fel.omo.parties.producing.ProductionInfo;
 import cz.cvut.fel.omo.parties.producing.ProductionStrategy;
-import cz.cvut.fel.omo.proccesesData.reports.SecurityReportGenerator;
+import cz.cvut.fel.omo.statisticData.reports.SecurityReportGenerator;
 import cz.cvut.fel.omo.sendable.ProductType;
 import cz.cvut.fel.omo.storage.StorageStrategy;
 
