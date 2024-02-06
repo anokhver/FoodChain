@@ -2,21 +2,20 @@ package cz.cvut.fel.omo.storage;
 
 import cz.cvut.fel.omo.sendable.Consignment;
 
-import java.util.List;
-
 public interface StorageStrategy {
 
     /***
-     * Removes expired consignments from storage
-     * @param consignments list of consignments in storage
+     * Adjusts expiration date of the consignment
+     * minuses the standard expiration time by the expiration time difference
+     * @param consignment consignment to adjust
      */
-    void trowAwayExpired(List<Consignment> consignments);
     void adjustExpirationDate(Consignment consignment);
 
     int getTemperature();
     int getHumidity();
     int getVentilation();
-
     StorageType getStorageType();
+
+    int getExpirationTimeDiffer();
 
 }

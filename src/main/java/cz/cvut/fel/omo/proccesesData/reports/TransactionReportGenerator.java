@@ -4,7 +4,7 @@ import cz.cvut.fel.omo.SingletonLogger;
 import cz.cvut.fel.omo.comunication.MessageType;
 import cz.cvut.fel.omo.comunication.Observer;
 import cz.cvut.fel.omo.parties.interfaces.Party;
-import cz.cvut.fel.omo.parties.interfaces.PartyType;
+import cz.cvut.fel.omo.proccesesData.recordsOfInfo.PartyInfo;
 import cz.cvut.fel.omo.sendable.Consignment;
 import cz.cvut.fel.omo.time.TimeManager;
 import cz.cvut.fel.omo.transactions.Channel;
@@ -17,13 +17,12 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.util.*;
 import java.util.logging.Level;
-import java.util.stream.Collectors;
 
 public class TransactionReportGenerator implements ReportGenerator, Observer
 {
     private final int observerPriority = 6;
     private final Map<Integer, TransactionReportStepSummary> data = new HashMap<>();
-    private List<Party> parties = new ArrayList<>();
+    private final List<Party> parties;
     public TransactionReportGenerator(List<Party> parties)
     {
         this.parties = parties;
@@ -121,6 +120,7 @@ public class TransactionReportGenerator implements ReportGenerator, Observer
                 writer.write("Transaction Id: " + transaction.getId() + ", From: " + receiver.getId() + ", To: " + sender.getId() +"\n");
             }
             writer.write("\n");
+            writer.flush(); // Manually flush the buffer
         } catch (IOException e)
         {
             e.printStackTrace();

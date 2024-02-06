@@ -1,12 +1,14 @@
 package cz.cvut.fel.omo.storage;
 
+import cz.cvut.fel.omo.SingletonLogger;
 import cz.cvut.fel.omo.comunication.MessageType;
 import cz.cvut.fel.omo.comunication.Observer;
 import cz.cvut.fel.omo.parties.interfaces.Party;
-import cz.cvut.fel.omo.proccesesData.certificates.StorageInfo;
+import cz.cvut.fel.omo.proccesesData.recordsOfInfo.StorageInfo;
 import cz.cvut.fel.omo.proccesesData.reports.SecurityReportGenerator;
 import cz.cvut.fel.omo.sendable.Consignment;
 import cz.cvut.fel.omo.sendable.ProductType;
+import cz.cvut.fel.omo.time.TimeManager;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -17,7 +19,7 @@ public class Storage implements Observer
     private final String id;
 
     private final StorageStrategy storageStrategy;
-    private List<Consignment> consignments = new ArrayList<>();
+    private final List<Consignment> consignments = new ArrayList<>();
     private final SecurityReportGenerator securityReportGenerator;
     private final Party owner;
 
@@ -27,6 +29,9 @@ public class Storage implements Observer
         id = UUID.randomUUID().toString();
         this.storageStrategy = storageStrategy;
         this.securityReportGenerator = securityReportGenerator;
+
+        TimeManager.getInstance().addObserver(this);
+
     }
 
     public void addConsignment(Consignment consignment)
@@ -75,6 +80,23 @@ public class Storage implements Observer
                 storageStrategy.getHumidity(), storageStrategy.getVentilation());
     }
 
+    /***
+     * Removes expired consignments from storage
+     * @param consignments list of consignments in storage
+     */
+    private void trowAwayExpired(List<Consignment> consignments) {
+        consignments.removeIf(consignment -> {
+            boolean isExpired = TimeManager.getInstance().getCurrentTime() - consignment.getCreationTick() >= consignment.getDaysToExpire();
+            if (isExpired) {
+
+                SingletonLogger.getInstance().info("\nThrowing away expired consignment: " + consignment.getId()
+                        + "\nProduct type: " + consignment.getProductType()
+                        +"\nBy: " + owner.getPartyType().toString() + " " + owner.getId() + "\n");
+
+            }
+            return isExpired;
+        });
+    }
     public void removeConsignment(Consignment consignment)
     {
         consignments.remove(consignment);
@@ -105,7 +127,7 @@ public class Storage implements Observer
     {
         if (type == MessageType.Tick)
         {
-            storageStrategy.trowAwayExpired(consignments);
+            trowAwayExpired(consignments);
         }
     }
 }

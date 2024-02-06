@@ -1,4 +1,4 @@
-package cz.cvut.fel.omo.proccesesData.certificates;
+package cz.cvut.fel.omo.proccesesData.recordsOfInfo;
 
 import cz.cvut.fel.omo.sendable.ProductType;
 

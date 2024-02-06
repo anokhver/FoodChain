@@ -4,8 +4,8 @@ import cz.cvut.fel.omo.proccesesData.CustomPublicKey;
 import cz.cvut.fel.omo.proccesesData.certificates.Certificate;
 import cz.cvut.fel.omo.proccesesData.certificates.CertificateRegular;
 import cz.cvut.fel.omo.proccesesData.certificates.CertificateSplit;
-import cz.cvut.fel.omo.proccesesData.certificates.ConsignmentInfo;
-import cz.cvut.fel.omo.proccesesData.reports.PartyInfo;
+import cz.cvut.fel.omo.proccesesData.recordsOfInfo.ConsignmentInfo;
+import cz.cvut.fel.omo.proccesesData.recordsOfInfo.PartyInfo;
 import cz.cvut.fel.omo.proccesesData.reports.SecurityReportGenerator;
 import cz.cvut.fel.omo.sendable.Consignment;
 import cz.cvut.fel.omo.storage.Storage;
@@ -249,10 +249,6 @@ public abstract class Party
 
     public int getMoney() { return money; }
 
-    public int getPriceDifference()
-    {
-        return priceDifference;
-    }
-
+    public int getPriceDifference() { return priceDifference; }
     public String getId(){ return id; }
 }

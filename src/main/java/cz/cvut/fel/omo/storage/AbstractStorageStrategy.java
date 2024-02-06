@@ -1,7 +1,6 @@
 package cz.cvut.fel.omo.storage;
 
 import cz.cvut.fel.omo.sendable.Consignment;
-import cz.cvut.fel.omo.time.TimeManager;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
@@ -9,8 +8,6 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
-import java.util.List;
-
 
 public abstract class AbstractStorageStrategy implements StorageStrategy {
     protected int temperature;
@@ -60,34 +57,28 @@ public abstract class AbstractStorageStrategy implements StorageStrategy {
         }
     }
 
+
+
     @Override
     public void adjustExpirationDate(Consignment consignment) {
         consignment.changeExpirationDate(expirationTimeDiffer);
-    }
-
-
-    //TODO fix sometimes does not remove expired consignments
-    @Override
-    public void trowAwayExpired(List<Consignment> consignments) {
-        consignments.removeIf(consignment -> TimeManager.getInstance().getCurrentTime() - consignment.getCreationTick() >= consignment.getDaysToExpire());
     }
 
     @Override
     public int getHumidity() {
         return humidity;
     }
-
+    @Override
     public int getVentilation() {
         return ventilation;
     }
+    @Override
     public int getTemperature() {
         return temperature;
     }
-
-    public int getExpirationTimeDiffer() {
-        return expirationTimeDiffer;
-    }
-
+    @Override
+    public int getExpirationTimeDiffer() { return expirationTimeDiffer; }
+    @Override
     public StorageType getStorageType() {
         return storageType;
     }

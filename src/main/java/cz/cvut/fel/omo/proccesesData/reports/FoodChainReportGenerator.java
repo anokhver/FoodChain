@@ -96,7 +96,7 @@ public class FoodChainReportGenerator implements ReportGenerator
                 }
 
             }
-
+            writer.flush(); // Manually flush the buffer
         }
         catch (IOException e)
         {

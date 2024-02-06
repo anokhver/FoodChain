@@ -1,6 +1,7 @@
 package cz.cvut.fel.omo.proccesesData.certificates;
 
 import cz.cvut.fel.omo.parties.interfaces.PartyType;
+import cz.cvut.fel.omo.proccesesData.recordsOfInfo.ConsignmentInfo;
 
 import java.io.FileWriter;
 import java.io.IOException;

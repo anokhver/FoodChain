@@ -5,7 +5,7 @@ import cz.cvut.fel.omo.parties.Seller;
 import cz.cvut.fel.omo.parties.interfaces.Party;
 import cz.cvut.fel.omo.parties.processing.Processor;
 import cz.cvut.fel.omo.parties.producing.Producer;
-import cz.cvut.fel.omo.proccesesData.certificates.StorageInfo;
+import cz.cvut.fel.omo.proccesesData.recordsOfInfo.StorageInfo;
 
 import java.io.FileWriter;
 import java.io.IOException;
@@ -18,7 +18,7 @@ public class PartiesReportGenerator implements ReportGenerator
 {
 
     private final List<Party> parties;
-    private String filepath = "reports/PartyReport";
+    private final String filepath = "reports/PartyReport.txt";
 
     public PartiesReportGenerator(List<Party> parties)
     {
@@ -48,6 +48,7 @@ public class PartiesReportGenerator implements ReportGenerator
                 }
 
                 writer.write("=====================================\n");
+                writer.flush(); // Manually flush the buffer
 
             }
         } catch (IOException e) {

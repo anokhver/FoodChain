@@ -10,7 +10,7 @@ import java.util.Map;
 public class SecurityReportGenerator implements ReportGenerator
 {
 
-    private String filepath = "reports/SecurityReport.txt";
+    private final String filepath = "reports/SecurityReport.txt";
     @Override
     public void generateReport()
     {
@@ -21,6 +21,7 @@ public class SecurityReportGenerator implements ReportGenerator
            {
                writer.write("Party ID: " + entry.getKey() + " , attempts count: " + entry.getValue() + "\n");
            }
+           writer.flush(); // Manually flush the buffer
         } catch (IOException e)
         {
             e.printStackTrace();
@@ -32,15 +33,7 @@ public class SecurityReportGenerator implements ReportGenerator
     public void reportPartyDoubleSpendingAttempt(Party party)
     {
         String partyId = party.getId();
-        Integer attempts = doubleSpendingMap.get(partyId);
-        if (attempts == null)
-        {
-            doubleSpendingMap.put(partyId, 1);
-        }
-        else
-        {
-            doubleSpendingMap.put(partyId, attempts+1);
-        }
+        doubleSpendingMap.merge(partyId, 1, Integer::sum);
 
     }
 }
