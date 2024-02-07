@@ -1,0 +1,632 @@
+@startuml
+
+!theme plain
+left to right direction
+skinparam linetype ortho
+
+package "Communication" {
+
+    class TimeManagerObservable {
+       observers: List<Observer>
+
+      + removeObserver(Observer): void
+      + notifyObservers(Object, MessageType, Object): void
+      + addObserver(Observer): void
+    }
+
+  interface Observable << interface >> {
+    + addObserver(Observer): void
+    + notifyObservers(Object, MessageType, Object): void
+    + removeObserver(Observer): void
+  }
+
+  interface Observer << interface >> {
+    + OnNotified(Object, MessageType, Object): void
+    + getPriotiry(): int
+  }
+
+  class SimpleObservable {
+     - observers: List<Observer>
+
+
+    + addObserver(Observer): void
+    + notifyObservers(Object, MessageType, Object): void
+    + removeObserver(Observer): void
+  }
+}
+
+
+package "Parties" {
+
+    class BasicReceiver {
+      + receiveRequest(Request): TransactionReceiveResult
+    }
+    class BasicSender {
+      + sendRequest(Request): Transaction
+    }
+
+    class Consumer {
+      + sendRequest(Request): Transaction
+      - generateRequest(): void
+      - earnMoney(): void
+      + OnNotified(Object, MessageType, Object): void
+       priotiry: int
+    }
+
+
+    class Party {
+      # priceDifference: int
+      # partyType: PartyType
+      - id: String
+      # storage: Storage
+      # money: int
+      + canAccept(PartyType): Boolean
+      # addCertificate(Certificate, Consignment): void
+      + createRegularCertificate(String, Consignment): void
+      + receiveProduct(Product): void
+      + giveProduct(Product): void
+      + unreserveMoney(int): void
+      + generatePartyInfo(): PartyInfo
+      - loadJsonConfig(String): JSONObject
+      + createSplitCertificate(String, Consignment, Consignment): void
+      + reserveMoney(int): void
+      # signCertificate(Certificate): void
+      - loadAllowedPartyTypes(JSONObject): EnumSet<PartyType>
+       storage: Storage
+       partyType: PartyType
+       priceDifference: int
+       id: String
+       money: int
+    }
+
+    class Seller {
+      + manageRequest(Request): Transaction
+      + sendRequest(Request): Transaction
+    }
+
+    class Producer
+    class Processor
+    class Seller
+}
+
+
+
+interface AbstractPartyFactory << interface >> {
+  + createConsumer(): Consumer
+  + createProcessor(): Processor
+  + createProducer(): Producer
+  + createSeller(): Seller
+}
+class AbstractStorageStrategy {
+  # expirationTimeDiffer: int
+  # ventilation: int
+  # temperature: int
+  # storageType: StorageType
+  # humidity: int
+  - loadJsonConfig(String, StorageType): JSONObject
+  + adjustExpirationDate(Consignment): void
+   storageType: StorageType
+   ventilation: int
+   expirationTimeDiffer: int
+   temperature: int
+   humidity: int
+}
+class AcceptIfPossibleStrategy {
+  + decide(Request, Storage): boolean
+}
+
+class Certificate {
+  # issuerId: String
+  # partyType: PartyType
+  # printBasicCertificateInfo(FileWriter): void
+  + printCertificate(FileWriter): void
+   partyType: PartyType
+   issuerId: String
+}
+class CertificateProccesing {
+  - timeToProcess: Integer
+  + printCertificate(FileWriter): void
+   timeToProcess: Integer
+   previousConsigmentInfo: ConsignmentInfo
+   proccessedConsigmentInfo: ConsignmentInfo
+}
+class CertificateRegular {
+  - storageInfo: StorageInfo
+  + printCertificate(FileWriter): void
+   productInfo: ConsignmentInfo
+   storageInfo: StorageInfo
+}
+class CertificateSplit {
+  + printCertificate(FileWriter): void
+   newConsigmentInfo_parent: ConsignmentInfo
+   newConsigmentInfo_child: ConsignmentInfo
+   originalConsigmentInfo: ConsignmentInfo
+}
+class Channel {
+  # lastTransaction: Transaction
+  + createTransaction(TransactionInvolvedParties, TransactionData, boolean): Transaction
+  + receiveRequest(Request): Transaction
+  + OnNotified(Object, MessageType, Object): void
+  + removeListener(RequestManager): void
+  + addListener(RequestManager): void
+   priotiry: int
+   lastTransaction: Transaction
+}
+class ChannelManager {
+  - instance: ChannelManager
+  + getChannelOfType(ChannelType): Channel
+   instance: ChannelManager
+   allChannelTypes: Set<ChannelType>
+}
+enum ChannelType << enumeration >> {
+  + values(): ChannelType[]
+  + valueOf(String): ChannelType
+}
+class Consignment {
+  - id: String
+  - creationTick: int
+  - reserved: boolean
+  - daysToExpire: int
+  - certificates: List<Certificate>
+  + split(int): Consignment
+  + addCertificate(CustomPublicKey, Certificate): void
+  + changeExpirationDate(int): void
+  + copyConsignment(Consignment): Consignment
+  + generateConsignmentInfo(): ConsignmentInfo
+  + printAllCertificates(): void
+  + getSpecificCertificate(PartyType): Certificate
+  + printSpecificCertificate(PartyType): void
+  + reserve(): void
+   channelType: ChannelType
+   certificates: List<Certificate>
+   reserved: boolean
+   id: String
+   daysToExpire: int
+   creationTick: int
+}
+entity ConsignmentInfo << record >> {
+  - productType: ProductType
+  + geDayToExpire(): int
+  + productId(): String
+  + printProductInfo(FileWriter): void
+  + printBasicProductInfo(FileWriter): void
+  + creationDate(): int
+  + quantity(): int
+  + daysToExpire(): int
+  + productType(): ProductType
+   expirationDate: int
+   productType: ProductType
+}
+
+class CustomPublicKey
+interface DecisionStrategy << interface >> {
+  + decide(Request, Storage): boolean
+}
+class FoodChainReportGenerator {
+  + generateReport(): void
+  - genForProcessorReg(CertificateRegular, FileWriter): void
+  - generateForSplitter(CertificateSplit, FileWriter): void
+  + generateReportFromConsignment(Consignment): void
+  - genForProducerReg(CertificateRegular, FileWriter): void
+  - genForSellerReg(CertificateRegular, FileWriter): void
+  - genForProcessorProc(CertificateProccesing, FileWriter): void
+  - genForConsumerReg(CertificateRegular, FileWriter): void
+  + generateReportFromId(String): void
+}
+class LongTermStorageStrategy
+class MilkProcessor
+class MilkProcessorCreator {
+  + createProcessor(): Processor
+}
+class MilkProducer
+class MilkProducerCreator {
+  + createProducer(): Producer
+}
+class MoneyChannel {
+  + createTransaction(TransactionInvolvedParties, TransactionData, boolean): Transaction
+  + OnNotified(Object, MessageType, Object): void
+}
+class NormalAbstractFactory {
+  + createProducer(): Producer
+  + createSeller(): Seller
+  + createConsumer(): Consumer
+  + createProcessor(): Processor
+}
+
+class PartiesReportGenerator {
+  - generateSeller(FileWriter, Seller): void
+  - generateProcessor(FileWriter, Processor): void
+  - generateProducer(FileWriter, Producer): void
+  - generateConsumer(FileWriter, Consumer): void
+  + generateReport(): void
+}
+entity PartyInfo << record >> {
+  + money(): int
+  + consignments(): List<Consignment>
+  + partyType(): PartyType
+  + margin(): int
+  + storageType(): StorageType
+}
+enum PartyType << enumeration >> {
+  + toString(): String
+  + valueOf(String): PartyType
+  + values(): PartyType[]
+}
+class PorkProducer
+class PorkProducerCreator {
+  + createProducer(): Producer
+}
+entity ProcessingInfo << record >> {
+  + daysToExpire(): int
+  + initialProduct(): ProductType
+  + resultingProduct(): ProductType
+}
+interface ProcessingStrategy << interface >> {
+  + process(Consignment, ProcessingInfo): Consignment
+}
+class ProcessingStrategyImpl {
+  + process(Consignment, ProcessingInfo): Consignment
+}
+class Processor {
+  - processingDuration: int
+  # processingInfo: ProcessingInfo
+  + manageRequest(Request): Transaction
+  - process(): void
+  - createCertificateProccesing(Consignment, Consignment): void
+  + sendRequest(Request): Transaction
+  + OnNotified(Object, MessageType, Object): void
+  - buyInitialProduct(): void
+   processingDuration: int
+   priotiry: int
+   initialProductType: ProductType
+   processingInfo: ProcessingInfo
+}
+class ProcessorCreatorImpl {
+  # createProcessor(ProductType): Processor
+}
+interface ProcessorFactoryMethod << interface >> {
+  + createProcessor(): Processor
+}
+class Producer {
+  # productionInfo: ProductionInfo
+  + manageRequest(Request): Transaction
+  - produce(): void
+  + OnNotified(Object, MessageType, Object): void
+   producedProductType: ProductType
+   priotiry: int
+   productionInfo: ProductionInfo
+}
+class ProducerCreatorImpl {
+  # createProducer(ProductType): Producer
+}
+interface ProducerFactoryMethod << interface >> {
+  + createProducer(): Producer
+}
+class Product {
+  # productType: ProductType
+  # quantity: int
+   productType: ProductType
+   quantity: int
+}
+enum ProductType << enumeration >> {
+  - channelType: ChannelType
+  + toString(): String
+  + valueOf(String): ProductType
+  + values(): ProductType[]
+   channelType: ChannelType
+}
+entity ProductionInfo << record >> {
+  + productionTime(): int
+  + daysToExpire(): int
+  + productType(): ProductType
+  + quantity(): int
+}
+interface ProductionStrategy << interface >> {
+  + produce(Storage, ProductionInfo): Optional<Consignment>
+}
+class ProductionStrategyImpl {
+  + produce(Storage, ProductionInfo): Optional<Consignment>
+}
+interface ReportGenerator << interface >> {
+  + generateReport(): void
+}
+entity Request << record >> {
+  + productType(): ProductType
+  + sender(): Party
+  + quantity(): int
+  + price(): int
+}
+interface RequestManager << interface >> {
+  + manageRequest(Request): Transaction
+}
+interface RequestReceiver << interface >> {
+  + receiveRequest(Request): TransactionReceiveResult
+}
+interface RequestSender << interface >> {
+  + sendRequest(Request): Transaction
+}
+class SecurityReportGenerator {
+  + generateReport(): void
+  + reportPartyDoubleSpendingAttempt(Party): void
+}
+
+class ShortTermStorageStrategy
+class Signable {
+  - timestampCreation: int
+  - isSigned: boolean
+  - signature: CustomPublicKey
+  - timestampSignature: int
+  + getSigned(CustomPublicKey, int): void
+   isSigned: boolean
+   timestampCreation: int
+   signature: CustomPublicKey
+   timestampSignature: int
+}
+class SimpleObservable {
+  + addObserver(Observer): void
+  + notifyObservers(Object, MessageType, Object): void
+  + removeObserver(Observer): void
+}
+class Storage {
+  - id: String
+  - trowAwayExpired(List<Consignment>): void
+  + getSuitableConsignment(ProductType, int): Consignment
+  + addConsignment(Consignment): void
+  + removeConsignment(Consignment): void
+  + OnNotified(Object, MessageType, Object): void
+  + generateStorageInfo(): StorageInfo
+   priotiry: int
+   storageType: StorageType
+   allConsignments: List<Consignment>
+   id: String
+}
+entity StorageInfo << record >> {
+  + printStorageInfo(FileWriter): void
+  + ventilation(): int
+  + storageId(): String
+  + storageType(): StorageType
+  + temperature(): int
+  + humidity(): int
+}
+class StorageReportGenerator {
+  + generateReport(): void
+}
+interface StorageStrategy << interface >> {
+  + adjustExpirationDate(Consignment): void
+   storageType: StorageType
+   ventilation: int
+   expirationTimeDiffer: int
+   temperature: int
+   humidity: int
+}
+enum StorageType << enumeration >> {
+  + toString(): String
+  + valueOf(String): StorageType
+  + values(): StorageType[]
+}
+class TimeManager {
+  - instance: TimeManager
+  + addObserver(Observer): void
+  + removeObserver(Observer): void
+  + notifyObservers(Object, MessageType, Object): void
+  + cancel(): void
+  - tick(): void
+   currentTime: int
+   instance: TimeManager
+}
+
+class TomatoProcessor
+class TomatoProcessorCreator {
+  + createProcessor(): Processor
+}
+class TomatoProducer
+class TomatoProducerCreator {
+  + createProducer(): Producer
+}
+class Transaction {
+  - involvedParties: TransactionInvolvedParties
+  - startTime: Integer
+  - id: String
+  - previousTransaction: Transaction
+  - data: TransactionData
+  - endTime: Integer
+  + removeObserver(Observer): void
+  + addObserver(Observer): void
+  - startExecution(): void
+  - progressTransaction(): void
+  + OnNotified(Object, MessageType, Object): void
+  + notifyObservers(Object, MessageType, Object): void
+  - endTransaction(): void
+   previousTransaction: Transaction
+   endTime: Integer?
+   priotiry: int
+   startTime: Integer?
+   data: TransactionData
+   id: String
+   involvedParties: TransactionInvolvedParties
+}
+entity TransactionData << record >> {
+  + price(): Integer
+  + product(): Product
+}
+entity TransactionInvolvedParties << record >> {
+  + sender(): Party
+  + receiver(): Party
+}
+class TransactionReceiveResult {
+  - transaction: Transaction
+  + createAcceptedTransactionResult(Transaction): TransactionReceiveResult
+  + isAccepted(): Boolean
+  + canBeFulfilled(): Boolean
+  + createDeclinedTransaction(): TransactionReceiveResult
+  + createImpossibleTransactionResult(): TransactionReceiveResult
+  + isDeclined(): Boolean
+   transaction: Transaction
+}
+class TransactionReportGenerator {
+  - collectTransactionsInformation(): void
+  - writeStepSummaryToFile(String, TransactionReportStepSummary, int): void
+  + OnNotified(Object, MessageType, Object): void
+  - clearFile(String): void
+  + generateReport(): void
+   priotiry: int
+}
+class TransactionReportStepSummary {
+  - idToDataMap: Map<String, PartyInfo>
+  - startedTransactions: List<Transaction>
+  - endedTransactions: List<Transaction>
+  + addEndedTransaction(Transaction): void
+  + addPartyInfo(String, PartyInfo): void
+  + addStartedTransaction(Transaction): void
+   startedTransactions: List<Transaction>
+   idToDataMap: Map<String, PartyInfo>
+   endedTransactions: List<Transaction>
+}
+enum TransactionState << enumeration >> {
+  + values(): TransactionState[]
+  + valueOf(String): TransactionState
+}
+enum TransactionStatus << enumeration >> {
+  + values(): TransactionStatus[]
+  + valueOf(String): TransactionStatus
+}
+class WheatProcessor
+class WheatProcessorCreator {
+  + createProcessor(): Processor
+}
+class WheatProducer
+class WheatProducerCreator {
+  + createProducer(): Producer
+}
+
+AbstractStorageStrategy       -[#008200,dashed]-^  StorageStrategy              
+AbstractStorageStrategy      "1" *-[#595959,plain]-> "storageType\n1" StorageType                  
+AcceptIfPossibleStrategy      -[#008200,dashed]-^  DecisionStrategy             
+BasicReceiver                "1" *-[#595959,plain]-> "decisionStrategy\n1" DecisionStrategy             
+BasicReceiver                "1" *-[#595959,plain]-> "owner\n1" Party                        
+BasicReceiver                 -[#008200,dashed]-^  RequestReceiver              
+BasicSender                   -[#008200,dashed]-^  RequestSender                
+Certificate                  "1" *-[#595959,plain]-> "partyType\n1" PartyType                    
+Certificate                   -[#000082,plain]-^  Signable                     
+CertificateProccesing         -[#000082,plain]-^  Certificate                  
+CertificateProccesing        "1" *-[#595959,plain]-> "previousConsignmentInfo\n1" ConsignmentInfo              
+CertificateRegular            -[#000082,plain]-^  Certificate                  
+CertificateRegular           "1" *-[#595959,plain]-> "consignmentInfo\n1" ConsignmentInfo              
+CertificateRegular           "1" *-[#595959,plain]-> "storageInfo\n1" StorageInfo                  
+CertificateSplit              -[#000082,plain]-^  Certificate                  
+CertificateSplit             "1" *-[#595959,plain]-> "originalConsignmentInfo\n1" ConsignmentInfo              
+Channel                      "1" *-[#595959,plain]-> "channelType\n1" ChannelType                  
+Channel                       -[#008200,dashed]-^  Observer                     
+Channel                      "1" *-[#595959,plain]-> "listeners\n*" RequestManager               
+Channel                      "1" *-[#595959,plain]-> "lastTransaction\n1" Transaction                  
+ChannelManager               "1" *-[#595959,plain]-> "typeChannelHashMap\n*" Channel                      
+ChannelManager               "1" *-[#595959,plain]-> "typeChannelHashMap\n*" ChannelType                  
+Consignment                  "1" *-[#595959,plain]-> "certificates\n*" Certificate                  
+Consignment                   -[#000082,plain]-^  Product                      
+Consumer                      -[#008200,dashed]-^  Observer                     
+Consumer                      -[#000082,plain]-^  Party                        
+Consumer                      -[#008200,dashed]-^  RequestSender                
+Consumer                     "1" *-[#595959,plain]-> "sender\n1" RequestSender                
+FoodChainReportGenerator     "1" *-[#595959,plain]-> "parties\n*" Party                        
+FoodChainReportGenerator      -[#008200,dashed]-^  ReportGenerator              
+LongTermStorageStrategy       -[#000082,plain]-^  AbstractStorageStrategy      
+MilkProcessor                 -[#000082,plain]-^  Processor                    
+MilkProcessorCreator          -[#000082,plain]-^  ProcessorCreatorImpl         
+MilkProcessorCreator          -[#008200,dashed]-^  ProcessorFactoryMethod       
+MilkProducer                  -[#000082,plain]-^  Producer                     
+MilkProducerCreator           -[#000082,plain]-^  ProducerCreatorImpl          
+MilkProducerCreator           -[#008200,dashed]-^  ProducerFactoryMethod        
+MoneyChannel                  -[#000082,plain]-^  Channel                      
+NormalAbstractFactory         -[#008200,dashed]-^  AbstractPartyFactory         
+NormalAbstractFactory        "1" *-[#595959,plain]-> "decisionStrategy\n1" DecisionStrategy             
+NormalAbstractFactory        "1" *-[#595959,plain]-> "allParties\n*" Party
+NormalAbstractFactory        "1" *-[#595959,plain]-> "processorCreators\n*" ProcessorFactoryMethod       
+NormalAbstractFactory        "1" *-[#595959,plain]-> "producerCreators\n*" ProducerFactoryMethod        
+NormalAbstractFactory        "1" *-[#595959,plain]-> "securityReportGenerator\n1" SecurityReportGenerator      
+PartiesReportGenerator       "1" *-[#595959,plain]-> "parties\n*" Party                        
+PartiesReportGenerator        -[#008200,dashed]-^  ReportGenerator              
+Party                        "1" *-[#595959,plain]-> "publicKey\n1" CustomPublicKey              
+Party                        "1" *-[#595959,plain]-> "partyType\n1" PartyType                    
+Party                        "1" *-[#595959,plain]-> "storage\n1" Storage                      
+PartyInfo                    "1" *-[#595959,plain]-> "consignments\n*" Consignment                  
+PorkProducer                  -[#000082,plain]-^  Producer                     
+PorkProducerCreator           -[#000082,plain]-^  ProducerCreatorImpl          
+PorkProducerCreator           -[#008200,dashed]-^  ProducerFactoryMethod        
+ProcessingInfo               "1" *-[#595959,plain]-> "initialProduct\n1" ProductType                  
+ProcessingStrategyImpl        -[#008200,dashed]-^  ProcessingStrategy           
+Processor                     -[#008200,dashed]-^  Observer                     
+Processor                     -[#000082,plain]-^  Party                        
+Processor                    "1" *-[#595959,plain]-> "processingInfo\n1" ProcessingInfo               
+Processor                    "1" *-[#595959,plain]-> "processingStrategy\n1" ProcessingStrategy           
+Processor                     -[#008200,dashed]-^  RequestManager               
+Processor                    "1" *-[#595959,plain]-> "receiver\n1" RequestReceiver              
+Processor                    "1" *-[#595959,plain]-> "sender\n1" RequestSender                
+Processor                     -[#008200,dashed]-^  RequestSender                
+ProcessorCreatorImpl         "1" *-[#595959,plain]-> "decisionStrategy\n1" DecisionStrategy             
+ProcessorCreatorImpl         "1" *-[#595959,plain]-> "processingStrategy\n1" ProcessingStrategy           
+ProcessorCreatorImpl         "1" *-[#595959,plain]-> "securityReportGenerator\n1" SecurityReportGenerator      
+ProcessorCreatorImpl         "1" *-[#595959,plain]-> "storageStrategy\n1" StorageStrategy              
+Producer                      -[#008200,dashed]-^  Observer                     
+Producer                      -[#000082,plain]-^  Party                        
+Producer                     "1" *-[#595959,plain]-> "productionInfo\n1" ProductionInfo               
+Producer                     "1" *-[#595959,plain]-> "productionStrategy\n1" ProductionStrategy           
+Producer                      -[#008200,dashed]-^  RequestManager               
+Producer                     "1" *-[#595959,plain]-> "receiver\n1" RequestReceiver              
+ProducerCreatorImpl          "1" *-[#595959,plain]-> "decisionStrategy\n1" DecisionStrategy             
+ProducerCreatorImpl          "1" *-[#595959,plain]-> "productionStrategy\n1" ProductionStrategy           
+ProducerCreatorImpl          "1" *-[#595959,plain]-> "securityReportGenerator\n1" SecurityReportGenerator      
+ProducerCreatorImpl          "1" *-[#595959,plain]-> "storageStrategy\n1" StorageStrategy              
+Product                      "1" *-[#595959,plain]-> "productType\n1" ProductType                  
+ProductType                  "1" *-[#595959,plain]-> "channelType\n1" ChannelType                  
+ProductionStrategyImpl        -[#008200,dashed]-^  ProductionStrategy           
+Request                      "1" *-[#595959,plain]-> "sender\n1" Party                        
+SecurityReportGenerator       -[#008200,dashed]-^  ReportGenerator              
+Seller                        -[#000082,plain]-^  Party                        
+Seller                        -[#008200,dashed]-^  RequestManager               
+Seller                       "1" *-[#595959,plain]-> "receiver\n1" RequestReceiver              
+Seller                       "1" *-[#595959,plain]-> "sender\n1" RequestSender                
+Seller                        -[#008200,dashed]-^  RequestSender                
+ShortTermStorageStrategy      -[#000082,plain]-^  AbstractStorageStrategy      
+Signable                     "1" *-[#595959,plain]-> "signature\n1" CustomPublicKey              
+SimpleObservable              -[#008200,dashed]-^  Observable                   
+SimpleObservable             "1" *-[#595959,plain]-> "observers\n*" Observer                     
+Storage                      "1" *-[#595959,plain]-> "consignments\n*" Consignment                  
+Storage                       -[#008200,dashed]-^  Observer                     
+Storage                      "1" *-[#595959,plain]-> "owner\n1" Party                        
+Storage                      "1" *-[#595959,plain]-> "securityReportGenerator\n1" SecurityReportGenerator      
+Storage                      "1" *-[#595959,plain]-> "storageStrategy\n1" StorageStrategy              
+StorageReportGenerator       "1" *-[#595959,plain]-> "parties\n*" Party                        
+StorageReportGenerator        -[#008200,dashed]-^  ReportGenerator              
+TimeManager                  "1" *-[#595959,plain]-> "observable\n1" Observable                   
+TimeManager                   -[#008200,dashed]-^  Observable                   
+TimeManagerObservable         -[#008200,dashed]-^  Observable                   
+TimeManagerObservable        "1" *-[#595959,plain]-> "observers\n*" Observer                     
+TomatoProcessor               -[#000082,plain]-^  Processor                    
+TomatoProcessorCreator        -[#000082,plain]-^  ProcessorCreatorImpl         
+TomatoProcessorCreator        -[#008200,dashed]-^  ProcessorFactoryMethod       
+TomatoProducer                -[#000082,plain]-^  Producer                     
+TomatoProducerCreator         -[#000082,plain]-^  ProducerCreatorImpl          
+TomatoProducerCreator         -[#008200,dashed]-^  ProducerFactoryMethod        
+Transaction                  "1" *-[#595959,plain]-> "observable\n1" Observable                   
+Transaction                   -[#008200,dashed]-^  Observable                   
+Transaction                   -[#008200,dashed]-^  Observer                     
+Transaction                  "1" *-[#595959,plain]-> "data\n1" TransactionData              
+Transaction                  "1" *-[#595959,plain]-> "involvedParties\n1" TransactionInvolvedParties   
+Transaction                  "1" *-[#595959,plain]-> "state\n1" TransactionState             
+TransactionData              "1" *-[#595959,plain]-> "product\n1" Product                      
+TransactionInvolvedParties   "1" *-[#595959,plain]-> "sender\n1" Party                        
+TransactionReceiveResult     "1" *-[#595959,plain]-> "transaction\n1" Transaction                  
+TransactionReceiveResult     "1" *-[#595959,plain]-> "state\n1" TransactionStatus            
+TransactionReportGenerator    -[#008200,dashed]-^  Observer                     
+TransactionReportGenerator   "1" *-[#595959,plain]-> "parties\n*" Party                        
+TransactionReportGenerator    -[#008200,dashed]-^  ReportGenerator              
+TransactionReportGenerator   "1" *-[#595959,plain]-> "data\n*" TransactionReportStepSummary 
+TransactionReportStepSummary "1" *-[#595959,plain]-> "idToDataMap\n*" PartyInfo                    
+TransactionReportStepSummary "1" *-[#595959,plain]-> "startedTransactions\n*" Transaction                  
+WheatProcessor                -[#000082,plain]-^  Processor                    
+WheatProcessorCreator         -[#000082,plain]-^  ProcessorCreatorImpl         
+WheatProcessorCreator         -[#008200,dashed]-^  ProcessorFactoryMethod       
+WheatProducer                 -[#000082,plain]-^  Producer                     
+WheatProducerCreator          -[#000082,plain]-^  ProducerCreatorImpl          
+WheatProducerCreator          -[#008200,dashed]-^  ProducerFactoryMethod        
+@enduml

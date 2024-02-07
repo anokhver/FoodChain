@@ -7,7 +7,7 @@ import java.util.List;
 
 public class TimeManagerObservable implements Observable
 {
-    List<Observer> observers = new ArrayList<>();
+    private List<Observer> observers = new ArrayList<>();
 
     @Override
     public void addObserver(Observer observer)

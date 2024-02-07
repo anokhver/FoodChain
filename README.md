@@ -40,7 +40,7 @@ Stores classes for consignment and money. As they both can be send a a result of
 Stores classes for creating different producers and processors.
 
 ## UML
-![UML](./UML.png)
+![UML](./diagram.plantuml)
 
 will be added
 

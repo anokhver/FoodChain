@@ -8,6 +8,6 @@ package cz.cvut.fel.omo.statisticData.reports;
  */
 public interface ReportGenerator
 {
-    public void generateReport();
+    void generateReport();
 
 }
