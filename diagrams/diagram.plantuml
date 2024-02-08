@@ -2,9 +2,18 @@
 
 !theme plain
 left to right direction
+skinparam packageStyle rectangle
 skinparam linetype ortho
+skinparam nodesep 200
+skinparam ranksep 400
 
 package "Communication" {
+
+    class SimpleObservable {
+      + addObserver(Observer): void
+      + notifyObservers(Object, MessageType, Object): void
+      + removeObserver(Observer): void
+    }
 
     class TimeManagerObservable {
        observers: List<Observer>
@@ -37,6 +46,29 @@ package "Communication" {
 
 
 package "Parties" {
+
+    interface ProductionStrategy << interface >> {
+      + produce(Storage, ProductionInfo): Optional<Consignment>
+    }
+
+    class ProductionStrategyImpl {
+      + produce(Storage, ProductionInfo): Optional<Consignment>
+    }
+
+    entity ProductionInfo << record >> {
+      + productionTime(): int
+      + daysToExpire(): int
+      + productType(): ProductType
+      + quantity(): int
+    }
+
+    class AcceptIfPossibleStrategy {
+      + decide(Request, Storage): boolean
+    }
+
+    interface DecisionStrategy << interface >> {
+      + decide(Request, Storage): boolean
+    }
 
     class BasicReceiver {
       + receiveRequest(Request): TransactionReceiveResult
@@ -79,331 +111,468 @@ package "Parties" {
        money: int
     }
 
+    enum PartyType << enumeration >> {
+      + toString(): String
+      + valueOf(String): PartyType
+      + values(): PartyType[]
+    }
+
     class Seller {
       + manageRequest(Request): Transaction
       + sendRequest(Request): Transaction
     }
 
-    class Producer
-    class Processor
-    class Seller
+    class PorkProducer
+    class PorkProducerCreator {
+      + createProducer(): Producer
+    }
+
+    class MilkProducer
+    class MilkProducerCreator {
+      + createProducer(): Producer
+    }
+
+    class Producer {
+      # productionInfo: ProductionInfo
+      + manageRequest(Request): Transaction
+      - produce(): void
+      + OnNotified(Object, MessageType, Object): void
+       producedProductType: ProductType
+       priotiry: int
+       productionInfo: ProductionInfo
+    }
+
+    class MilkProcessor
+    class MilkProcessorCreator {
+      + createProcessor(): Processor
+    }
+
+
+    class Processor {
+      - processingDuration: int
+      # processingInfo: ProcessingInfo
+      + manageRequest(Request): Transaction
+      - process(): void
+      - createCertificateProccesing(Consignment, Consignment): void
+      + sendRequest(Request): Transaction
+      + OnNotified(Object, MessageType, Object): void
+      - buyInitialProduct(): void
+       processingDuration: int
+       priotiry: int
+       initialProductType: ProductType
+       processingInfo: ProcessingInfo
+    }
+
+
+    class NormalAbstractFactory {
+      + createProducer(): Producer
+      + createSeller(): Seller
+      + createConsumer(): Consumer
+      + createProcessor(): Processor
+    }
+
+    class WheatProcessor
+
+    class WheatProcessorCreator {
+      + createProcessor(): Processor
+    }
+
+    class WheatProducer
+
+    class WheatProducerCreator {
+      + createProducer(): Producer
+    }
+
+    interface RequestManager << interface >> {
+      + manageRequest(Request): Transaction
+    }
+    interface RequestReceiver << interface >> {
+      + receiveRequest(Request): TransactionReceiveResult
+    }
+
+    interface RequestSender << interface >> {
+      + sendRequest(Request): Transaction
+    }
+
+    entity ProcessingInfo << record >> {
+      + daysToExpire(): int
+      + initialProduct(): ProductType
+      + resultingProduct(): ProductType
+    }
+
+    interface ProcessingStrategy << interface >> {
+      + process(Consignment, ProcessingInfo): Consignment
+    }
+
+    class ProcessingStrategyImpl {
+      + process(Consignment, ProcessingInfo): Consignment
+    }
+
+    class TomatoProcessor
+
+    class TomatoProcessorCreator {
+      + createProcessor(): Processor
+    }
+
+    class TomatoProducer
+
+    class TomatoProducerCreator {
+      + createProducer(): Producer
+    }
+
+}
+
+package "Factories"
+{
+    interface AbstractPartyFactory << interface >> {
+      + createConsumer(): Consumer
+      + createProcessor(): Processor
+      + createProducer(): Producer
+      + createSeller(): Seller
+    }
+
+    interface ProcessorFactoryMethod << interface >> {
+      + createProcessor(): Processor
+    }
+
+
+    class ProcessorCreatorImpl {
+      # createProcessor(ProductType): Processor
+    }
+
+    class ProducerCreatorImpl {
+      # createProducer(ProductType): Producer
+    }
+
+    interface ProducerFactoryMethod << interface >> {
+      + createProducer(): Producer
+    }
+
+}
+
+
+package "StatisticData"
+{
+    class StorageReportGenerator {
+      + generateReport(): void
+    }
+
+    entity StorageInfo << record >> {
+      + printStorageInfo(FileWriter): void
+      + ventilation(): int
+      + storageId(): String
+      + storageType(): StorageType
+      + temperature(): int
+      + humidity(): int
+    }
+
+    class Signable {
+      - timestampCreation: int
+      - isSigned: boolean
+      - signature: CustomPublicKey
+      - timestampSignature: int
+      + getSigned(CustomPublicKey, int): void
+       isSigned: boolean
+       timestampCreation: int
+       signature: CustomPublicKey
+       timestampSignature: int
+    }
+
+    class SecurityReportGenerator {
+      + generateReport(): void
+      + reportPartyDoubleSpendingAttempt(Party): void
+    }
+
+    entity ConsignmentInfo << record >> {
+      - productType: ProductType
+      + geDayToExpire(): int
+      + productId(): String
+      + printProductInfo(FileWriter): void
+      + printBasicProductInfo(FileWriter): void
+      + creationDate(): int
+      + quantity(): int
+      + daysToExpire(): int
+      + productType(): ProductType
+       expirationDate: int
+       productType: ProductType
+    }
+
+    class Certificate {
+      # issuerId: String
+      # partyType: PartyType
+      # printBasicCertificateInfo(FileWriter): void
+      + printCertificate(FileWriter): void
+       partyType: PartyType
+       issuerId: String
+    }
+
+    class CertificateProccesing {
+      - timeToProcess: Integer
+      + printCertificate(FileWriter): void
+       timeToProcess: Integer
+       previousConsigmentInfo: ConsignmentInfo
+       proccessedConsigmentInfo: ConsignmentInfo
+    }
+    class CertificateRegular {
+      - storageInfo: StorageInfo
+      + printCertificate(FileWriter): void
+       productInfo: ConsignmentInfo
+       storageInfo: StorageInfo
+    }
+    class CertificateSplit {
+      + printCertificate(FileWriter): void
+       newConsigmentInfo_parent: ConsignmentInfo
+       newConsigmentInfo_child: ConsignmentInfo
+       originalConsigmentInfo: ConsignmentInfo
+    }
+
+    class CustomPublicKey
+
+    class FoodChainReportGenerator {
+      + generateReport(): void
+      - genForProcessorReg(CertificateRegular, FileWriter): void
+      - generateForSplitter(CertificateSplit, FileWriter): void
+      + generateReportFromConsignment(Consignment): void
+      - genForProducerReg(CertificateRegular, FileWriter): void
+      - genForSellerReg(CertificateRegular, FileWriter): void
+      - genForProcessorProc(CertificateProccesing, FileWriter): void
+      - genForConsumerReg(CertificateRegular, FileWriter): void
+      + generateReportFromId(String): void
+    }
+
+    interface ReportGenerator << interface >> {
+      + generateReport(): void
+    }
+
+    class TransactionReportGenerator {
+      - collectTransactionsInformation(): void
+      - writeStepSummaryToFile(String, TransactionReportStepSummary, int): void
+      + OnNotified(Object, MessageType, Object): void
+      - clearFile(String): void
+      + generateReport(): void
+       priotiry: int
+    }
+    class TransactionReportStepSummary {
+      - idToDataMap: Map<String, PartyInfo>
+      - startedTransactions: List<Transaction>
+      - endedTransactions: List<Transaction>
+      + addEndedTransaction(Transac tion): void
+      + addPartyInfo(String, PartyInfo): void
+      + addStartedTransaction(Transaction): void
+       startedTransactions: List<Transaction>
+       idToDataMap: Map<String, PartyInfo>
+       endedTransactions: List<Transaction>
+    }
+
+
+    class PartiesReportGenerator {
+      - generateSeller(FileWriter, Seller): void
+      - generateProcessor(FileWriter, Processor): void
+      - generateProducer(FileWriter, Producer): void
+      - generateConsumer(FileWriter, Consumer): void
+      + generateReport(): void
+    }
+
+    entity PartyInfo << record >> {
+      + money(): int
+      + consignments(): List<Consignment>
+      + partyType(): PartyType
+      + margin(): int
+      + storageType(): StorageType
+    }
+
+}
+
+
+package "Sendable"
+{
+
+    class Consignment {
+      - id: String
+      - creationTick: int
+      - reserved: boolean
+      - daysToExpire: int
+      - certificates: List<Certificate>
+      + split(int): Consignment
+      + addCertificate(CustomPublicKey, Certificate): void
+      + changeExpirationDate(int): void
+      + copyConsignment(Consignment): Consignment
+      + generateConsignmentInfo(): ConsignmentInfo
+      + printAllCertificates(): void
+      + getSpecificCertificate(PartyType): Certificate
+      + printSpecificCertificate(PartyType): void
+      + reserve(): void
+       channelType: ChannelType
+       certificates: List<Certificate>
+       reserved: boolean
+       id: String
+       daysToExpire: int
+       creationTick: int
+    }
+
+    class Product {
+      # productType: ProductType
+      # quantity: int
+       productType: ProductType
+       quantity: int
+    }
+
+    enum ProductType << enumeration >> {
+      - channelType: ChannelType
+      + toString(): String
+      + valueOf(String): ProductType
+      + values(): ProductType[]
+       channelType: ChannelType
+    }
+}
+
+package "storage"
+{
+
+    class ShortTermStorageStrategy
+
+    interface StorageStrategy << interface >> {
+      + adjustExpirationDate(Consignment): void
+       storageType: StorageType
+       ventilation: int
+       expirationTimeDiffer: int
+       temperature: int
+       humidity: int
+    }
+    enum StorageType << enumeration >> {
+      + toString(): String
+      + valueOf(String): StorageType
+      + values(): StorageType[]
+    }
+
+    class AbstractStorageStrategy {
+      # expirationTimeDiffer: int
+      # ventilation: int
+      # temperature: int
+      # storageType: StorageType
+      # humidity: int
+      - loadJsonConfig(String, StorageType): JSONObject
+      + adjustExpirationDate(Consignment): void
+       storageType: StorageType
+       ventilation: int
+       expirationTimeDiffer: int
+       temperature: int
+       humidity: int
+    }
+
+    class LongTermStorageStrategy
+
+    class Storage {
+      - id: String
+      - trowAwayExpired(List<Consignment>): void
+      + getSuitableConsignment(ProductType, int): Consignment
+      + addConsignment(Consignment): void
+      + removeConsignment(Consignment): void
+      + OnNotified(Object, MessageType, Object): void
+      + generateStorageInfo(): StorageInfo
+       priotiry: int
+       storageType: StorageType
+       allConsignments: List<Consignment>
+       id: String
+    }
+
+}
+
+package "transactions"
+{
+
+    class Channel {
+      # lastTransaction: Transaction
+      + createTransaction(TransactionInvolvedParties, TransactionData, boolean): Transaction
+      + receiveRequest(Request): Transaction
+      + OnNotified(Object, MessageType, Object): void
+      + removeListener(RequestManager): void
+      + addListener(RequestManager): void
+       priotiry: int
+       lastTransaction: Transaction
+    }
+    class ChannelManager {
+      - instance: ChannelManager
+      + getChannelOfType(ChannelType): Channel
+       instance: ChannelManager
+       allChannelTypes: Set<ChannelType>
+    }
+    enum ChannelType << enumeration >> {
+      + values(): ChannelType[]
+      + valueOf(String): ChannelType
+    }
+
+    class MoneyChannel {
+      + createTransaction(TransactionInvolvedParties, TransactionData, boolean): Transaction
+      + OnNotified(Object, MessageType, Object): void
+    }
+
+
+    class Transaction {
+      - involvedParties: TransactionInvolvedParties
+      - startTime: Integer
+      - id: String
+      - previousTransaction: Transaction
+      - data: TransactionData
+      - endTime: Integer
+      + removeObserver(Observer): void
+      + addObserver(Observer): void
+      - startExecution(): void
+      - progressTransaction(): void
+      + OnNotified(Object, MessageType, Object): void
+      + notifyObservers(Object, MessageType, Object): void
+      - endTransaction(): void
+       previousTransaction: Transaction
+       endTime: Integer?
+       priotiry: int
+       startTime: Integer?
+       data: TransactionData
+       id: String
+       involvedParties: TransactionInvolvedParties
+    }
+
+    entity TransactionData << record >> {
+      + price(): Integer
+      + product(): Product
+    }
+
+    entity TransactionInvolvedParties << record >> {
+      + sender(): Party
+      + receiver(): Party
+    }
+
+    class TransactionReceiveResult {
+      - transaction: Transaction
+      + createAcceptedTransactionResult(Transaction): TransactionReceiveResult
+      + isAccepted(): Boolean
+      + canBeFulfilled(): Boolean
+      + createDeclinedTransaction(): TransactionReceiveResult
+      + createImpossibleTransactionResult(): TransactionReceiveResult
+      + isDeclined(): Boolean
+       transaction: Transaction
+    }
+
+    entity Request << record >> {
+      + productType(): ProductType
+      + sender(): Party
+      + quantity(): int
+      + price(): int
+    }
+
+   enum TransactionState << enumeration >> {
+      + values(): TransactionState[]
+      + valueOf(String): TransactionState
+    }
+
+    enum TransactionStatus << enumeration >> {
+      + values(): TransactionStatus[]
+      + valueOf(String): TransactionStatus
+    }
+
 }
 
 
 
-interface AbstractPartyFactory << interface >> {
-  + createConsumer(): Consumer
-  + createProcessor(): Processor
-  + createProducer(): Producer
-  + createSeller(): Seller
-}
-class AbstractStorageStrategy {
-  # expirationTimeDiffer: int
-  # ventilation: int
-  # temperature: int
-  # storageType: StorageType
-  # humidity: int
-  - loadJsonConfig(String, StorageType): JSONObject
-  + adjustExpirationDate(Consignment): void
-   storageType: StorageType
-   ventilation: int
-   expirationTimeDiffer: int
-   temperature: int
-   humidity: int
-}
-class AcceptIfPossibleStrategy {
-  + decide(Request, Storage): boolean
-}
-
-class Certificate {
-  # issuerId: String
-  # partyType: PartyType
-  # printBasicCertificateInfo(FileWriter): void
-  + printCertificate(FileWriter): void
-   partyType: PartyType
-   issuerId: String
-}
-class CertificateProccesing {
-  - timeToProcess: Integer
-  + printCertificate(FileWriter): void
-   timeToProcess: Integer
-   previousConsigmentInfo: ConsignmentInfo
-   proccessedConsigmentInfo: ConsignmentInfo
-}
-class CertificateRegular {
-  - storageInfo: StorageInfo
-  + printCertificate(FileWriter): void
-   productInfo: ConsignmentInfo
-   storageInfo: StorageInfo
-}
-class CertificateSplit {
-  + printCertificate(FileWriter): void
-   newConsigmentInfo_parent: ConsignmentInfo
-   newConsigmentInfo_child: ConsignmentInfo
-   originalConsigmentInfo: ConsignmentInfo
-}
-class Channel {
-  # lastTransaction: Transaction
-  + createTransaction(TransactionInvolvedParties, TransactionData, boolean): Transaction
-  + receiveRequest(Request): Transaction
-  + OnNotified(Object, MessageType, Object): void
-  + removeListener(RequestManager): void
-  + addListener(RequestManager): void
-   priotiry: int
-   lastTransaction: Transaction
-}
-class ChannelManager {
-  - instance: ChannelManager
-  + getChannelOfType(ChannelType): Channel
-   instance: ChannelManager
-   allChannelTypes: Set<ChannelType>
-}
-enum ChannelType << enumeration >> {
-  + values(): ChannelType[]
-  + valueOf(String): ChannelType
-}
-class Consignment {
-  - id: String
-  - creationTick: int
-  - reserved: boolean
-  - daysToExpire: int
-  - certificates: List<Certificate>
-  + split(int): Consignment
-  + addCertificate(CustomPublicKey, Certificate): void
-  + changeExpirationDate(int): void
-  + copyConsignment(Consignment): Consignment
-  + generateConsignmentInfo(): ConsignmentInfo
-  + printAllCertificates(): void
-  + getSpecificCertificate(PartyType): Certificate
-  + printSpecificCertificate(PartyType): void
-  + reserve(): void
-   channelType: ChannelType
-   certificates: List<Certificate>
-   reserved: boolean
-   id: String
-   daysToExpire: int
-   creationTick: int
-}
-entity ConsignmentInfo << record >> {
-  - productType: ProductType
-  + geDayToExpire(): int
-  + productId(): String
-  + printProductInfo(FileWriter): void
-  + printBasicProductInfo(FileWriter): void
-  + creationDate(): int
-  + quantity(): int
-  + daysToExpire(): int
-  + productType(): ProductType
-   expirationDate: int
-   productType: ProductType
-}
-
-class CustomPublicKey
-interface DecisionStrategy << interface >> {
-  + decide(Request, Storage): boolean
-}
-class FoodChainReportGenerator {
-  + generateReport(): void
-  - genForProcessorReg(CertificateRegular, FileWriter): void
-  - generateForSplitter(CertificateSplit, FileWriter): void
-  + generateReportFromConsignment(Consignment): void
-  - genForProducerReg(CertificateRegular, FileWriter): void
-  - genForSellerReg(CertificateRegular, FileWriter): void
-  - genForProcessorProc(CertificateProccesing, FileWriter): void
-  - genForConsumerReg(CertificateRegular, FileWriter): void
-  + generateReportFromId(String): void
-}
-class LongTermStorageStrategy
-class MilkProcessor
-class MilkProcessorCreator {
-  + createProcessor(): Processor
-}
-class MilkProducer
-class MilkProducerCreator {
-  + createProducer(): Producer
-}
-class MoneyChannel {
-  + createTransaction(TransactionInvolvedParties, TransactionData, boolean): Transaction
-  + OnNotified(Object, MessageType, Object): void
-}
-class NormalAbstractFactory {
-  + createProducer(): Producer
-  + createSeller(): Seller
-  + createConsumer(): Consumer
-  + createProcessor(): Processor
-}
-
-class PartiesReportGenerator {
-  - generateSeller(FileWriter, Seller): void
-  - generateProcessor(FileWriter, Processor): void
-  - generateProducer(FileWriter, Producer): void
-  - generateConsumer(FileWriter, Consumer): void
-  + generateReport(): void
-}
-entity PartyInfo << record >> {
-  + money(): int
-  + consignments(): List<Consignment>
-  + partyType(): PartyType
-  + margin(): int
-  + storageType(): StorageType
-}
-enum PartyType << enumeration >> {
-  + toString(): String
-  + valueOf(String): PartyType
-  + values(): PartyType[]
-}
-class PorkProducer
-class PorkProducerCreator {
-  + createProducer(): Producer
-}
-entity ProcessingInfo << record >> {
-  + daysToExpire(): int
-  + initialProduct(): ProductType
-  + resultingProduct(): ProductType
-}
-interface ProcessingStrategy << interface >> {
-  + process(Consignment, ProcessingInfo): Consignment
-}
-class ProcessingStrategyImpl {
-  + process(Consignment, ProcessingInfo): Consignment
-}
-class Processor {
-  - processingDuration: int
-  # processingInfo: ProcessingInfo
-  + manageRequest(Request): Transaction
-  - process(): void
-  - createCertificateProccesing(Consignment, Consignment): void
-  + sendRequest(Request): Transaction
-  + OnNotified(Object, MessageType, Object): void
-  - buyInitialProduct(): void
-   processingDuration: int
-   priotiry: int
-   initialProductType: ProductType
-   processingInfo: ProcessingInfo
-}
-class ProcessorCreatorImpl {
-  # createProcessor(ProductType): Processor
-}
-interface ProcessorFactoryMethod << interface >> {
-  + createProcessor(): Processor
-}
-class Producer {
-  # productionInfo: ProductionInfo
-  + manageRequest(Request): Transaction
-  - produce(): void
-  + OnNotified(Object, MessageType, Object): void
-   producedProductType: ProductType
-   priotiry: int
-   productionInfo: ProductionInfo
-}
-class ProducerCreatorImpl {
-  # createProducer(ProductType): Producer
-}
-interface ProducerFactoryMethod << interface >> {
-  + createProducer(): Producer
-}
-class Product {
-  # productType: ProductType
-  # quantity: int
-   productType: ProductType
-   quantity: int
-}
-enum ProductType << enumeration >> {
-  - channelType: ChannelType
-  + toString(): String
-  + valueOf(String): ProductType
-  + values(): ProductType[]
-   channelType: ChannelType
-}
-entity ProductionInfo << record >> {
-  + productionTime(): int
-  + daysToExpire(): int
-  + productType(): ProductType
-  + quantity(): int
-}
-interface ProductionStrategy << interface >> {
-  + produce(Storage, ProductionInfo): Optional<Consignment>
-}
-class ProductionStrategyImpl {
-  + produce(Storage, ProductionInfo): Optional<Consignment>
-}
-interface ReportGenerator << interface >> {
-  + generateReport(): void
-}
-entity Request << record >> {
-  + productType(): ProductType
-  + sender(): Party
-  + quantity(): int
-  + price(): int
-}
-interface RequestManager << interface >> {
-  + manageRequest(Request): Transaction
-}
-interface RequestReceiver << interface >> {
-  + receiveRequest(Request): TransactionReceiveResult
-}
-interface RequestSender << interface >> {
-  + sendRequest(Request): Transaction
-}
-class SecurityReportGenerator {
-  + generateReport(): void
-  + reportPartyDoubleSpendingAttempt(Party): void
-}
-
-class ShortTermStorageStrategy
-class Signable {
-  - timestampCreation: int
-  - isSigned: boolean
-  - signature: CustomPublicKey
-  - timestampSignature: int
-  + getSigned(CustomPublicKey, int): void
-   isSigned: boolean
-   timestampCreation: int
-   signature: CustomPublicKey
-   timestampSignature: int
-}
-class SimpleObservable {
-  + addObserver(Observer): void
-  + notifyObservers(Object, MessageType, Object): void
-  + removeObserver(Observer): void
-}
-class Storage {
-  - id: String
-  - trowAwayExpired(List<Consignment>): void
-  + getSuitableConsignment(ProductType, int): Consignment
-  + addConsignment(Consignment): void
-  + removeConsignment(Consignment): void
-  + OnNotified(Object, MessageType, Object): void
-  + generateStorageInfo(): StorageInfo
-   priotiry: int
-   storageType: StorageType
-   allConsignments: List<Consignment>
-   id: String
-}
-entity StorageInfo << record >> {
-  + printStorageInfo(FileWriter): void
-  + ventilation(): int
-  + storageId(): String
-  + storageType(): StorageType
-  + temperature(): int
-  + humidity(): int
-}
-class StorageReportGenerator {
-  + generateReport(): void
-}
-interface StorageStrategy << interface >> {
-  + adjustExpirationDate(Consignment): void
-   storageType: StorageType
-   ventilation: int
-   expirationTimeDiffer: int
-   temperature: int
-   humidity: int
-}
-enum StorageType << enumeration >> {
-  + toString(): String
-  + valueOf(String): StorageType
-  + values(): StorageType[]
-}
 class TimeManager {
   - instance: TimeManager
   + addObserver(Observer): void
@@ -415,89 +584,9 @@ class TimeManager {
    instance: TimeManager
 }
 
-class TomatoProcessor
-class TomatoProcessorCreator {
-  + createProcessor(): Processor
-}
-class TomatoProducer
-class TomatoProducerCreator {
-  + createProducer(): Producer
-}
-class Transaction {
-  - involvedParties: TransactionInvolvedParties
-  - startTime: Integer
-  - id: String
-  - previousTransaction: Transaction
-  - data: TransactionData
-  - endTime: Integer
-  + removeObserver(Observer): void
-  + addObserver(Observer): void
-  - startExecution(): void
-  - progressTransaction(): void
-  + OnNotified(Object, MessageType, Object): void
-  + notifyObservers(Object, MessageType, Object): void
-  - endTransaction(): void
-   previousTransaction: Transaction
-   endTime: Integer?
-   priotiry: int
-   startTime: Integer?
-   data: TransactionData
-   id: String
-   involvedParties: TransactionInvolvedParties
-}
-entity TransactionData << record >> {
-  + price(): Integer
-  + product(): Product
-}
-entity TransactionInvolvedParties << record >> {
-  + sender(): Party
-  + receiver(): Party
-}
-class TransactionReceiveResult {
-  - transaction: Transaction
-  + createAcceptedTransactionResult(Transaction): TransactionReceiveResult
-  + isAccepted(): Boolean
-  + canBeFulfilled(): Boolean
-  + createDeclinedTransaction(): TransactionReceiveResult
-  + createImpossibleTransactionResult(): TransactionReceiveResult
-  + isDeclined(): Boolean
-   transaction: Transaction
-}
-class TransactionReportGenerator {
-  - collectTransactionsInformation(): void
-  - writeStepSummaryToFile(String, TransactionReportStepSummary, int): void
-  + OnNotified(Object, MessageType, Object): void
-  - clearFile(String): void
-  + generateReport(): void
-   priotiry: int
-}
-class TransactionReportStepSummary {
-  - idToDataMap: Map<String, PartyInfo>
-  - startedTransactions: List<Transaction>
-  - endedTransactions: List<Transaction>
-  + addEndedTransaction(Transaction): void
-  + addPartyInfo(String, PartyInfo): void
-  + addStartedTransaction(Transaction): void
-   startedTransactions: List<Transaction>
-   idToDataMap: Map<String, PartyInfo>
-   endedTransactions: List<Transaction>
-}
-enum TransactionState << enumeration >> {
-  + values(): TransactionState[]
-  + valueOf(String): TransactionState
-}
-enum TransactionStatus << enumeration >> {
-  + values(): TransactionStatus[]
-  + valueOf(String): TransactionStatus
-}
-class WheatProcessor
-class WheatProcessorCreator {
-  + createProcessor(): Processor
-}
-class WheatProducer
-class WheatProducerCreator {
-  + createProducer(): Producer
-}
+
+
+
 
 AbstractStorageStrategy       -[#008200,dashed]-^  StorageStrategy              
 AbstractStorageStrategy      "1" *-[#595959,plain]-> "storageType\n1" StorageType                  
