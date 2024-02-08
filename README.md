@@ -43,6 +43,8 @@ Stores classes for creating different producers and processors.
 Is saved in pdf file, that you can find by this link:
 [Uml_pdf](diagrams/diagram_final.pdf)
 
+*(If you can't open it, try to download it and open with your pdf viewer, as the file big and might not be opened in browser.)*
+
 Is created from diagram.plantuml file, that you can find by this link:
 [PlantUML](diagrams/diagram.plantuml)
 
