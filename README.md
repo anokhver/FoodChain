@@ -41,7 +41,7 @@ Stores classes for creating different producers and processors.
 
 ## UML
 Is saved in pdf file, that you can find by this link:
-[Uml_pdf](diagrams/diagram_v3.pdf)
+[Uml_pdf](diagrams/diagram_final.pdf)
 
 Is created from diagram.plantuml file, that you can find by this link:
 [PlantUML](diagrams/diagram.plantuml)
