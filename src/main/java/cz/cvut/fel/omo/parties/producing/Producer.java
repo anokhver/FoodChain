@@ -19,6 +19,7 @@ import cz.cvut.fel.omo.transactions.recordsEnums.Request;
 
 import java.util.Optional;
 import java.util.logging.Level;
+import java.util.logging.Logger;
 
 
 /**
@@ -32,6 +33,7 @@ public abstract class Producer extends Party implements RequestManager, Observer
     private final ProductionStrategy productionStrategy; // strategy for production
 
     private final int observerPriority = 2;
+    private static final Logger logger = SingletonLogger.getInstance();
 
     /***
      * Constructor for Producer
@@ -68,15 +70,16 @@ public abstract class Producer extends Party implements RequestManager, Observer
     private void produce()
     {
         Optional<Consignment> newConsignmentOpt = productionStrategy.produce(storage, productionInfo);
-        if (newConsignmentOpt.isPresent()) {
+        if (newConsignmentOpt.isPresent())
+        {
             Consignment newConsignment = newConsignmentOpt.get();
-            SingletonLogger.getInstance().log(Level.INFO, "Producer " + this.getId() + " produced " + newConsignment.getProductType().toString() + "\n");
+            logger.log(Level.INFO, "Producer " + this.getId() + " produced " + newConsignment.getProductType().toString() + "\n");
         }
     }
 
 
     @Override
-    public int getPriotiry()
+    public int getPriority()
     {
         return observerPriority;
     }

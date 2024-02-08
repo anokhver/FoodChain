@@ -15,6 +15,7 @@ import cz.cvut.fel.omo.transactions.Channel;
 import cz.cvut.fel.omo.transactions.ChannelManager;
 
 import java.util.logging.Level;
+import java.util.logging.Logger;
 
 public abstract class ProcessorCreatorImpl
 {
@@ -23,6 +24,7 @@ public abstract class ProcessorCreatorImpl
     protected ProcessingStrategy processingStrategy;
     protected int money;
     protected SecurityReportGenerator securityReportGenerator;
+    private static Logger logger = SingletonLogger.getInstance();
 
     public ProcessorCreatorImpl(DecisionStrategy decisionStrategy, StorageStrategy storageStrategy,
                                 ProcessingStrategy processingStrategy, int money, SecurityReportGenerator securityReportGenerator)
@@ -48,7 +50,7 @@ public abstract class ProcessorCreatorImpl
         TimeManager.getInstance().addObserver(processor);
         Channel channel = ChannelManager.getInstance().getChannelOfType(processor.getInitialProductType().getChannelType());
         channel.addListener(processor);
-        SingletonLogger.getInstance().log(Level.INFO, "Created " + productType.toString() + " processor\n");
+        logger.log(Level.INFO, "Created " + productType + " processor\n");
         return processor;
     }
 }

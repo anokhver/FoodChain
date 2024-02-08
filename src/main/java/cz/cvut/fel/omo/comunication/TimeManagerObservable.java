@@ -25,7 +25,7 @@ public class TimeManagerObservable implements Observable
     public void notifyObservers(Object sender, MessageType type, Object data)
     {
         List<Observer> observersCopy = new ArrayList<>(observers);
-        observersCopy.sort(Comparator.comparingInt(Observer::getPriotiry));
+        observersCopy.sort(Comparator.comparingInt(Observer::getPriority));
         for (var observer : observersCopy)
         {
             observer.OnNotified(sender,type,data);

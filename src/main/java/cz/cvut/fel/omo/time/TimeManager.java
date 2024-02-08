@@ -6,6 +6,7 @@ import cz.cvut.fel.omo.comunication.*;
 import java.util.Timer;
 import java.util.TimerTask;
 import java.util.logging.Level;
+import java.util.logging.Logger;
 
 /**
  * TimeManager is a singleton class that is responsible for managing time in the system.
@@ -16,8 +17,9 @@ public class TimeManager implements Observable
     private static final TimeManager instance = new TimeManager();
     private final Observable observable = new TimeManagerObservable();
     private final Timer timer = new Timer();
-    private int delay = 1000;
-    private int period = 1000;
+    private final int delay = 1000;
+    private final int period = 1000;
+    private static final Logger logger = SingletonLogger.getInstance();
 
     private int time = 0;
     private TimeManager()
@@ -56,7 +58,7 @@ public class TimeManager implements Observable
     @Override
     public void notifyObservers(Object sender, MessageType type, Object data)
     {
-        SingletonLogger.getInstance().log(Level.INFO, "Current manager time: " + time);
+        logger.log(Level.INFO, "Current manager time: " + time);
         observable.notifyObservers(sender,type,data);
     }
 

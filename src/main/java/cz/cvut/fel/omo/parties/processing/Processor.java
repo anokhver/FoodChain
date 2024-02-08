@@ -163,7 +163,7 @@ public abstract class Processor extends Party implements RequestManager, Request
     {
         return processingInfo;
     }
-    public int getPriotiry()
+    public int getPriority()
     {
         return observerPriority;
     }
