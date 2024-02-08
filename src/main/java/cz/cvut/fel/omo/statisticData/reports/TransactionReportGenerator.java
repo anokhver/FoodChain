@@ -4,32 +4,37 @@ import cz.cvut.fel.omo.SingletonLogger;
 import cz.cvut.fel.omo.comunication.MessageType;
 import cz.cvut.fel.omo.comunication.Observer;
 import cz.cvut.fel.omo.parties.interfaces.Party;
-import cz.cvut.fel.omo.statisticData.recordsOfInfo.PartyInfo;
 import cz.cvut.fel.omo.sendable.Consignment;
+import cz.cvut.fel.omo.statisticData.recordsOfInfo.PartyInfo;
 import cz.cvut.fel.omo.time.TimeManager;
 import cz.cvut.fel.omo.transactions.Channel;
 import cz.cvut.fel.omo.transactions.ChannelManager;
-import cz.cvut.fel.omo.transactions.recordsEnums.ChannelType;
 import cz.cvut.fel.omo.transactions.Transaction;
+import cz.cvut.fel.omo.transactions.recordsEnums.ChannelType;
 
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
-import java.util.*;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import java.util.logging.Level;
+import java.util.logging.Logger;
 
 public class TransactionReportGenerator implements ReportGenerator, Observer
 {
     private final int observerPriority = 6;
     private final Map<Integer, TransactionReportStepSummary> data = new HashMap<>();
     private final List<Party> parties;
+    private static final Logger logger = SingletonLogger.getInstance();
     public TransactionReportGenerator(List<Party> parties)
     {
         this.parties = parties;
     }
 
     @Override
-    public int getPriotiry()
+    public int getPriority()
     {
         return observerPriority;
     }
@@ -41,7 +46,7 @@ public class TransactionReportGenerator implements ReportGenerator, Observer
         if (type == MessageType.Tick)
         {
             int currentTime = (int)data;
-            SingletonLogger.getInstance().log(Level.INFO, "Current time: " + currentTime);
+            logger.log(Level.INFO, "Current time: " + currentTime);
             TransactionReportStepSummary stepSummary = new TransactionReportStepSummary();
             for (var party : parties)
             {
@@ -55,11 +60,10 @@ public class TransactionReportGenerator implements ReportGenerator, Observer
     @Override
     public void generateReport()
     {
-        SingletonLogger.getInstance().log(Level.INFO, "Generating Transaction Report");
+        logger.log(Level.INFO, "Generating Transaction Report");
         collectTransactionsInformation();
         int currentTime = TimeManager.getInstance().getCurrentTime();
         String filepath = "reports" + File.separator + "TransactionsReport.txt";
-        clearFile(filepath);
         for (int i=1;i<=currentTime;i++)
         {
             TransactionReportStepSummary stepSummary = data.get(i);
@@ -67,18 +71,6 @@ public class TransactionReportGenerator implements ReportGenerator, Observer
         }
     }
 
-    private void clearFile(String filepath)
-    {
-        try (FileWriter writer = new FileWriter(filepath))
-        {
-            writer.write("");
-        }
-        catch (IOException e)
-        {
-            e.printStackTrace();
-        }
-
-    }
 
     private void writeStepSummaryToFile(String filepath, TransactionReportStepSummary stepSummary, int stepNumber)
     {

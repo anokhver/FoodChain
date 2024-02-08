@@ -3,6 +3,7 @@ package cz.cvut.fel.omo.storage;
 import cz.cvut.fel.omo.SingletonLogger;
 import cz.cvut.fel.omo.comunication.MessageType;
 import cz.cvut.fel.omo.comunication.Observer;
+import cz.cvut.fel.omo.parties.Consumer;
 import cz.cvut.fel.omo.parties.interfaces.Party;
 import cz.cvut.fel.omo.statisticData.recordsOfInfo.StorageInfo;
 import cz.cvut.fel.omo.statisticData.reports.SecurityReportGenerator;
@@ -13,15 +14,18 @@ import cz.cvut.fel.omo.time.TimeManager;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
+import java.util.logging.Logger;
 
 public class Storage implements Observer
 {
     private final String id;
+    private final int observerPriority = 5;
 
     private final StorageStrategy storageStrategy;
     private final List<Consignment> consignments = new ArrayList<>();
     private final SecurityReportGenerator securityReportGenerator;
     private final Party owner;
+    private static final Logger logger = SingletonLogger.getInstance();
 
     public Storage(Party owner, StorageStrategy storageStrategy, SecurityReportGenerator securityReportGenerator)
     {
@@ -86,10 +90,12 @@ public class Storage implements Observer
      */
     private void trowAwayExpired(List<Consignment> consignments) {
         consignments.removeIf(consignment -> {
+            if (owner instanceof Consumer)
+                return false;
             boolean isExpired = TimeManager.getInstance().getCurrentTime() - consignment.getCreationTick() >= consignment.getDaysToExpire();
             if (isExpired) {
 
-                SingletonLogger.getInstance().info("\nThrowing away expired consignment: " + consignment.getId()
+                logger.info("\nThrowing away expired consignment: " + consignment.getId()
                         + "\nProduct type: " + consignment.getProductType()
                         +"\nBy: " + owner.getPartyType().toString() + " " + owner.getId() + "\n");
 
@@ -113,9 +119,9 @@ public class Storage implements Observer
     }
 
     @Override
-    public int getPriotiry()
+    public int getPriority()
     {
-        return 0;
+        return observerPriority;
     }
 
     public StorageType getStorageType()

@@ -7,6 +7,7 @@ import cz.cvut.fel.omo.time.TimeManager;
 
 import java.util.Optional;
 import java.util.logging.Level;
+import java.util.logging.Logger;
 
 
 /**
@@ -15,6 +16,8 @@ import java.util.logging.Level;
 public class ProductionStrategyImpl implements ProductionStrategy
 {
     int timeCounter = 0; // counter for production time
+    private static final Logger logger = SingletonLogger.getInstance();
+
     @Override
     public Optional<Consignment> produce(Storage storage, ProductionInfo productionInfo)
     {
@@ -24,7 +27,7 @@ public class ProductionStrategyImpl implements ProductionStrategy
         {
             Consignment consignment = new Consignment(productionInfo.productType(), productionInfo.quantity(), TimeManager.getInstance().getCurrentTime(), productionInfo.daysToExpire());
             storage.addConsignment(consignment);
-            SingletonLogger.getInstance().log(Level.INFO, "    Added " + productionInfo.productType().toString() + " " + consignment.getId()  + " in " + storage.getId());
+            logger.log(Level.INFO, "    Added " + productionInfo.productType().toString() + " " + consignment.getId()  + " in " + storage.getId());
             consignmentOpt = Optional.of(consignment);
         }
         return consignmentOpt;

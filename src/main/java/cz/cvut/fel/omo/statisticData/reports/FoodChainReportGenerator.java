@@ -11,6 +11,7 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.util.List;
 import java.util.logging.Level;
+import java.util.logging.Logger;
 
 /***
  * Generates report for consignment
@@ -20,6 +21,8 @@ public class FoodChainReportGenerator implements ReportGenerator
 {
     private final List<Party> parties;
     private String filepath = "reports/FoodChainReport";
+    private static final Logger logger = SingletonLogger.getInstance();
+
 
     public FoodChainReportGenerator(List<Party> parties)
     {
@@ -38,7 +41,7 @@ public class FoodChainReportGenerator implements ReportGenerator
      */
     public void generateReportFromId(String id)
     {
-        SingletonLogger.getInstance().log(Level.INFO, "Generating FoodChain report for consignment with id: " + id);
+        logger.log(Level.INFO, "Generating FoodChain report for consignment with id: " + id);
         Consignment consignment = null;
         for(var party : parties)
         {
@@ -50,7 +53,7 @@ public class FoodChainReportGenerator implements ReportGenerator
         }
         if(consignment == null)
         {
-            SingletonLogger.getInstance().log(Level.INFO, "Consignment not found");
+            logger.log(Level.INFO, "Consignment not found");
             return;
         }
         generateReportFromConsignment(consignment);

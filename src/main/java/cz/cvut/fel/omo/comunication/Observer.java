@@ -2,6 +2,6 @@ package cz.cvut.fel.omo.comunication;
 
 public interface Observer
 {
-    int getPriotiry();
+    int getPriority();
     void OnNotified(Object sender, MessageType type, Object data);
 }

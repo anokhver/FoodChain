@@ -1,21 +1,13 @@
 package cz.cvut.fel.omo;
 
 import cz.cvut.fel.omo.factories.*;
-import cz.cvut.fel.omo.parties.Consumer;
-import cz.cvut.fel.omo.parties.Seller;
 import cz.cvut.fel.omo.parties.acceptRequestStrategies.AcceptIfPossibleStrategy;
 import cz.cvut.fel.omo.parties.interfaces.Party;
 import cz.cvut.fel.omo.parties.processing.ProcessingStrategyImpl;
-import cz.cvut.fel.omo.parties.processing.Processor;
-import cz.cvut.fel.omo.parties.producing.Producer;
 import cz.cvut.fel.omo.parties.producing.ProductionStrategyImpl;
-import cz.cvut.fel.omo.statisticData.reports.FoodChainReportGenerator;
-import cz.cvut.fel.omo.statisticData.reports.PartiesReportGenerator;
-import cz.cvut.fel.omo.statisticData.reports.SecurityReportGenerator;
-import cz.cvut.fel.omo.statisticData.reports.TransactionReportGenerator;
+import cz.cvut.fel.omo.statisticData.reports.*;
 import cz.cvut.fel.omo.storage.LongTermStorageStrategy;
 import cz.cvut.fel.omo.storage.ShortTermStorageStrategy;
-import cz.cvut.fel.omo.statisticData.reports.StorageReportGenerator;
 import cz.cvut.fel.omo.time.TimeManager;
 
 import java.io.IOException;
@@ -25,9 +17,26 @@ import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
-public class Main
+public class FoodChainSimulation
 {
+
+    private static final int producersNum=7;
+    private static final int processorsNum=5;
+    private static final int sellersNum=5;
+    private static final int consumersNum=5;
+
+    private static FoodChainReportGenerator foodChainReportGenerator;
+    private static TransactionReportGenerator transactionReportGenerator;
+    private static PartiesReportGenerator partiesReportGenerator;
+    private static StorageReportGenerator storageReportGenerator;
+    private static final SecurityReportGenerator securityReportGenerator = new SecurityReportGenerator();
+
+    private static TimeManager timeManager;
+
+    private static final Logger logger = SingletonLogger.getInstance();
 
     private static void cleanReportsFolder()
     {
@@ -37,20 +46,18 @@ public class Main
                 try {
                     Files.delete(file);
                 } catch (IOException e) {
-                    e.printStackTrace();
+                    logger.log(Level.WARNING, "Couldn't delete a report", e);
                 }
             });
         } catch (IOException e) {
-            e.printStackTrace();
+            logger.log(Level.WARNING, "Directory stream error", e);
         }
     }
 
-    public static void main(String[] args)
+    private static void waitForUserToStartSimulation()
     {
-
-
         Scanner scanner = new Scanner(System.in);
-        String input = "";
+        String input;
 
         do {
             System.out.println("Enter 'start' to begin the program or 'exit' to finish:");
@@ -62,20 +69,21 @@ public class Main
             System.exit(0);
         }
         cleanReportsFolder();
+    }
 
-
-        long milliseconds;
+    private static int inputSimulationDuration()
+    {
+        Scanner scanner = new Scanner(System.in);
+        int steps;
         do {
-            System.out.println("Enter the number of milliseconds the program should run for (between 1000 and 36000):");
-            milliseconds = scanner.nextLong();
-        } while (milliseconds < 1000 || milliseconds > 3600000);
+            System.out.println("Enter the number of steps in simulation");
+            steps = scanner.nextInt();
+        } while (steps < 1 || steps > 100);
+        return steps;
+    }
 
-
-        SecurityReportGenerator securityReportGenerator = new SecurityReportGenerator();
-
-        TimeManager timeManager = TimeManager.getInstance();
-
-        // Creating factories for producers and processors
+    private static void createParties(List<Party> allParties)
+    {
         List<ProcessorFactoryMethod> processorCreators = new ArrayList<>();
         processorCreators.add(new MilkProcessorCreator(new AcceptIfPossibleStrategy(), new LongTermStorageStrategy(), new ProcessingStrategyImpl(), 20, securityReportGenerator));
         processorCreators.add(new TomatoProcessorCreator(new AcceptIfPossibleStrategy(), new ShortTermStorageStrategy(), new ProcessingStrategyImpl(), 15, securityReportGenerator));
@@ -87,55 +95,37 @@ public class Main
         producerCreators.add(new PorkProducerCreator(new AcceptIfPossibleStrategy(), new LongTermStorageStrategy(), new ProductionStrategyImpl(), 10, securityReportGenerator));
         producerCreators.add(new TomatoProducerCreator(new AcceptIfPossibleStrategy(), new ShortTermStorageStrategy(), new ProductionStrategyImpl(), 15, securityReportGenerator));
 
-        List<Party> allParties = new ArrayList<>();
-
         AbstractPartyFactory partyFactory = new NormalAbstractFactory(producerCreators, processorCreators, securityReportGenerator, allParties);
 
-        Consumer consumer1 = partyFactory.createConsumer();
-        Consumer consumer2 = partyFactory.createConsumer();
-        Consumer consumer3 = partyFactory.createConsumer();
-        Consumer consumer4 = partyFactory.createConsumer();
-        Consumer consumer5 = partyFactory.createConsumer();
+        for (int i=0;i<producersNum;i++)
+            partyFactory.createProducer();
+        for (int i=0;i<processorsNum;i++)
+            partyFactory.createProcessor();
+        for (int i=0;i<sellersNum;i++)
+            partyFactory.createSeller();
+        for (int i=0;i<consumersNum;i++)
+            partyFactory.createConsumer();
+    }
 
-        Producer producer1 = partyFactory.createProducer();
-        Producer producer2 = partyFactory.createProducer();
-        Producer producer3 = partyFactory.createProducer();
-        Producer producer4 = partyFactory.createProducer();
-        Producer producer5 = partyFactory.createProducer();
-        Producer producer6 = partyFactory.createProducer();
-        Producer producer7 = partyFactory.createProducer();
+    private static void createTimeManager()
+    {
+        timeManager = TimeManager.getInstance();
 
-        Seller seller1 = partyFactory.createSeller();
-        Seller seller2 = partyFactory.createSeller();
-        Seller seller3 = partyFactory.createSeller();
-        Seller seller4 = partyFactory.createSeller();
-        Seller seller5 = partyFactory.createSeller();
-
-        Processor processor1 = partyFactory.createProcessor();
-        Processor processor2 = partyFactory.createProcessor();
-        Processor processor3 = partyFactory.createProcessor();
-        Processor processor4 = partyFactory.createProcessor();
-        Processor processor5 = partyFactory.createProcessor();
+    }
 
 
-        //creating instances for future reports
-        FoodChainReportGenerator foodChainReportGenerator = new FoodChainReportGenerator(allParties);
-        TransactionReportGenerator transactionReportGenerator = new TransactionReportGenerator(allParties);
-        PartiesReportGenerator partiesReportGenerator = new PartiesReportGenerator(allParties);
-        StorageReportGenerator storageReportGenerator = new StorageReportGenerator(allParties);
+    private static void createReportGenerators(List<Party> allParties)
+    {
+        foodChainReportGenerator = new FoodChainReportGenerator(allParties);
+        transactionReportGenerator = new TransactionReportGenerator(allParties);
+        partiesReportGenerator = new PartiesReportGenerator(allParties);
+        storageReportGenerator = new StorageReportGenerator(allParties);
+    }
 
-        timeManager.addObserver(transactionReportGenerator);
-
-        //Finishing the simulation
-        try {
-            Thread.sleep(milliseconds);
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
-        }
-        timeManager.cancel();
-
-        //Generating reports
+    private static void generateReports()
+    {
         String reportInput;
+        Scanner scanner = new Scanner(System.in);
         do {
             System.out.println("Which report do you want to generate? Enter corresponding number:");
             System.out.println("1. Security Report: For each party writes how many times it tried to sell an already sold consignment (if any).");
@@ -146,11 +136,17 @@ public class Main
             System.out.println("Enter 'exit' to finish generating reports:");
             reportInput = scanner.next();
 
-            if (reportInput.equals("exit")) {
-                break;
-            }
 
-            int reportChoice = Integer.parseInt(reportInput);
+
+            int reportChoice;
+            try
+            {
+                reportChoice = Integer.parseInt(reportInput);
+            }
+            catch (NumberFormatException e)
+            {
+                continue;
+            }
 
             switch (reportChoice) {
                 case 1 -> securityReportGenerator.generateReport();
@@ -166,6 +162,31 @@ public class Main
                 default ->
                         System.out.println("Invalid choice. Please enter a number between 1 and 5.");
             }
-        } while (!reportInput.equals("exit"));
+        } while (reportInput.compareTo("exit")!=0);
+    }
+
+
+    public static void main(String[] args)
+    {
+
+        waitForUserToStartSimulation();
+        int steps = inputSimulationDuration();
+        List<Party> allParties = new ArrayList<>();
+        createTimeManager();
+        createParties(allParties);
+        createReportGenerators(allParties);
+        timeManager.addObserver(transactionReportGenerator);
+
+
+        //Finishing the simulation
+        try {
+            Thread.sleep(steps*1000);
+        } catch (InterruptedException e) {
+            logger.log(Level.SEVERE, "Thread sleep interrupted", e);
+            throw new RuntimeException(e);
+        }
+        timeManager.cancel();
+        generateReports();
+
     }
 }

@@ -20,14 +20,17 @@ import java.util.List;
 import java.util.Random;
 import java.util.Set;
 import java.util.logging.Level;
+import java.util.logging.Logger;
 
 public class NormalAbstractFactory implements AbstractPartyFactory
 {
-    private List<ProducerFactoryMethod> producerCreators;
-    private List<ProcessorFactoryMethod> processorCreators;
-    private SecurityReportGenerator securityReportGenerator;
-    private DecisionStrategy decisionStrategy = new AcceptIfPossibleStrategy();
-    private List<Party> allParties;
+    private final List<ProducerFactoryMethod> producerCreators;
+    private final List<ProcessorFactoryMethod> processorCreators;
+    private final SecurityReportGenerator securityReportGenerator;
+    private final DecisionStrategy decisionStrategy = new AcceptIfPossibleStrategy();
+    private final List<Party> allParties;
+
+    private static final Logger logger = SingletonLogger.getInstance();
     public NormalAbstractFactory(List<ProducerFactoryMethod> producerCreators, List<ProcessorFactoryMethod> processorCreators, SecurityReportGenerator securityReportGenerator, List<Party> allParties)
     {
         this.producerCreators = producerCreators;
@@ -68,7 +71,7 @@ public class NormalAbstractFactory implements AbstractPartyFactory
             Channel channel = ChannelManager.getInstance().getChannelOfType(channelType);
             channel.addListener(seller);
         }
-        SingletonLogger.getInstance().log(Level.INFO, "Created seller\n");
+        logger.log(Level.INFO, "Created seller\n");
         return seller;
     }
 
@@ -78,7 +81,7 @@ public class NormalAbstractFactory implements AbstractPartyFactory
         Consumer consumer = new Consumer(new LongTermStorageStrategy(), 30, securityReportGenerator);
         allParties.add(consumer);
         TimeManager.getInstance().addObserver(consumer);
-        SingletonLogger.getInstance().log(Level.INFO, "Created consumer\n");
+        logger.log(Level.INFO, "Created consumer\n");
         return consumer;
     }
 }

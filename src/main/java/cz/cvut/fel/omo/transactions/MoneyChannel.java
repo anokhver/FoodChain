@@ -9,6 +9,7 @@ import cz.cvut.fel.omo.transactions.recordsEnums.TransactionData;
 import cz.cvut.fel.omo.transactions.recordsEnums.TransactionInvolvedParties;
 
 import java.util.logging.Level;
+import java.util.logging.Logger;
 
 public class MoneyChannel extends Channel
 {
@@ -17,10 +18,11 @@ public class MoneyChannel extends Channel
         super(ChannelType.Money);
     }
 
+    private static final Logger logger = SingletonLogger.getInstance();
     @Override
     public Transaction createTransaction(TransactionInvolvedParties parties, TransactionData data, boolean executeImmediately)
     {
-        SingletonLogger.getInstance().log(Level.INFO, "Created money transaction");
+        logger.log(Level.INFO, "Created money transaction");
         Product money = new Product(ProductType.Money, data.price());
         TransactionData moneyTransferData = new TransactionData(money, null);
         //Money transfer is done in opposite direction compared to transfer of product

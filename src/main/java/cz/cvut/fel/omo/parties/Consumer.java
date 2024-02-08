@@ -14,6 +14,7 @@ import cz.cvut.fel.omo.transactions.Transaction;
 
 import java.util.Random;
 import java.util.logging.Level;
+import java.util.logging.Logger;
 
 public class Consumer extends Party implements RequestSender, Observer
 {
@@ -21,6 +22,7 @@ public class Consumer extends Party implements RequestSender, Observer
 
     private final int observerPriority = 4;
     private final int moneyEarnedPerTick = 2;
+    private static final Logger logger = SingletonLogger.getInstance();
     public Consumer(StorageStrategy storageStrategy, int money, SecurityReportGenerator securityReportGenerator)
     {
         super(PartyType.enCONSUMER, "consumerCon.json", storageStrategy, money, securityReportGenerator);
@@ -43,16 +45,17 @@ public class Consumer extends Party implements RequestSender, Observer
         if (price > money)
             return;
         Request request = new Request(this, productType, quantity, price);
-        SingletonLogger.getInstance().log(Level.INFO, "Consumer created request for " + quantity + " " + productType.toString() + " \n");
+        logger.log(Level.INFO, "Consumer created request for " + quantity + " " + productType.toString() + " \n");
         Transaction requestResult = sendRequest(request);
         if (requestResult==null)
         {
-            SingletonLogger.getInstance().log(Level.INFO, "Request rejected\n");
+            logger.log(Level.INFO, "Request rejected\n");
         }
         else
         {
-            SingletonLogger.getInstance().log(Level.INFO, "Request accepted\n");
+            logger.log(Level.INFO, "Request accepted\n");
         }
+
 
     }
 
@@ -62,7 +65,7 @@ public class Consumer extends Party implements RequestSender, Observer
     }
 
     @Override
-    public int getPriotiry()
+    public int getPriority()
     {
         return observerPriority;
     }
