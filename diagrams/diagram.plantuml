@@ -1,11 +1,15 @@
 @startuml
 
 !theme plain
-left to right direction
+top to bottom direction
 skinparam packageStyle rectangle
 skinparam linetype ortho
-skinparam nodesep 200
-skinparam ranksep 400
+skinparam nodesep 300
+skinparam ranksep 600
+skinparam DefaultFontSize 35
+
+
+
 
 package "Communication" {
 
@@ -31,7 +35,7 @@ package "Communication" {
 
   interface Observer << interface >> {
     + OnNotified(Object, MessageType, Object): void
-    + getPriotiry(): int
+    + getPriority(): int
   }
 
   class SimpleObservable {
@@ -137,12 +141,16 @@ package "Parties" {
       + manageRequest(Request): Transaction
       - produce(): void
       + OnNotified(Object, MessageType, Object): void
-       producedProductType: ProductType
-       priotiry: int
-       productionInfo: ProductionInfo
+
+      # productionInfo: ProductionInfo
+      - observerPriority: int
+      - static productionInfo: ProductionInfo
+      - receiver: RequestReceiver
+      - productionStrategy: ProductionStrategy
     }
 
     class MilkProcessor
+
     class MilkProcessorCreator {
       + createProcessor(): Processor
     }
@@ -157,6 +165,7 @@ package "Parties" {
       + sendRequest(Request): Transaction
       + OnNotified(Object, MessageType, Object): void
       - buyInitialProduct(): void
+
        processingDuration: int
        priotiry: int
        initialProductType: ProductType
@@ -165,6 +174,13 @@ package "Parties" {
 
 
     class NormalAbstractFactory {
+       - producerCreators: List<ProducerFactoryMethod>
+       - producerCreators: List<ProcessorFactoryMethod>
+       - decisionStrategy: DecisionStrategy
+       - securityReportGenerator: SecurityReportGenerator
+       - allParties: List<Party>
+       - logger: Logger
+
       + createProducer(): Producer
       + createSeller(): Seller
       + createConsumer(): Consumer
@@ -237,7 +253,14 @@ package "Factories"
 
 
     class ProcessorCreatorImpl {
-      # createProcessor(ProductType): Processor
+       # decisionStrategy: DecisionStrategy
+       # processingStrategy: ProcessingStrategy
+       # storageStrategy: StorageStrategy
+       # money: int
+       # securityReportGenerator: SecurityReportGenerator
+       # logger: Logger
+
+       # createProcessor(ProductType): Processor
     }
 
     class ProducerCreatorImpl {
@@ -586,37 +609,67 @@ class TimeManager {
 
 
 
+class FoodChainSimulation {
+    - static producersNum: int
+    - static processorsNum: int
+    - static sellersNum: int
+    - static consumersNum: int
+    - static foodChainReportGenerator: FoodChainReportGenerator
+    - static transactionReportGenerator: TransactionReportGenerator
+    - static partiesReportGenerator: PartiesReportGenerator
+    - static storageReportGenerator: StorageReportGenerator
+    - static securityReportGenerator: SecurityReportGenerator
+    - static timeManager: TimeManager
+    - static logger: Logger
+    --
+    + static main(args: String[]): void
+}
+
+class SingletonLogger {
+    - static instance: Logger
+    --
+    + static getInstance(): SingletonLogger
+}
 
 
+FoodChainSimulation "1" -down- "1" FoodChainReportGenerator
+FoodChainSimulation "1" -down- "1" TransactionReportGenerator
+FoodChainSimulation "1" -down- "1" PartiesReportGenerator
+FoodChainSimulation "1" -down- "1" StorageReportGenerator
+FoodChainSimulation "1" -down- "1" SecurityReportGenerator
+FoodChainSimulation "1" -down- "1" TimeManager
+FoodChainSimulation "1" -down- "1" SingletonLogger
+NormalAbstractFactory "1" -down- "1" SingletonLogger
+ProcessorCreatorImpl "1" -down- "1" SingletonLogger
 AbstractStorageStrategy       -[#008200,dashed]-^  StorageStrategy              
-AbstractStorageStrategy      "1" *-[#595959,plain]-> "storageType\n1" StorageType                  
+AbstractStorageStrategy      "1" *-[#595959,plain]-> "1" StorageType
 AcceptIfPossibleStrategy      -[#008200,dashed]-^  DecisionStrategy             
-BasicReceiver                "1" *-[#595959,plain]-> "decisionStrategy\n1" DecisionStrategy             
-BasicReceiver                "1" *-[#595959,plain]-> "owner\n1" Party                        
+BasicReceiver                "1" *-[#595959,plain]-> "1" DecisionStrategy
+BasicReceiver                "1" *-[#595959,plain]-> "1" Party
 BasicReceiver                 -[#008200,dashed]-^  RequestReceiver              
 BasicSender                   -[#008200,dashed]-^  RequestSender                
-Certificate                  "1" *-[#595959,plain]-> "partyType\n1" PartyType                    
+Certificate                  "1" *-[#595959,plain]-> "1" PartyType
 Certificate                   -[#000082,plain]-^  Signable                     
 CertificateProccesing         -[#000082,plain]-^  Certificate                  
-CertificateProccesing        "1" *-[#595959,plain]-> "previousConsignmentInfo\n1" ConsignmentInfo              
+CertificateProccesing        "1" *-[#595959,plain]-> "1" ConsignmentInfo
 CertificateRegular            -[#000082,plain]-^  Certificate                  
-CertificateRegular           "1" *-[#595959,plain]-> "consignmentInfo\n1" ConsignmentInfo              
-CertificateRegular           "1" *-[#595959,plain]-> "storageInfo\n1" StorageInfo                  
+CertificateRegular           "1" *-[#595959,plain]-> "1" ConsignmentInfo
+CertificateRegular           "1" *-[#595959,plain]-> "1" StorageInfo
 CertificateSplit              -[#000082,plain]-^  Certificate                  
-CertificateSplit             "1" *-[#595959,plain]-> "originalConsignmentInfo\n1" ConsignmentInfo              
-Channel                      "1" *-[#595959,plain]-> "channelType\n1" ChannelType                  
+CertificateSplit             "1" *-[#595959,plain]-> "1" ConsignmentInfo
+Channel                      "1" *-[#595959,plain]-> "1" ChannelType
 Channel                       -[#008200,dashed]-^  Observer                     
-Channel                      "1" *-[#595959,plain]-> "listeners\n*" RequestManager               
-Channel                      "1" *-[#595959,plain]-> "lastTransaction\n1" Transaction                  
-ChannelManager               "1" *-[#595959,plain]-> "typeChannelHashMap\n*" Channel                      
-ChannelManager               "1" *-[#595959,plain]-> "typeChannelHashMap\n*" ChannelType                  
-Consignment                  "1" *-[#595959,plain]-> "certificates\n*" Certificate                  
+Channel                      "1" *-[#595959,plain]-> "*" RequestManager
+Channel                      "1" *-[#595959,plain]-> "1" Transaction
+ChannelManager               "1" *-[#595959,plain]-> "*" Channel
+ChannelManager               "1" *-[#595959,plain]-> "*" ChannelType
+Consignment                  "1" *-[#595959,plain]-> "*" Certificate
 Consignment                   -[#000082,plain]-^  Product                      
 Consumer                      -[#008200,dashed]-^  Observer                     
 Consumer                      -[#000082,plain]-^  Party                        
 Consumer                      -[#008200,dashed]-^  RequestSender                
-Consumer                     "1" *-[#595959,plain]-> "sender\n1" RequestSender                
-FoodChainReportGenerator     "1" *-[#595959,plain]-> "parties\n*" Party                        
+Consumer                     "1" *-[#595959,plain]-> "1" RequestSender
+FoodChainReportGenerator     "1" *-[#595959,plain]-> "*" Party
 FoodChainReportGenerator      -[#008200,dashed]-^  ReportGenerator              
 LongTermStorageStrategy       -[#000082,plain]-^  AbstractStorageStrategy      
 MilkProcessor                 -[#000082,plain]-^  Processor                    
@@ -627,91 +680,91 @@ MilkProducerCreator           -[#000082,plain]-^  ProducerCreatorImpl
 MilkProducerCreator           -[#008200,dashed]-^  ProducerFactoryMethod        
 MoneyChannel                  -[#000082,plain]-^  Channel                      
 NormalAbstractFactory         -[#008200,dashed]-^  AbstractPartyFactory         
-NormalAbstractFactory        "1" *-[#595959,plain]-> "decisionStrategy\n1" DecisionStrategy             
-NormalAbstractFactory        "1" *-[#595959,plain]-> "allParties\n*" Party
-NormalAbstractFactory        "1" *-[#595959,plain]-> "processorCreators\n*" ProcessorFactoryMethod       
-NormalAbstractFactory        "1" *-[#595959,plain]-> "producerCreators\n*" ProducerFactoryMethod        
-NormalAbstractFactory        "1" *-[#595959,plain]-> "securityReportGenerator\n1" SecurityReportGenerator      
-PartiesReportGenerator       "1" *-[#595959,plain]-> "parties\n*" Party                        
+NormalAbstractFactory        "1" *-[#595959,plain]-> "1" DecisionStrategy
+NormalAbstractFactory        "1" *-[#595959,plain]-> "*" Party
+NormalAbstractFactory        "1" *-[#595959,plain]-> "*" ProcessorFactoryMethod
+NormalAbstractFactory        "1" *-[#595959,plain]-> "*" ProducerFactoryMethod
+NormalAbstractFactory        "1" *-[#595959,plain]-> "1" SecurityReportGenerator
+PartiesReportGenerator       "1" *-[#595959,plain]-> "*" Party
 PartiesReportGenerator        -[#008200,dashed]-^  ReportGenerator              
-Party                        "1" *-[#595959,plain]-> "publicKey\n1" CustomPublicKey              
-Party                        "1" *-[#595959,plain]-> "partyType\n1" PartyType                    
-Party                        "1" *-[#595959,plain]-> "storage\n1" Storage                      
-PartyInfo                    "1" *-[#595959,plain]-> "consignments\n*" Consignment                  
+Party                        "1" *-[#595959,plain]-> "1" CustomPublicKey
+Party                        "1" *-[#595959,plain]-> "1" PartyType
+Party                        "1" *-[#595959,plain]-> "1" Storage
+PartyInfo                    "1" *-[#595959,plain]-> "*" Consignment
 PorkProducer                  -[#000082,plain]-^  Producer                     
 PorkProducerCreator           -[#000082,plain]-^  ProducerCreatorImpl          
 PorkProducerCreator           -[#008200,dashed]-^  ProducerFactoryMethod        
-ProcessingInfo               "1" *-[#595959,plain]-> "initialProduct\n1" ProductType                  
+ProcessingInfo               "1" *-[#595959,plain]-> "1" ProductType
 ProcessingStrategyImpl        -[#008200,dashed]-^  ProcessingStrategy           
 Processor                     -[#008200,dashed]-^  Observer                     
 Processor                     -[#000082,plain]-^  Party                        
-Processor                    "1" *-[#595959,plain]-> "processingInfo\n1" ProcessingInfo               
-Processor                    "1" *-[#595959,plain]-> "processingStrategy\n1" ProcessingStrategy           
+Processor                    "1" *-[#595959,plain]-> "1" ProcessingInfo
+Processor                    "1" *-[#595959,plain]-> "1" ProcessingStrategy
 Processor                     -[#008200,dashed]-^  RequestManager               
-Processor                    "1" *-[#595959,plain]-> "receiver\n1" RequestReceiver              
-Processor                    "1" *-[#595959,plain]-> "sender\n1" RequestSender                
+Processor                    "1" *-[#595959,plain]-> "1" RequestReceiver
+Processor                    "1" *-[#595959,plain]-> "1" RequestSender
 Processor                     -[#008200,dashed]-^  RequestSender                
-ProcessorCreatorImpl         "1" *-[#595959,plain]-> "decisionStrategy\n1" DecisionStrategy             
-ProcessorCreatorImpl         "1" *-[#595959,plain]-> "processingStrategy\n1" ProcessingStrategy           
-ProcessorCreatorImpl         "1" *-[#595959,plain]-> "securityReportGenerator\n1" SecurityReportGenerator      
-ProcessorCreatorImpl         "1" *-[#595959,plain]-> "storageStrategy\n1" StorageStrategy              
+ProcessorCreatorImpl         "1" *-[#595959,plain]-> "1" DecisionStrategy
+ProcessorCreatorImpl         "1" *-[#595959,plain]-> "1" ProcessingStrategy
+ProcessorCreatorImpl         "1" *-[#595959,plain]-> "1" SecurityReportGenerator
+ProcessorCreatorImpl         "1" *-[#595959,plain]-> "1" StorageStrategy
 Producer                      -[#008200,dashed]-^  Observer                     
 Producer                      -[#000082,plain]-^  Party                        
-Producer                     "1" *-[#595959,plain]-> "productionInfo\n1" ProductionInfo               
-Producer                     "1" *-[#595959,plain]-> "productionStrategy\n1" ProductionStrategy           
+Producer                     "1" *-[#595959,plain]-> "1" ProductionInfo
+Producer                     "1" *-[#595959,plain]-> "1" ProductionStrategy
 Producer                      -[#008200,dashed]-^  RequestManager               
-Producer                     "1" *-[#595959,plain]-> "receiver\n1" RequestReceiver              
-ProducerCreatorImpl          "1" *-[#595959,plain]-> "decisionStrategy\n1" DecisionStrategy             
-ProducerCreatorImpl          "1" *-[#595959,plain]-> "productionStrategy\n1" ProductionStrategy           
-ProducerCreatorImpl          "1" *-[#595959,plain]-> "securityReportGenerator\n1" SecurityReportGenerator      
-ProducerCreatorImpl          "1" *-[#595959,plain]-> "storageStrategy\n1" StorageStrategy              
-Product                      "1" *-[#595959,plain]-> "productType\n1" ProductType                  
-ProductType                  "1" *-[#595959,plain]-> "channelType\n1" ChannelType                  
+Producer                     "1" *-[#595959,plain]-> "1" RequestReceiver
+ProducerCreatorImpl          "1" *-[#595959,plain]-> "1" DecisionStrategy
+ProducerCreatorImpl          "1" *-[#595959,plain]-> "1" ProductionStrategy
+ProducerCreatorImpl          "1" *-[#595959,plain]-> "1" SecurityReportGenerator
+ProducerCreatorImpl          "1" *-[#595959,plain]-> "1" StorageStrategy
+Product                      "1" *-[#595959,plain]-> "1" ProductType
+ProductType                  "1" *-[#595959,plain]-> "1" ChannelType
 ProductionStrategyImpl        -[#008200,dashed]-^  ProductionStrategy           
-Request                      "1" *-[#595959,plain]-> "sender\n1" Party                        
+Request                      "1" *-[#595959,plain]-> "1" Party
 SecurityReportGenerator       -[#008200,dashed]-^  ReportGenerator              
 Seller                        -[#000082,plain]-^  Party                        
 Seller                        -[#008200,dashed]-^  RequestManager               
-Seller                       "1" *-[#595959,plain]-> "receiver\n1" RequestReceiver              
-Seller                       "1" *-[#595959,plain]-> "sender\n1" RequestSender                
+Seller                       "1" *-[#595959,plain]-> "1" RequestReceiver
+Seller                       "1" *-[#595959,plain]-> "1" RequestSender
 Seller                        -[#008200,dashed]-^  RequestSender                
 ShortTermStorageStrategy      -[#000082,plain]-^  AbstractStorageStrategy      
-Signable                     "1" *-[#595959,plain]-> "signature\n1" CustomPublicKey              
+Signable                     "1" *-[#595959,plain]-> "1" CustomPublicKey
 SimpleObservable              -[#008200,dashed]-^  Observable                   
-SimpleObservable             "1" *-[#595959,plain]-> "observers\n*" Observer                     
-Storage                      "1" *-[#595959,plain]-> "consignments\n*" Consignment                  
+SimpleObservable             "1" *-[#595959,plain]-> "*" Observer
+Storage                      "1" *-[#595959,plain]-> "*" Consignment
 Storage                       -[#008200,dashed]-^  Observer                     
-Storage                      "1" *-[#595959,plain]-> "owner\n1" Party                        
-Storage                      "1" *-[#595959,plain]-> "securityReportGenerator\n1" SecurityReportGenerator      
-Storage                      "1" *-[#595959,plain]-> "storageStrategy\n1" StorageStrategy              
-StorageReportGenerator       "1" *-[#595959,plain]-> "parties\n*" Party                        
+Storage                      "1" *-[#595959,plain]-> "1" Party
+Storage                      "1" *-[#595959,plain]-> "1" SecurityReportGenerator
+Storage                      "1" *-[#595959,plain]-> "1" StorageStrategy
+StorageReportGenerator       "1" *-[#595959,plain]-> "*" Party
 StorageReportGenerator        -[#008200,dashed]-^  ReportGenerator              
-TimeManager                  "1" *-[#595959,plain]-> "observable\n1" Observable                   
+TimeManager                  "1" *-[#595959,plain]-> "1" Observable
 TimeManager                   -[#008200,dashed]-^  Observable                   
 TimeManagerObservable         -[#008200,dashed]-^  Observable                   
-TimeManagerObservable        "1" *-[#595959,plain]-> "observers\n*" Observer                     
+TimeManagerObservable        "1" *-[#595959,plain]-> "*" Observer
 TomatoProcessor               -[#000082,plain]-^  Processor                    
 TomatoProcessorCreator        -[#000082,plain]-^  ProcessorCreatorImpl         
 TomatoProcessorCreator        -[#008200,dashed]-^  ProcessorFactoryMethod       
 TomatoProducer                -[#000082,plain]-^  Producer                     
 TomatoProducerCreator         -[#000082,plain]-^  ProducerCreatorImpl          
 TomatoProducerCreator         -[#008200,dashed]-^  ProducerFactoryMethod        
-Transaction                  "1" *-[#595959,plain]-> "observable\n1" Observable                   
+Transaction                  "1" *-[#595959,plain]-> "1" Observable
 Transaction                   -[#008200,dashed]-^  Observable                   
 Transaction                   -[#008200,dashed]-^  Observer                     
-Transaction                  "1" *-[#595959,plain]-> "data\n1" TransactionData              
-Transaction                  "1" *-[#595959,plain]-> "involvedParties\n1" TransactionInvolvedParties   
-Transaction                  "1" *-[#595959,plain]-> "state\n1" TransactionState             
-TransactionData              "1" *-[#595959,plain]-> "product\n1" Product                      
-TransactionInvolvedParties   "1" *-[#595959,plain]-> "sender\n1" Party                        
-TransactionReceiveResult     "1" *-[#595959,plain]-> "transaction\n1" Transaction                  
-TransactionReceiveResult     "1" *-[#595959,plain]-> "state\n1" TransactionStatus            
+Transaction                  "1" *-[#595959,plain]-> "1" TransactionData
+Transaction                  "1" *-[#595959,plain]-> "1" TransactionInvolvedParties
+Transaction                  "1" *-[#595959,plain]-> "1" TransactionState
+TransactionData              "1" *-[#595959,plain]-> "1" Product
+TransactionInvolvedParties   "1" *-[#595959,plain]-> "1" Party
+TransactionReceiveResult     "1" *-[#595959,plain]-> "1" Transaction
+TransactionReceiveResult     "1" *-[#595959,plain]-> "1" TransactionStatus
 TransactionReportGenerator    -[#008200,dashed]-^  Observer                     
-TransactionReportGenerator   "1" *-[#595959,plain]-> "parties\n*" Party                        
+TransactionReportGenerator   "1" *-[#595959,plain]-> "*" Party
 TransactionReportGenerator    -[#008200,dashed]-^  ReportGenerator              
-TransactionReportGenerator   "1" *-[#595959,plain]-> "data\n*" TransactionReportStepSummary 
-TransactionReportStepSummary "1" *-[#595959,plain]-> "idToDataMap\n*" PartyInfo                    
-TransactionReportStepSummary "1" *-[#595959,plain]-> "startedTransactions\n*" Transaction                  
+TransactionReportGenerator   "1" *-[#595959,plain]-> "*" TransactionReportStepSummary
+TransactionReportStepSummary "1" *-[#595959,plain]-> "*" PartyInfo
+TransactionReportStepSummary "1" *-[#595959,plain]-> "*" Transaction
 WheatProcessor                -[#000082,plain]-^  Processor                    
 WheatProcessorCreator         -[#000082,plain]-^  ProcessorCreatorImpl         
 WheatProcessorCreator         -[#008200,dashed]-^  ProcessorFactoryMethod       

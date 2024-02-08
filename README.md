@@ -40,9 +40,11 @@ Stores classes for consignment and money. As they both can be send a a result of
 Stores classes for creating different producers and processors.
 
 ## UML
-![UML](diagrams/diagram.plantuml)
+Is saved in pdf file, that you can find by this link:
+[Uml_pdf](diagrams/diagram_v3.pdf)
 
-will be added
+Is created from diagram.plantuml file, that you can find by this link:
+[PlantUML](diagrams/diagram.plantuml)
 
 ## Use Case Diagram
 
@@ -55,16 +57,24 @@ In this project, we have used the following design patterns:
 - **Singleton**: Used for classes like `TimeManager`, `ChannelManager` to create a universal access point to data.
 
 - **Observer**: Implemented by interfaces `Observer`, `Observable` and a bunch of classes, which implement those interfaces. Key part of communication between classes.
-
+ 
 - **Chain of Responsibilities**: When any `Party` creates a request for some product, `Channel` sends this request to other parties one by one until one of them accepts the request or all parties decline it. If a party wants to accept the request, but does not have the product, it may resend the request creating a chain (of responsibilities :D).
 
 - **Strategy**: We have strategies for storing, decision making, producing, etc.
 
+  `StorageStrategy` is used for storing products in different conditions, `ProductionStrategy` is used for deciding how to produce a product, `AcceptanceStrategy` is used for deciding whether to accept a request or not.
+
 - **Bridge**: Fancy variation of strategy, which is used in production and processing. Allows us to make these processes more versatile - we can have different types of producers/processors with different types of production/processing implementation.
+  
+   For example, `ProcessingStragy` - `ProcessingStrategyImpl` - `ProcessingInfo` -  `Processor`
 
 - **Factory Method**: Used for creation of different types producers/processors.
 
+  `ProducerFactory` and `ProcessorFactory` are used for creating different types of producers and processors.
+
 - **Abstract Factory**: Used for creation of all parties.
+
+  `AbstractPartyFactory` is used for creating all types of parties.
 
 ### Config
 Configs are contained in the json files that are parsed later.
